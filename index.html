@@ -173,6 +173,7 @@ html.js .mq__row.is-rev .mq__track { animation-direction: reverse; animation-dur
 .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
 .card__tag { position: absolute; left: 14px; bottom: 14px; padding: 7px 14px; border-radius: 4px; background: #fff; color: #000; font-size: 0.75rem; font-weight: 600; }
 html.js .card__tag { opacity: 0; transform: translateY(10px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+.card.out { opacity: 0; transform: translateY(-8px); transition-duration: 0.18s; transition-delay: 0ms; }
 .card__btn:focus-visible .card__img img { transform: scale(1.06); }
 @media (hover: hover) { .card__btn:hover .card__img img { transform: scale(1.06); } }
 .card__btn:hover .card__tag, .card__btn:focus-visible .card__tag { opacity: 1; transform: none; }
@@ -424,6 +425,12 @@ html:not(.js) .sg-p { stroke-dashoffset: 0; }
 .brief { width: 100%; max-width: min(620px, calc(100% - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 1px solid rgb(251 104 42 / 0.4); border-radius: 28px; background: radial-gradient(600px 300px at 100% 0, rgb(251 104 42 / 0.22), transparent), #0a0a0a; color: #fff; overflow: auto; }
 .brief[open] { animation: pop 0.35s var(--ease); }
 .brief::backdrop { background: rgb(0 0 0 / 0.8); backdrop-filter: blur(6px); }
+.brief[open]::backdrop { animation: fadeIn 0.25s var(--ease); }
+.brief.closing { animation: popOut 0.2s var(--ease) forwards; }
+.brief.closing::backdrop { animation: fadeOut 0.2s var(--ease) forwards; }
+@keyframes popOut { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
 .brief__f { display: grid; gap: 16px; padding: clamp(22px, 4vw, 36px); }
 .brief__h { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .brief__h h3 { font-family: var(--display); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); letter-spacing: -0.04em; }
@@ -1214,16 +1221,24 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(fa
 /* work filter */
 const grid = $('#grid'), cards = [...grid.children], more = $('#more'), line = $('#work-line'), chips = $$('.chip[data-f]');
 let current = 'all', expanded = false;
+let applyT = 0;
 const apply = (animate) => {
   const pool = cards.filter(c => current === 'all' || c.dataset.d === current);
   const vis = pool.slice(0, current === 'all' && !expanded ? LIMIT : pool.length);
+  /* cards that leave fade out first, then the rest swap in; a quick second click cancels and retargets */
+  clearTimeout(applyT);
+  const leaving = cards.filter(c => !c.hidden && !vis.includes(c));
+  const swap = () => { cards.forEach(c => c.classList.remove('out')); place(vis, animate); };
+  if (animate && !reduce && leaving.length) { leaving.forEach(c => c.classList.add('out')); applyT = setTimeout(swap, 180); } else swap();
+  more.hidden = !(current === 'all' && !expanded && pool.length > LIMIT);
+  chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === current)));
+  if (line.textContent !== LINES[current]) { line.classList.add('is-swap'); setTimeout(() => { line.textContent = LINES[current]; line.classList.remove('is-swap'); }, reduce ? 0 : 220); }
+};
+const place = (vis, animate) => {
   /* entrance is a transition on .rv, so a quick second click retargets from where the card is instead of restarting */
   const fresh = [];
   cards.forEach(c => { const on = vis.includes(c); if (!on) { c.hidden = true; return; } if (c.hidden) { c.hidden = false; if (animate && !reduce) { c.classList.remove('in'); fresh.push(c); return; } } c.classList.add('in'); });
   if (fresh.length) { void grid.offsetWidth; fresh.forEach((c, n) => { c.style.setProperty('--d', (n % 3) * 80 + 'ms'); c.classList.add('in'); }); }
-  more.hidden = !(current === 'all' && !expanded && pool.length > LIMIT);
-  chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === current)));
-  if (line.textContent !== LINES[current]) { line.classList.add('is-swap'); setTimeout(() => { line.textContent = LINES[current]; line.classList.remove('is-swap'); }, reduce ? 0 : 220); }
 };
 const setFilter = (k, a = true) => { current = k; expanded = false; apply(a); };
 chips.forEach(c => c.addEventListener('click', () => setFilter(c.dataset.f)));
@@ -1237,7 +1252,24 @@ apply(false);
 
 /* viewer */
 const abtT = document.getElementById('abtTog'), abtM = document.getElementById('abtMore');
-if (abtT && abtM) abtT.addEventListener('click', () => { const o = abtM.hasAttribute('data-clamp'); if (o) abtM.removeAttribute('data-clamp'); else abtM.setAttribute('data-clamp', ''); abtT.setAttribute('aria-expanded', String(o)); abtT.firstElementChild.textContent = o ? 'See less' : 'See more'; });
+if (abtT && abtM) {
+  /* line-clamp cannot animate, so the height is tweened between the clamped and full heights, then the clamp is restored or dropped */
+  const rmA = matchMedia('(prefers-reduced-motion: reduce)').matches; let endA = null;
+  const settle = () => { abtM.style.height = abtM.style.overflow = abtM.style.transition = ''; if (endA) { abtM.removeEventListener('transitionend', endA); endA = null; } };
+  abtT.addEventListener('click', () => {
+    const open = abtT.getAttribute('aria-expanded') !== 'true';
+    const from = abtM.offsetHeight; settle();
+    abtT.setAttribute('aria-expanded', String(open)); abtT.firstElementChild.textContent = open ? 'See less' : 'See more';
+    if (open) abtM.removeAttribute('data-clamp'); else abtM.setAttribute('data-clamp', '');
+    const to = abtM.offsetHeight;
+    if (rmA || from === to) return;
+    if (!open) abtM.removeAttribute('data-clamp');
+    abtM.style.overflow = 'hidden'; abtM.style.height = from + 'px'; void abtM.offsetHeight;
+    abtM.style.transition = 'height 0.4s var(--ease)'; abtM.style.height = to + 'px';
+    endA = (ev) => { if (ev.target !== abtM || ev.propertyName !== 'height') return; settle(); if (!open) abtM.setAttribute('data-clamp', ''); };
+    abtM.addEventListener('transitionend', endA);
+  });
+}
 const dlg = $('#viewer'), vImg = $('#v-img'), vT = $('#v-t'), vM = $('#v-m'), vX = $('#v-x'), vCs = $('#v-cs');
 let idx = 0, order = [];
 const show = (i) => {
@@ -1587,8 +1619,17 @@ document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click'
   const f = document.getElementById('briefF'), st = document.getElementById('b-s');
   const open = () => { st.textContent = ''; dlg.showModal(); setTimeout(() => f.elements.name.focus(), 60); };
   document.querySelectorAll('[data-brief]').forEach(a => a.addEventListener('click', (ev) => { ev.preventDefault(); open(); }));
-  document.getElementById('b-x').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
+  /* exit mirrors the entrance: play the closing animation, then close the dialog */
+  const shut = () => {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dlg.close(); return; }
+    dlg.classList.add('closing'); let done = false;
+    const fin = () => { if (done) return; done = true; dlg.classList.remove('closing'); dlg.close(); };
+    dlg.addEventListener('animationend', fin, { once: true }); setTimeout(fin, 320);
+  };
+  document.getElementById('b-x').addEventListener('click', shut);
+  dlg.addEventListener('click', (ev) => { if (ev.target === dlg) shut(); });
+  dlg.addEventListener('cancel', (ev) => { ev.preventDefault(); shut(); });
   const text = () => {
     const d = new FormData(f), need = d.getAll('need').join(', ') || 'Not specified';
     return 'New project enquiry\n\nName: ' + d.get('name').trim() + (d.get('email').trim() ? '\nEmail: ' + d.get('email').trim() : '') + '\nNeeds: ' + need + '\nBudget: ' + (d.get('budget') || 'Not sure yet') + '\n\n' + d.get('msg').trim();
