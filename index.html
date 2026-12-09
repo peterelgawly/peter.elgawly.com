@@ -53,6 +53,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 .mono { font-family: var(--mono); }
 .label { font-family: var(--display); font-weight: 800; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.label[data-n]::before { content: attr(data-n) " / "; color: var(--accent-hi); font-variant-numeric: tabular-nums; }
+.label__m { opacity: 0.6; font-weight: 600; letter-spacing: 0.1em; }
 .grad { background: linear-gradient(90deg, #fff 35%, #d8cbc6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-o { background: linear-gradient(90deg, var(--accent-lo), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -248,7 +250,9 @@ html:not(.js) .xcard { position: static; }
 .foot__legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 56px; font-size: 0.875rem; color: rgb(255 255 255 / 0.7); }
 .foot__legal a:hover { color: #fff; }
 .foot__links { display: flex; gap: 24px; }
-.foot__mark { display: block; width: 100%; margin: 40px 0 -1.4vw; height: auto; fill: rgb(255 255 255 / 0.32); pointer-events: none; user-select: none; }
+.foot__mark { display: block; width: 100%; margin: 40px 0 -1.2vw; overflow: clip; white-space: nowrap; line-height: 0.8; font-family: var(--display); font-weight: 800; color: rgb(255 255 255 / 0.32); pointer-events: none; user-select: none; }
+.foot__mark span { display: block; width: max-content; font-size: 11vw; margin-inline: auto; }
+.foot__mark i { display: inline-block; font-style: normal; transform-origin: 50% 90%; will-change: transform; }
 @media (max-width: 860px) { .foot__rule { padding-top: 96px; } .foot__cols { gap: 36px 48px; padding-top: 48px; } .foot__hi { padding-top: 64px; } }
 
 
@@ -620,7 +624,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
     <div class="abt__in">
       <div class="abt__ph mk"><img src="img/portrait.webp" alt="Portrait of Peter Elgawly" width="900" height="900" loading="lazy"></div>
       <div class="abt__tx">
-        <p class="label rv">About</p>
+        <p class="label rv" data-n="01">About<span class="label__m"> · Cairo, EG</span></p>
         <h2 id="about-h" class="grad">We’ve been delivering for 10+ years.</h2>
         <p class="abt__more rv" style="--d:100ms" id="abtMore" data-clamp>I’m Peter Elgawly, an Art Director from Cairo. With a decade of experience, I’ve honed my expertise in branding, art direction, visual communication, social media, print, web, UI/UX design, and packaging. At the forefront of visual innovation, I craft compelling narratives through design, blending artistry with strategic thinking. My work transcends traditional aesthetics, embedding each project with a unique identity that resonates with audiences. I thrive on collaboration, bringing concepts to life with creativity and precision. Armed with a bachelor’s degree in Applied Arts, I approach challenges with a clear ambition: to push boundaries and deliver results that not only meet but exceed expectations.</p>
         <button type="button" class="abt__tog rv" style="--d:140ms" id="abtTog" aria-expanded="false" aria-controls="abtMore"><span>See more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -641,7 +645,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   <section class="work" id="work" aria-labelledby="work-h">
     <div class="work__stick">
       <div class="work__head">
-        <div class="work__t"><p class="label">Selected work</p><h2 id="work-h" class="grad">Brands I’ve been part of.</h2></div>
+        <div class="work__t"><p class="label" data-n="02">Selected work<span class="label__m"> · 16 of 48</span></p><h2 id="work-h" class="grad">Brands I’ve been part of.</h2></div>
         <p class="work__hint" aria-hidden="true">Keep scrolling</p>
       </div>
       <div class="hg" id="hg" tabindex="0" aria-label="Featured projects">
@@ -1018,7 +1022,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 
 
   <section class="sec svc" id="services" aria-labelledby="svc-h">
-    <div class="sechead is-left"><p class="label rv">Services</p><h2 id="svc-h" class="grad">Six disciplines, one desk.</h2></div>
+    <div class="sechead is-left"><p class="label rv" data-n="03">Services<span class="label__m"> · 06 disciplines</span></p><h2 id="svc-h" class="grad">Six disciplines, one desk.</h2></div>
     <ul class="svc__list" id="svcList">
 <li><a class="svc__r rv" style="--d:0ms" href="#archive" data-jump="branding" data-img="img/ahmad-al-flafel.webp"><span class="svc__n">01</span><span class="svc__t">Branding</span><span class="svc__d">Branding and rebranding, Corporate identity, Personal branding, Brand strategy</span><span class="svc__c">9 projects</span></a></li>
 <li><a class="svc__r rv" style="--d:50ms" href="#archive" data-jump="social" data-img="img/magnet.webp"><span class="svc__n">02</span><span class="svc__t">Social media</span><span class="svc__d">Social media design, Content creation, Campaign design, Ad creatives</span><span class="svc__c">16 projects</span></a></li>
@@ -1031,7 +1035,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   </section>
 
   <section class="sec trust2" id="clients" aria-labelledby="cl-h">
-    <div class="sechead"><p class="label rv">Clients</p><h2 id="cl-h" class="grad">100+ clients. Every one mattered.</h2></div>
+    <div class="sechead"><p class="label rv" data-n="04">Clients<span class="label__m"> · 100+ brands</span></p><h2 id="cl-h" class="grad">100+ clients. Every one mattered.</h2></div>
     <div class="mq mq--3" role="img" aria-label="Client logos: Palo Alto Networks, MCS, Kaspersky, Google Cloud Security, Trellix, F5, Infoblox, OpenText, Thales, Ikarus Electric, Saudi Aramco, Cyshield, The Alpha Talks, Egyptian Padel Federation, seven, mobica, Taseese, Ethics, Orascom Construction, Riyad Bank, QNB, Al Rajhi Bank, NBK, National Bank of Egypt, GIB, EBank, Doha Bank, anb, Banque Misr, Lotus Pharmacies, Magnet, Beltone, RDNA, TAQA Distribution, Daikin, Tetco, GACA, Fluency, Saudi Tourism Authority, SANS, SABIC, ADNOC, eni, Gastec, ENGIE, Al Nas Hospital, Fine, Ahmad Al Flafel, FDC Summit, EG Master, Lasheen Holding, Rhodes, Savola, Spimaco, EgyptAir, Al-Futtaim, Falcon Group and jtny."><div class="mq__row"><div class="mq__track"><img src="img/logos-row1.webp" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.webp" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.webp" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.webp" alt="" width="6389" height="110" loading="lazy" decoding="async"></div></div><div class="mq__row is-rev"><div class="mq__track"><img src="img/logos-row2.webp" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.webp" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.webp" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.webp" alt="" width="6302" height="110" loading="lazy" decoding="async"></div></div><div class="mq__row"><div class="mq__track"><img src="img/logos-row3.webp" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.webp" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.webp" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.webp" alt="" width="5704" height="110" loading="lazy" decoding="async"></div></div></div>
     <!-- DEMO TESTIMONIALS: placeholder wording. Replace with the real quotes (with permission) before launch. -->
     <div class="tms">
@@ -1042,7 +1046,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   </section>
 
   <section class="sec proc" id="process" aria-labelledby="pr-h">
-    <div class="sechead is-left"><p class="label rv">How we work</p><h2 id="pr-h" class="grad">From brief to guidelines.</h2></div>
+    <div class="sechead is-left"><p class="label rv" data-n="05">How we work<span class="label__m"> · 4 steps</span></p><h2 id="pr-h" class="grad">From brief to guidelines.</h2></div>
     <ol class="steps draw" id="steps">
       <li class="step"><h3>Discover</h3><div><p>Values, audience and market position of the brand.</p><p class="step__g">Brand values, audience, market position</p></div></li>
       <li class="step"><h3>Define</h3><div><p>The positioning and voice behind every design decision.</p><p class="step__g">Positioning, brand voice, design direction</p></div></li>
@@ -1083,7 +1087,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   <div class="black black--2">
   <section class="sec" id="experience" aria-labelledby="exp-h" style="padding-top:40px">
     <div class="panel">
-      <div class="sechead" style="justify-items:start;text-align:left"><p class="label rv">Experience</p><h2 id="exp-h" class="grad rv" style="--d:80ms;max-width:20ch">Eleven years, eight studios and agencies.</h2></div>
+      <div class="sechead" style="justify-items:start;text-align:left"><p class="label rv" data-n="06">Experience<span class="label__m"> · 11+ years</span></p><h2 id="exp-h" class="grad rv" style="--d:80ms;max-width:20ch">Eleven years, eight studios and agencies.</h2></div>
       <div class="tabs rv" role="group" aria-label="Period"><button type="button" class="chip" data-g="0" aria-pressed="true">Recent</button><button type="button" class="chip" data-g="1" aria-pressed="false">Earlier</button></div>
       <div class="exp rv">
         <div class="qs" id="qs" role="tablist" aria-label="Roles">
@@ -1137,7 +1141,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
     <div class="foot__act"><a href="mailto:peter@elgawly.com?subject=New%20project">Email me</a><a href="https://wa.link/2zgrlf">WhatsApp</a></div>
   </div>
   <div class="foot__legal"><span>© 2026 Peter Elgawly</span><span class="foot__links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#top">Back to top</a></span></div>
-  <svg class="foot__mark" viewBox="0 0 1000 112" role="img" aria-label="Peter Elgawly"><text x="0" y="104" font-family="Inter, sans-serif" font-weight="800" font-size="104" textLength="1000" lengthAdjust="spacing">PETER ELGAWLY</text></svg>
+  <div class="foot__mark" id="footMark" role="img" aria-label="Peter Elgawly"><span aria-hidden="true">PETER ELGAWLY</span></div>
 </footer>
 
 <dialog class="brief" id="brief" aria-labelledby="b-t">
@@ -1385,6 +1389,33 @@ measureAll(); addEventListener('resize', measureAll);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAll);
 const spObs = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('sp-in'); spObs.unobserve(en.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
 splitInfo.forEach(h => { if (h.id === 'h1') setTimeout(() => h.classList.add('sp-in'), 250); else spObs.observe(h); });
+
+/* scroll-lit headlines */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const lit = splitInfo.filter(h => h.id !== 'h1'); let tk = false;
+  const upd = () => { tk = false; const vh = innerHeight; lit.forEach(h => { const r = h.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh) return; const p = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.42))); const w = h.querySelectorAll('.sw'); w.forEach((e, i) => { const o = Math.min(1, Math.max(0, p * (w.length + 1) - i)); e.style.opacity = (0.2 + 0.8 * o).toFixed(3); }); }); };
+  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+}
+
+/* footer name */
+(() => { const m = document.getElementById('footMark'); if (!m) return; const lines = [...m.children];
+  const G = lines.map(sp => { const t = sp.textContent; sp.textContent = ''; return [...t].map(ch => { const i = document.createElement('i'); i.textContent = ch === ' ' ? ' ' : ch; sp.appendChild(i); return i; }); });
+  const fit = () => lines.forEach(sp => { sp.style.fontSize = '100px'; const w = sp.getBoundingClientRect().width; sp.style.fontSize = (100 * m.clientWidth / w) + 'px'; });
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let tk = false;
+  const upd = () => { tk = false; const vh = innerHeight; const p = rm ? 1 : Math.min(1, Math.max(0, 1 - (document.documentElement.scrollHeight - scrollY - vh) / (vh * 0.3)));
+    G.forEach((L, li) => { const n = L.length; L.forEach((e, i) => { const u = (i - (n - 1) / 2) / ((n - 1) / 2), k = Math.min(1, Math.max(0, p * 1.3 - li * 0.2)), q = 1 - k * k * (3 - 2 * k);
+      e.style.transform = q < 0.002 ? 'none' : `translateY(${(q * (30 + 110 * u * u)).toFixed(2)}%) rotate(${(q * u * 22).toFixed(2)}deg)`; }); });
+  };
+  fit(); addEventListener('resize', () => { fit(); upd(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); upd(); });
+  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd(); })();
+
+/* footer text motion */
+(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const T = [...document.querySelectorAll('.foot__cols h3, .foot__cols li, .foot__soc, .foot__hi h3, .foot__hi h4, .foot__act, .foot__legal')]; let tk = false;
+  T.forEach(e => { e.style.willChange = 'transform, opacity'; });
+  const upd = () => { tk = false; const vh = innerHeight; T.forEach((e, i) => { const r = e.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh * 0.98 - r.top) / (vh * 0.3))), q = 1 - p * p * (3 - 2 * p);
+    e.style.transform = q < 0.002 ? '' : `translateY(${(q * 70).toFixed(1)}px) rotate(${(q * -2.5).toFixed(2)}deg)`; e.style.opacity = (1 - q).toFixed(3); }); };
+  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); addEventListener('resize', upd); upd(); })();
 
 /* reveal */
 const rvObs = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rvObs.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
