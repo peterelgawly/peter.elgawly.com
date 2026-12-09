@@ -170,10 +170,11 @@ html.js .mq__row.is-rev .mq__track { animation-direction: reverse; animation-dur
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
 .card__btn { display: grid; gap: 14px; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .card__img { position: relative; display: block; aspect-ratio: 7 / 5; overflow: hidden; border-radius: var(--r-md); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
-.card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
 .card__tag { position: absolute; left: 14px; bottom: 14px; padding: 7px 14px; border-radius: 4px; background: #fff; color: #000; font-size: 0.75rem; font-weight: 600; }
 html.js .card__tag { opacity: 0; transform: translateY(10px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
-.card__btn:hover .card__img img, .card__btn:focus-visible .card__img img { transform: scale(1.06); }
+.card__btn:focus-visible .card__img img { transform: scale(1.06); }
+@media (hover: hover) { .card__btn:hover .card__img img { transform: scale(1.06); } }
 .card__btn:hover .card__tag, .card__btn:focus-visible .card__tag { opacity: 1; transform: none; }
 .card__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: var(--r-md); }
 .card__title { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; transition: color 0.2s var(--ease); }
@@ -315,8 +316,9 @@ html:not(.js) .xcard { position: static; }
 .hg__c:nth-child(3n+2) .hg__img { aspect-ratio: 4 / 5; }
 .hg .hg__c.hg__c--n { width: clamp(200px, min(28vw, 38svh), 420px); }
 .hg .hg__c.hg__c--w { width: clamp(250px, min(44vw, 68svh), 640px); }
-.hg__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-.hg__b:hover img, .hg__b:focus-visible img { transform: scale(1.06); }
+.hg__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+.hg__b:focus-visible img { transform: scale(1.06); }
+@media (hover: hover) { .hg__b:hover img { transform: scale(1.06); } }
 .hg__b:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: var(--r-md); }
 .hg__t { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.2; transition: color 0.2s var(--ease); }
 .hg__b:hover .hg__t { color: var(--accent-hi); }
@@ -479,11 +481,11 @@ html:not(.js) .sg-p { stroke-dashoffset: 0; }
 .btn--d { background: rgb(255 255 255 / 0.03); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 0 14px rgb(255 255 255 / 0.1); }
 .btn--d:hover { background: rgb(255 255 255 / 0.07); }
 .bt__l { position: relative; display: block; overflow: hidden; line-height: 1.5; }
-.bt__l > span { display: block; transition: transform 0.75s cubic-bezier(0.19, 1, 0.22, 1); }
+.bt__l > span { display: block; transition: transform 0.4s var(--ease); }
 .bt__l > span + span { position: absolute; left: 0; top: 100%; }
 .btn:hover .bt__l > span, .btn:focus-visible .bt__l > span { transform: translateY(-100%); }
-.bt__o { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #010101; flex: none; transition: background-color 0.3s ease, width 0.5s var(--ease); }
-.bt__o svg { width: 15px; height: 15px; transition: rotate 0.5s ease; }
+.bt__o { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #010101; flex: none; transition: background-color 0.3s ease, width 0.35s var(--ease); }
+.bt__o svg { width: 15px; height: 15px; transition: rotate 0.4s var(--ease); }
 .btn:hover .bt__o svg, .btn:focus-visible .bt__o svg { rotate: 1turn; }
 .btn--w { padding: 0 24px 0 56px; }
 .btn--w .bt__o { position: absolute; left: 4px; top: 4px; bottom: 4px; width: 40px; height: auto; justify-content: flex-start; padding-left: 12px; background: #000; color: var(--accent); z-index: -1; }
