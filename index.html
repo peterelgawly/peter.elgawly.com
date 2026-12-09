@@ -279,7 +279,7 @@ html:not(.js) .xcard { position: static; }
 
 /* ---- v5: hero strip ---- */
 .strip { min-width: 0; overflow: clip; padding-block: 16px 100px; margin-block: -10px -10px; animation: heroIn 1.2s var(--ease) 0.7s both; }
-.strip__rot { margin-inline: -3%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.strip__rot { margin-inline: -3%; padding-block: 40px 130px; margin-block: -40px -130px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .strip__track { display: flex; width: max-content; }
 
 .strip__track img { flex: none; height: clamp(140px, 13vw, 200px); width: auto; object-fit: cover; transform: translateY(var(--cy, 0px)) rotate(var(--cr, 0deg)); transform-origin: 50% 50%; border-radius: 14px; margin-right: 14px; box-shadow: 0 14px 40px rgb(0 0 0 / 0.4); }
@@ -347,6 +347,11 @@ html:not(.pin) .work__bar, html:not(.pin) .work__hint { display: none; }
 .abt__tx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: start; }
 .abt__tx h2 { font-size: clamp(2rem, 1rem + 3vw, 3.25rem); max-width: 16ch; }
 .abt__tx p:not(.label) { color: var(--ink-2); max-width: 54ch; font-size: 1.0625rem; }
+.abt__tog { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; font-family: var(--display); font-weight: 700; font-size: 0.9375rem; color: var(--accent-hi); cursor: pointer; }
+.abt__tog svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+.abt__tog[aria-expanded="true"] svg { transform: rotate(180deg); }
+.abt__tog:hover { color: #fff; }
+.abt__more[data-clamp] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .abt__nums { display: flex; flex-wrap: wrap; gap: 12px 48px; padding-block: 8px; }
 .stat b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.875rem; }
@@ -612,8 +617,9 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
       <div class="abt__ph mk"><img src="img/portrait.jpg" alt="Portrait of Peter Elgawly" width="900" height="900" loading="lazy"></div>
       <div class="abt__tx">
         <p class="label rv">About</p>
-        <h2 id="about-h" class="grad">An art director in Cairo, with 10+ years of building brands.</h2>
-        <p class="rv" style="--d:100ms">Eleven years across branding, social media, print, web, UI/UX and packaging, with a degree from the Higher Institute of Applied Arts. Banks, cybersecurity, food, travel, pharmacies: every brand gets an identity of its own, in Egypt, Saudi Arabia, the UAE, Kuwait, Jordan, Lebanon, Iraq and Turkey.</p>
+        <h2 id="about-h" class="grad">We’ve been delivering for 10+ years.</h2>
+        <p class="abt__more rv" style="--d:100ms" id="abtMore" data-clamp>I’m Peter Elgawly, an Art Director from Cairo. With a decade of experience, I’ve honed my expertise in branding, art direction, visual communication, social media, print, web, UI/UX design, and packaging. At the forefront of visual innovation, I craft compelling narratives through design, blending artistry with strategic thinking. My work transcends traditional aesthetics, embedding each project with a unique identity that resonates with audiences. I thrive on collaboration, bringing concepts to life with creativity and precision. Armed with a bachelor’s degree in Applied Arts, I approach challenges with a clear ambition: to push boundaries and deliver results that not only meet but exceed expectations.</p>
+        <button type="button" class="abt__tog rv" style="--d:140ms" id="abtTog" aria-expanded="false" aria-controls="abtMore"><span>See more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="abt__nums rv" style="--d:180ms">
           <div class="stat"><b data-count="11" data-suffix="+">11+</b><span>Years</span></div>
           <div class="stat"><b data-count="27">27</b><span>Sectors</span></div>
@@ -636,19 +642,22 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
       </div>
       <div class="hg" id="hg" tabindex="0" aria-label="Featured projects">
         <ul class="hg__track" id="hgTrack">
-<li class="hg__c"><button type="button" class="hg__b" data-open="0" data-feat><span class="hg__img mk"><img src="img/ahmad-al-flafel.webp" alt="Ahmad Al Flafel, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Ahmad Al Flafel</span><span class="hg__m">Branding, Jordan, 2018</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="1" data-feat><span class="hg__img mk"><img src="img/ikarus.webp" alt="Ikarus Electric, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Ikarus Electric</span><span class="hg__m">Branding, Egypt, 2025</span></button></li>
-<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="10" data-feat><span class="hg__img mk" style="aspect-ratio:340/339"><img src="img/p/egyptair-1.webp" alt="EgyptAir, social media work" width="340" height="339" loading="lazy" decoding="async"></span><span class="hg__t">EgyptAir</span><span class="hg__m">Social media, Egypt, 2017</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="2" data-feat><span class="hg__img mk"><img src="img/momentum.webp" alt="Momentum Development, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Momentum Development</span><span class="hg__m">Branding, Turkey, 2018</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="16" data-feat><span class="hg__img mk"><img src="img/magnet.webp" alt="Magnet, social media work" loading="lazy" decoding="async"></span><span class="hg__t">Magnet</span><span class="hg__m">Social media, Egypt, 2026</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="4" data-feat><span class="hg__img mk"><img src="img/arcsphere.webp" alt="Arcsphere, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Arcsphere</span><span class="hg__m">Branding, Egypt and Saudi Arabia, 2025</span></button></li>
-<li class="hg__c hg__c--w"><button type="button" class="hg__b" data-open="31" data-feat><span class="hg__img mk" style="aspect-ratio:644/312"><img src="img/p/palo-alto-2.webp" alt="Palo Alto Networks, visual communication work" width="644" height="312" loading="lazy" decoding="async"></span><span class="hg__t">Palo Alto Networks</span><span class="hg__m">Visual communication, Egypt, 2026</span></button></li>
-<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="3" data-feat><span class="hg__img mk" style="aspect-ratio:340/341"><img src="img/p/egmaster-2.webp" alt="EG Master Group, branding work" width="340" height="341" loading="lazy" decoding="async"></span><span class="hg__t">EG Master Group</span><span class="hg__m">Branding, Egypt, 2018</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="21" data-feat><span class="hg__img mk"><img src="img/tasees.webp" alt="Tasees, social media work" loading="lazy" decoding="async"></span><span class="hg__t">Tasees</span><span class="hg__m">Social media, Saudi Arabia, 2025</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="5" data-feat><span class="hg__img mk"><img src="img/epf.webp" alt="Egyptian Padel Federation, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Egyptian Padel Federation</span><span class="hg__m">Branding, Egypt, 2019</span></button></li>
-<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="25" data-feat><span class="hg__img mk" style="aspect-ratio:1093/1089"><img src="img/p/nissan-1.webp" alt="Nissan Qashqai, advertising work" width="1093" height="1089" loading="lazy" decoding="async"></span><span class="hg__t">Nissan Qashqai</span><span class="hg__m">Advertising, Lebanon, 2023</span></button></li>
-<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="17" data-feat><span class="hg__img mk" style="aspect-ratio:336/420"><img src="img/p/orascom-4.webp" alt="Orascom Services, social media work" width="336" height="420" loading="lazy" decoding="async"></span><span class="hg__t">Orascom Services</span><span class="hg__m">Social media, Egypt, 2026</span></button></li>
-        <li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="18" data-feat><span class="hg__img mk" style="aspect-ratio:228/285"><img src="img/p/beltone-2.webp" alt="Beltone, social media work" width="228" height="285" loading="lazy" decoding="async"></span><span class="hg__t">Beltone</span><span class="hg__m">Social media, Egypt</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="25" data-feat><span class="hg__img mk" style="aspect-ratio:1600/1594"><img src="img/p/nissan-1.webp" alt="Nissan Qashqai, advertising work" width="1600" height="1594" loading="lazy" decoding="async"></span><span class="hg__t">Nissan Qashqai</span><span class="hg__m">Advertising, Lebanon, 2023</span></button></li>
+<li class="hg__c hg__c--w"><button type="button" class="hg__b" data-open="31" data-feat><span class="hg__img mk" style="aspect-ratio:1368/684"><img src="img/p/palo-alto-2.webp" alt="Palo Alto Networks, visual communication work" width="1368" height="684" loading="lazy" decoding="async"></span><span class="hg__t">Palo Alto Networks</span><span class="hg__m">Visual communication, Egypt, 2026</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="10" data-feat><span class="hg__img mk" style="aspect-ratio:1178/1178"><img src="img/p/egyptair-1.webp" alt="EgyptAir, social media work" width="1178" height="1178" loading="lazy" decoding="async"></span><span class="hg__t">EgyptAir</span><span class="hg__m">Social media, Egypt, 2017</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="18" data-feat><span class="hg__img mk" style="aspect-ratio:750/938"><img src="img/p/beltone-2.webp" alt="Beltone, social media work" width="750" height="938" loading="lazy" decoding="async"></span><span class="hg__t">Beltone</span><span class="hg__m">Social media, Egypt, 2026</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="17" data-feat><span class="hg__img mk" style="aspect-ratio:746/932"><img src="img/p/orascom-8.webp" alt="Orascom Services, social media work" width="746" height="932" loading="lazy" decoding="async"></span><span class="hg__t">Orascom Services</span><span class="hg__m">Social media, Egypt, 2026</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="32" data-feat><span class="hg__img mk" style="aspect-ratio:1600/2000"><img src="img/p/ai-poster-1.webp" alt="AI and LLMs in the Enterprise, visual communication work" width="1600" height="2000" loading="lazy" decoding="async"></span><span class="hg__t">AI and LLMs in the Enterprise</span><span class="hg__m">Visual communication, Egypt, 2026</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="9" data-feat><span class="hg__img mk" style="aspect-ratio:1398/1920"><img src="img/p/daikin-1.webp" alt="Daikin, social media work" width="1398" height="1920" loading="lazy" decoding="async"></span><span class="hg__t">Daikin</span><span class="hg__m">Social media, Egypt, 2024</span></button></li>
+<li class="hg__c hg__c--w"><button type="button" class="hg__b" data-open="1" data-feat><span class="hg__img mk" style="aspect-ratio:1552/872"><img src="img/p/ikarus-5.webp" alt="Ikarus Electric, branding work" width="1552" height="872" loading="lazy" decoding="async"></span><span class="hg__t">Ikarus Electric</span><span class="hg__m">Branding, Egypt, 2025</span></button></li>
+<li class="hg__c hg__c--w"><button type="button" class="hg__b" data-open="47" data-feat><span class="hg__img mk" style="aspect-ratio:1536/1030"><img src="img/p/helmy-farms-4.webp" alt="Helmy Farms, packaging work" width="1536" height="1030" loading="lazy" decoding="async"></span><span class="hg__t">Helmy Farms</span><span class="hg__m">Packaging, Egypt, 2025</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="3" data-feat><span class="hg__img mk" style="aspect-ratio:744/744"><img src="img/p/egmaster-2.webp" alt="EG Master Group, branding work" width="744" height="744" loading="lazy" decoding="async"></span><span class="hg__t">EG Master Group</span><span class="hg__m">Branding, Egypt, 2018</span></button></li>
+<li class="hg__c hg__c--w"><button type="button" class="hg__b" data-open="8" data-feat><span class="hg__img mk" style="aspect-ratio:1422/800"><img src="img/p/seif-el-hakim-3.webp" alt="Seif El Hakim, branding work" width="1422" height="800" loading="lazy" decoding="async"></span><span class="hg__t">Seif El Hakim</span><span class="hg__m">Branding, Egypt, 2025</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="14" data-feat><span class="hg__img mk" style="aspect-ratio:888/888"><img src="img/p/seven-2.webp" alt="seven, social media work" width="888" height="888" loading="lazy" decoding="async"></span><span class="hg__t">seven</span><span class="hg__m">Social media, Egypt, 2023</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="16" data-feat><span class="hg__img mk" style="aspect-ratio:758/948"><img src="img/p/magnet-6.webp" alt="Magnet, social media work" width="758" height="948" loading="lazy" decoding="async"></span><span class="hg__t">Magnet</span><span class="hg__m">Social media, Egypt, 2026</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="36" data-feat><span class="hg__img mk" style="aspect-ratio:1208/1208"><img src="img/p/hni-lms-3.webp" alt="HNI LMS app, ui/ux work" width="1208" height="1208" loading="lazy" decoding="async"></span><span class="hg__t">HNI LMS app</span><span class="hg__m">UI/UX, Egypt and the Gulf, 2023</span></button></li>
+<li class="hg__c hg__c--w"><button type="button" class="hg__b" data-open="12" data-feat><span class="hg__img mk" style="aspect-ratio:1600/592"><img src="img/p/jtny-1.webp" alt="jtny, social media work" width="1600" height="592" loading="lazy" decoding="async"></span><span class="hg__t">jtny</span><span class="hg__m">Social media, Egypt, 2025</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="26" data-feat><span class="hg__img mk" style="aspect-ratio:1600/1543"><img src="img/p/etala-5.webp" alt="Etala, ElManara, advertising work" width="1600" height="1543" loading="lazy" decoding="async"></span><span class="hg__t">Etala, ElManara</span><span class="hg__m">Advertising, Egypt, 2022</span></button></li>
         </ul>
       </div>
       <div class="work__bar" aria-hidden="true"><i id="hgBar"></i></div>
@@ -1018,7 +1027,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   </section>
 
   <section class="sec trust2" id="clients" aria-labelledby="cl-h">
-    <div class="sechead"><p class="label rv">Clients</p><h2 id="cl-h" class="grad">100+ clients and counting.</h2></div>
+    <div class="sechead"><p class="label rv">Clients</p><h2 id="cl-h" class="grad">100+ clients. Every one mattered.</h2></div>
     <div class="mq" role="img" aria-label="Client logos: Palo Alto Networks, MCS, Kaspersky, Google Cloud Security, Trellix, F5, Infoblox, OpenText, Thales, Ikarus Electric, Saudi Aramco, Cyshield, The Alpha Talks, Egyptian Padel Federation, seven, mobica, Taseese, Ethics, Orascom Construction, Riyad Bank, QNB, Al Rajhi Bank, NBK, National Bank of Egypt, GIB, EBank, Doha Bank, anb, Banque Misr, Lotus Pharmacies, Magnet, Beltone, RDNA, TAQA Distribution, Daikin, Tetco, GACA, Fluency, Saudi Tourism Authority, SANS, SABIC, ADNOC, eni, Gastec, ENGIE, Al Nas Hospital, Fine, Ahmad Al Flafel, FDC Summit, EG Master, Lasheen Holding, Rhodes, Savola, Spimaco, EgyptAir, Al-Futtaim, Falcon Group and jtny."><div class="mq__row"><div class="mq__track"><img src="img/logos-0.webp" alt="" width="2255" loading="lazy" decoding="async"><img src="img/logos-0.webp" alt="" width="2255" loading="lazy" decoding="async"><img src="img/logos-0.webp" alt="" width="2255" loading="lazy" decoding="async"><img src="img/logos-0.webp" alt="" width="2255" loading="lazy" decoding="async"></div></div><div class="mq__row is-rev"><div class="mq__track"><img src="img/logos-1.webp" alt="" width="2255" loading="lazy" decoding="async"><img src="img/logos-1.webp" alt="" width="2255" loading="lazy" decoding="async"><img src="img/logos-1.webp" alt="" width="2255" loading="lazy" decoding="async"><img src="img/logos-1.webp" alt="" width="2255" loading="lazy" decoding="async"></div></div></div>
     <!-- DEMO TESTIMONIALS: placeholder wording. Replace with the real quotes (with permission) before launch. -->
     <div class="tms">
@@ -1048,12 +1057,12 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 
   <section class="cta" id="contact" aria-labelledby="cta-h">
     <div class="cta__stick">
-      <div class="fl" style="left:12%;top:10%;width:clamp(110px,12vw,190px);aspect-ratio:4/5" data-s="-0.14"><img src="img/orascom.webp" alt="" loading="lazy"></div>
-      <div class="fl" style="right:10%;top:8%;width:clamp(120px,13vw,210px);aspect-ratio:1/1" data-s="0.12"><img src="img/palo-alto.webp" alt="" loading="lazy"></div>
-      <div class="fl" style="left:5%;bottom:12%;width:clamp(120px,14vw,220px);aspect-ratio:5/4" data-s="0.1"><img src="img/valley-red-sea.webp" alt="" loading="lazy"></div>
+      <div class="fl" style="left:12%;top:10%;width:clamp(110px,12vw,190px);aspect-ratio:746/932" data-s="-0.14"><img src="img/p/orascom-8.webp" alt="" loading="lazy"></div>
+      <div class="fl" style="right:10%;top:8%;width:clamp(120px,13vw,210px);aspect-ratio:1368/684" data-s="0.12"><img src="img/p/palo-alto-2.webp" alt="" loading="lazy"></div>
+      <div class="fl" style="left:5%;bottom:12%;width:clamp(120px,14vw,220px);aspect-ratio:1178/1178" data-s="0.1"><img src="img/p/egyptair-1.webp" alt="" loading="lazy"></div>
       <div class="fl" style="right:4%;top:40%;width:clamp(100px,11vw,170px);aspect-ratio:3/4" data-s="-0.2"><img src="img/hero.jpg" alt="Peter Elgawly in a red beam of light" loading="lazy" style="object-position:78% 40%"></div>
-      <div class="fl" style="left:34%;bottom:3%;width:clamp(100px,11vw,170px);aspect-ratio:1/1" data-s="0.18"><img src="img/seven.webp" alt="" loading="lazy"></div>
-      <div class="fl" style="right:22%;bottom:6%;width:clamp(100px,11vw,170px);aspect-ratio:4/5" data-s="-0.1"><img src="img/beltone.webp" alt="" loading="lazy"></div>
+      <div class="fl" style="left:34%;bottom:3%;width:clamp(100px,11vw,170px);aspect-ratio:1600/1594" data-s="0.18"><img src="img/p/nissan-1.webp" alt="" loading="lazy"></div>
+      <div class="fl" style="right:22%;bottom:6%;width:clamp(100px,11vw,170px);aspect-ratio:1600/2000" data-s="-0.1"><img src="img/p/ai-poster-1.webp" alt="" loading="lazy"></div>
       <div class="cta__t">
         <p class="label">Open to freelance work</p>
         <h2 id="cta-h">Have a brand to build? Let’s talk.</h2>
@@ -1206,6 +1215,8 @@ $$('[data-jump]').forEach(a => a.addEventListener('click', (ev) => { ev.preventD
 apply(false);
 
 /* viewer */
+const abtT = document.getElementById('abtTog'), abtM = document.getElementById('abtMore');
+if (abtT && abtM) abtT.addEventListener('click', () => { const o = abtM.hasAttribute('data-clamp'); if (o) abtM.removeAttribute('data-clamp'); else abtM.setAttribute('data-clamp', ''); abtT.setAttribute('aria-expanded', String(o)); abtT.firstElementChild.textContent = o ? 'See less' : 'See more'; });
 const dlg = $('#viewer'), vImg = $('#v-img'), vT = $('#v-t'), vM = $('#v-m'), vX = $('#v-x'), vCs = $('#v-cs');
 let idx = 0, order = [];
 const show = (i) => {
