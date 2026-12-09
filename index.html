@@ -180,8 +180,6 @@ html.js .card__tag { opacity: 0; transform: translateY(10px); transition: opacit
 .card__title { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; transition: color 0.2s var(--ease); }
 .card__btn:hover .card__title { color: var(--accent-hi); }
 .card__meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.8125rem; color: var(--dim); }
-.card.is-in { animation: rise 0.7s var(--ease) both; animation-delay: var(--d, 0ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .more { display: flex; justify-content: center; margin-top: 64px; }
 #work-line { transition: opacity 0.25s var(--ease); max-width: 52ch; color: var(--muted); }
 #work-line.is-swap { opacity: 0; }
@@ -579,7 +577,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   html.js .exp .q { clip-path: inset(-20px); transform: none; }
   .cur { display: none; }
   html.js .rv:not(.in) { opacity: 1; visibility: visible; transform: none; }
-  .hero h1, .hero__c p, .hero__acts, .strip, .card.is-in { animation: none; }
+  .hero h1, .hero__c p, .hero__acts, .strip { animation: none; }
   html.js .mq__track { animation: none; }
   .mq__row { overflow-x: auto; }
   .glow i { animation: none; }
@@ -1215,8 +1213,10 @@ let current = 'all', expanded = false;
 const apply = (animate) => {
   const pool = cards.filter(c => current === 'all' || c.dataset.d === current);
   const vis = pool.slice(0, current === 'all' && !expanded ? LIMIT : pool.length);
-  cards.forEach(c => { c.classList.remove('is-in'); const on = vis.includes(c); c.hidden = !on; if (on) c.classList.add('in'); });
-  if (animate && !reduce) vis.forEach((c, n) => { c.style.setProperty('--d', (n % 3) * 80 + 'ms'); void c.offsetWidth; c.classList.add('is-in'); });
+  /* entrance is a transition on .rv, so a quick second click retargets from where the card is instead of restarting */
+  const fresh = [];
+  cards.forEach(c => { const on = vis.includes(c); if (!on) { c.hidden = true; return; } if (c.hidden) { c.hidden = false; if (animate && !reduce) { c.classList.remove('in'); fresh.push(c); return; } } c.classList.add('in'); });
+  if (fresh.length) { void grid.offsetWidth; fresh.forEach((c, n) => { c.style.setProperty('--d', (n % 3) * 80 + 'ms'); c.classList.add('in'); }); }
   more.hidden = !(current === 'all' && !expanded && pool.length > LIMIT);
   chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === current)));
   if (line.textContent !== LINES[current]) { line.classList.add('is-swap'); setTimeout(() => { line.textContent = LINES[current]; line.classList.remove('is-swap'); }, reduce ? 0 : 220); }
@@ -1520,7 +1520,7 @@ $('#copy').addEventListener('click', async () => {
 const strip = document.querySelector('.strip'), track = document.querySelector('.strip__track');
 if (strip && track) {
   const tiles = [...track.children];
-  let half = 0, W = 0, lefts = [], widths = [], x = 0, last = 0, vis = true;
+  let half = 0, W = 0, lefts = [], widths = [], x = 0, last = 0, vis = true, raf = 0;
   const measure = () => {
     track.style.transform = 'none';
     W = strip.clientWidth; half = track.scrollWidth / 2;
@@ -1541,12 +1541,13 @@ if (strip && track) {
       tiles[i].style.setProperty('--cr', ang.toFixed(2) + 'deg');
     }
   };
-  const loop = (t) => { if (vis) draw(t); else last = 0; requestAnimationFrame(loop); };
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(strip);
+  const loop = (t) => { if (!vis) { raf = 0; last = 0; return; } draw(t); raf = requestAnimationFrame(loop); };
+  const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) start(); }, { rootMargin: '200px' }).observe(strip);
   addEventListener('resize', measure);
   addEventListener('load', measure);
   tiles.forEach(t => { if (t.decode) t.decode().catch(() => {}); });
-  measure(); requestAnimationFrame(loop);
+  measure(); start();
 }
 }
 {
