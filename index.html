@@ -18,11 +18,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Peter Elgawly","jobTitle":"Art Director","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:peter@elgawly.com","url":"https://peter.elgawly.com/","sameAs":["https://www.behance.net/peterelgawly","https://www.linkedin.com/in/peterelgawly/"]}</script>
 
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 300 800; font-display: swap; src: url(/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --bg: #000; --panel: #030303; --card: #0a0a0a; --card-2: #141414;
   --ink: #fff; --ink-2: #d4d4d4; --muted: #b3b3b3; --dim: #8a8a8a;
@@ -612,7 +610,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   <div class="menu" id="menu">
     <nav class="menu__nav" aria-label="Sections"><a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="#experience">Experience</a></nav>
     <dl>
-      <div><dt>Email</dt><dd><a href="mailto:peter@elgawly.com">peter@elgawly.com</a></dd></div>
+      <div><dt>Email</dt><dd><!--email_off--><a href="mailto:peter@elgawly.com">peter@elgawly.com</a><!--/email_off--></dd></div>
       <div><dt>Phone</dt><dd><a href="tel:+201044438807">+20 10 444 38807</a></dd></div>
       <div><dt>WhatsApp</dt><dd><a href="https://wa.link/2zgrlf">Message Peter</a></dd></div>
       <div><dt>Behance</dt><dd><a href="https://www.behance.net/peterelgawly">behance.net/peterelgawly</a></dd></div>
@@ -637,7 +635,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
     <div class="abt__in">
       <div class="abt__ph mk"><img src="img/portrait.webp" alt="Portrait of Peter Elgawly" width="900" height="900" loading="lazy"></div>
       <div class="abt__tx">
-        <p class="label rv" data-n="01">About<span class="label__m"> · Cairo, EG</span></p>
+        <p class="label rv" data-n="01">About</p>
         <h2 id="about-h" class="grad">We’ve been delivering for 10+ years.</h2>
         <p class="abt__more rv" style="--d:100ms" id="abtMore" data-clamp>I’m Peter Elgawly, an Art Director from Cairo. With a decade of experience, I’ve honed my expertise in branding, art direction, visual communication, social media, print, web, UI/UX design, and packaging. At the forefront of visual innovation, I craft compelling narratives through design, blending artistry with strategic thinking. My work transcends traditional aesthetics, embedding each project with a unique identity that resonates with audiences. I thrive on collaboration, bringing concepts to life with creativity and precision. Armed with a bachelor’s degree in Applied Arts, I approach challenges with a clear ambition: to push boundaries and deliver results that not only meet but exceed expectations.</p>
         <button type="button" class="abt__tog rv" style="--d:140ms" id="abtTog" aria-expanded="false" aria-controls="abtMore"><span>See more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -658,7 +656,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   <section class="work" id="work" aria-labelledby="work-h">
     <div class="work__stick">
       <div class="work__head">
-        <div class="work__t"><p class="label" data-n="02">Selected work<span class="label__m"> · 16 of 48</span></p><h2 id="work-h" class="grad">Brands I’ve been part of.</h2></div>
+        <div class="work__t"><p class="label" data-n="02">Selected work</p><h2 id="work-h" class="grad">Brands I’ve been part of.</h2></div>
         <p class="work__hint" aria-hidden="true">Keep scrolling</p>
       </div>
       <div class="hg" id="hg" tabindex="0" aria-label="Featured projects">
@@ -1035,7 +1033,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 
 
   <section class="sec svc" id="services" aria-labelledby="svc-h">
-    <div class="sechead is-left"><p class="label rv" data-n="03">Services<span class="label__m"> · 06 disciplines</span></p><h2 id="svc-h" class="grad">Six disciplines, one desk.</h2></div>
+    <div class="sechead is-left"><p class="label rv" data-n="03">Services</p><h2 id="svc-h" class="grad">Six disciplines, one desk.</h2></div>
     <ul class="svc__list" id="svcList">
 <li><a class="svc__r rv" style="--d:0ms" href="#archive" data-jump="branding" data-img="img/ahmad-al-flafel.webp"><span class="svc__n">01</span><span class="svc__t">Branding</span><span class="svc__d">Branding and rebranding, Corporate identity, Personal branding, Brand strategy</span><span class="svc__c">9 projects</span></a></li>
 <li><a class="svc__r rv" style="--d:50ms" href="#archive" data-jump="social" data-img="img/magnet.webp"><span class="svc__n">02</span><span class="svc__t">Social media</span><span class="svc__d">Social media design, Content creation, Campaign design, Ad creatives</span><span class="svc__c">16 projects</span></a></li>
@@ -1048,7 +1046,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   </section>
 
   <section class="sec trust2" id="clients" aria-labelledby="cl-h">
-    <div class="sechead"><p class="label rv" data-n="04">Clients<span class="label__m"> · 100+ brands</span></p><h2 id="cl-h" class="grad">100+ clients. Every one mattered.</h2></div>
+    <div class="sechead"><p class="label rv" data-n="04">Clients</p><h2 id="cl-h" class="grad">100+ clients. Every one mattered.</h2></div>
     <div class="mq mq--3" role="img" aria-label="Client logos: Palo Alto Networks, MCS, Kaspersky, Google Cloud Security, Trellix, F5, Infoblox, OpenText, Thales, Ikarus Electric, Saudi Aramco, Cyshield, The Alpha Talks, Egyptian Padel Federation, seven, mobica, Taseese, Ethics, Orascom Construction, Riyad Bank, QNB, Al Rajhi Bank, NBK, National Bank of Egypt, GIB, EBank, Doha Bank, anb, Banque Misr, Lotus Pharmacies, Magnet, Beltone, RDNA, TAQA Distribution, Daikin, Tetco, GACA, Fluency, Saudi Tourism Authority, SANS, SABIC, ADNOC, eni, Gastec, ENGIE, Al Nas Hospital, Fine, Ahmad Al Flafel, FDC Summit, EG Master, Lasheen Holding, Rhodes, Savola, Spimaco, EgyptAir, Al-Futtaim, Falcon Group and jtny."><div class="mq__row"><div class="mq__track"><img src="img/logos-row1.webp" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.webp" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.webp" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.webp" alt="" width="6389" height="110" loading="lazy" decoding="async"></div></div><div class="mq__row is-rev"><div class="mq__track"><img src="img/logos-row2.webp" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.webp" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.webp" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.webp" alt="" width="6302" height="110" loading="lazy" decoding="async"></div></div><div class="mq__row"><div class="mq__track"><img src="img/logos-row3.webp" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.webp" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.webp" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.webp" alt="" width="5704" height="110" loading="lazy" decoding="async"></div></div></div>
     <!-- DEMO TESTIMONIALS: placeholder wording. Replace with the real quotes (with permission) before launch. -->
     <div class="tms">
@@ -1059,7 +1057,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   </section>
 
   <section class="sec proc" id="process" aria-labelledby="pr-h">
-    <div class="sechead is-left"><p class="label rv" data-n="05">How we work<span class="label__m"> · 4 steps</span></p><h2 id="pr-h" class="grad">From brief to guidelines.</h2></div>
+    <div class="sechead is-left"><p class="label rv" data-n="05">How we work</p><h2 id="pr-h" class="grad">From brief to guidelines.</h2></div>
     <ol class="steps draw" id="steps">
       <li class="step"><h3>Discover</h3><div><p>Values, audience and market position of the brand.</p><p class="step__g">Brand values, audience, market position</p></div></li>
       <li class="step"><h3>Define</h3><div><p>The positioning and voice behind every design decision.</p><p class="step__g">Positioning, brand voice, design direction</p></div></li>
@@ -1071,7 +1069,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
       <article class="quote"><h3>Social media and campaigns</h3><p>A visual system and ready to post designs.</p><p class="quote__t">1 to 2 weeks per campaign, or ongoing</p></article>
       <article class="quote"><h3>Packaging and UI/UX</h3><p>Packs for the shelf, screens that are clear to use.</p><p class="quote__t">Typically 3 to 6 weeks</p></article>
     </div>
-    <div class="proc__cta"><a class="btn btn--w" href="mailto:peter@elgawly.com?subject=Brand%20project" data-brief>Start your project</a></div>
+    <div class="proc__cta"><!--email_off--><a class="btn btn--w" href="mailto:peter@elgawly.com?subject=Brand%20project" data-brief>Start your project</a><!--/email_off--></div>
   </section>
 
   </div>
@@ -1088,7 +1086,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
         <p class="label">Open to freelance work</p>
         <h2 id="cta-h">Have a brand to build? Let’s talk.</h2>
         <div class="cta__row">
-          <a class="btn btn--w" href="mailto:peter@elgawly.com?subject=New%20project" data-brief>Start a project</a>
+          <!--email_off--><a class="btn btn--w" href="mailto:peter@elgawly.com?subject=New%20project" data-brief>Start a project</a><!--/email_off-->
           <button type="button" class="btn btn--d" id="copy">Copy email</button>
           <a class="btn btn--d" href="https://wa.link/2zgrlf">WhatsApp</a>
         </div>
@@ -1100,7 +1098,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   <div class="black black--2">
   <section class="sec" id="experience" aria-labelledby="exp-h" style="padding-top:40px">
     <div class="panel">
-      <div class="sechead" style="justify-items:start;text-align:left"><p class="label rv" data-n="06">Experience<span class="label__m"> · 11+ years</span></p><h2 id="exp-h" class="grad rv" style="--d:80ms;max-width:20ch">Eleven years, eight studios and agencies.</h2></div>
+      <div class="sechead" style="justify-items:start;text-align:left"><p class="label rv" data-n="06">Experience</p><h2 id="exp-h" class="grad rv" style="--d:80ms;max-width:20ch">Eleven years, eight studios and agencies.</h2></div>
       <div class="tabs rv" role="group" aria-label="Period"><button type="button" class="chip" data-g="0" aria-pressed="true">Recent</button><button type="button" class="chip" data-g="1" aria-pressed="false">Earlier</button></div>
       <div class="exp rv">
         <div class="qs" id="qs" role="tablist" aria-label="Roles">
@@ -1139,7 +1137,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   <div class="foot__rule" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 2v22M3.5 7.5l19 11M3.5 18.5l19-11"/></svg></div>
   <div class="foot__cols">
     <nav aria-label="Footer"><h3>Quick links</h3><ul><li><a href="#top">Home</a></li><li><a href="#about">About me</a></li><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#experience">Experience</a></li></ul></nav>
-    <div><h3>Contact</h3><ul><li><a href="mailto:peter@elgawly.com">peter@elgawly.com</a></li><li><a href="tel:+201044438807">+20 10 444 38807</a></li><li>Cairo, Egypt</li></ul></div>
+    <div><h3>Contact</h3><ul><li><!--email_off--><a href="mailto:peter@elgawly.com">peter@elgawly.com</a><!--/email_off--></li><li><a href="tel:+201044438807">+20 10 444 38807</a></li><li>Cairo, Egypt</li></ul></div>
     <div><h3>Stay connected</h3>
       <div class="foot__soc">
         <a href="https://www.behance.net/peterelgawly" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6a3 3 0 0 1 0 6H3V6Zm0 6h7a3 3 0 0 1 0 6H3v-6Z"/><path d="M14 9.5h7M14.5 14.5a3.2 3.2 0 0 0 6.4.5h-6.4a3.2 3.2 0 0 1 6.4-.5"/></svg></a>
@@ -1151,7 +1149,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   <div class="foot__hi">
     <h3>Say hello</h3>
     <h4>You read this far, might as well start a project.</h4>
-    <div class="foot__act"><a href="mailto:peter@elgawly.com?subject=New%20project">Email me</a><a href="https://wa.link/2zgrlf">WhatsApp</a></div>
+    <div class="foot__act"><!--email_off--><a href="mailto:peter@elgawly.com?subject=New%20project">Email me</a><!--/email_off--><a href="https://wa.link/2zgrlf">WhatsApp</a></div>
   </div>
   <div class="foot__legal"><span>© 2026 Peter Elgawly</span><span class="foot__links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#top">Back to top</a></span></div>
   <div class="foot__mark" id="footMark" role="img" aria-label="Peter Elgawly"><span aria-hidden="true">PETER ELGAWLY</span></div>
@@ -1181,7 +1179,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   </form>
 </dialog>
 <dialog class="viewer" id="viewer" aria-labelledby="v-t">
-  <div class="viewer__img"><img id="v-img" src="img/ahmad-al-flafel.webp" alt=""></div>
+  <div class="viewer__img"><img id="v-img" src="img/ahmad-al-flafel.webp" alt="" width="1000" height="714"></div>
   <div class="viewer__body">
     <div><h3 class="viewer__t" id="v-t">Project</h3><p class="viewer__m" id="v-m"></p><p class="viewer__x" id="v-x"></p><dl class="viewer__cs" id="v-cs" hidden></dl></div>
     <div class="viewer__nav"><button type="button" class="btn btn--d" id="v-prev">Previous</button><button type="button" class="btn btn--d" id="v-next">Next</button><button type="button" class="btn btn--w" id="v-close">Close</button></div>

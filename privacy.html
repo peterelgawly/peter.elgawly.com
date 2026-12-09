@@ -15,10 +15,9 @@
 <meta name="description" content="How Peter Elgawly's portfolio website handles your information: what it collects, what it does not, and how to reach me about your data.">
 <meta name="claude:search" content="Privacy policy for Peter Elgawly's portfolio website. Explains that the site has no forms, accounts or analytics, which third parties load fonts or open when you click contact links, how long emails are kept, and how to ask for access or deletion.">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 300 800; font-display: swap; src: url(/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --bg: #000; --ink: #fff; --ink-2: #e2dad6; --muted: #b3b3b3; --line: rgb(255 255 255 / 0.12);
   --accent: #FB682A; --accent-hi: #FF8A52; --focus: #79c0ff;
@@ -157,7 +156,7 @@ footer a:hover { color: #fff; }
   <section>
     <h2>11. Contact</h2>
     <p>For questions about this policy or your data, contact:</p>
-    <p>Peter Elgawly<br>Cairo, Egypt<br><a href="mailto:peter@elgawly.com">peter@elgawly.com</a></p>
+    <p>Peter Elgawly<br>Cairo, Egypt<br><!--email_off--><a href="mailto:peter@elgawly.com">peter@elgawly.com</a><!--/email_off--></p>
   </section>
 </main>
 
