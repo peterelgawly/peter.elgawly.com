@@ -77,7 +77,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sp .sw { display: inline-block; background-image: linear-gradient(90deg, #fff 35%, #d8cbc6 100%); background-size: var(--W, 100%) 100%; background-position: calc(var(--x, 0px) * -1) 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sp:not(.grad) .sw { background-image: none; color: inherit; -webkit-background-clip: border-box; background-clip: border-box; }
 html.js .sp:not(.sp-in) .sw { clip-path: inset(100% 0 0 0); transform: translateY(70%); }
-.sp .sw { clip-path: inset(-20% -8% -30% -8%); transition: clip-path 0.8s var(--ease-s, ease) calc(var(--l, 0) * 140ms + var(--k, 0) * 28ms), transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--l, 0) * 140ms + var(--k, 0) * 28ms); }
+.sp .sw { clip-path: inset(-20% -8% -30% -8%); transition: clip-path 0.8s var(--ease-s, ease) calc(var(--l, 0) * 140ms + var(--k, 0) * 28ms), transform 1.3s var(--ease) calc(var(--l, 0) * 140ms + var(--k, 0) * 28ms); }
 .sp.grad { background: none; color: inherit; }
 
 /* motion gate */
@@ -1199,6 +1199,10 @@ const LIMIT = 9;
 const reduce = false; /* animations always on, even if the phone has Reduce Motion / Remove animations enabled */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+/* one scroll listener and one animation frame per scroll burst; every scroll-driven effect registers here */
+const frameFns = []; let framePending = false;
+const onScrollFrame = window.onScrollFrame = (fn) => { frameFns.push(fn); };
+addEventListener('scroll', () => { if (!framePending) { framePending = true; requestAnimationFrame(() => { framePending = false; frameFns.forEach(f => f()); }); } }, { passive: true });
 
 /* menu */
 const plus = $('#plus'), menu = $('#menu');
@@ -1401,30 +1405,29 @@ splitInfo.forEach(h => { if (h.id === 'h1') setTimeout(() => h.classList.add('sp
 
 /* scroll-lit headlines */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const lit = splitInfo.filter(h => h.id !== 'h1'); let tk = false;
-  const upd = () => { tk = false; const vh = innerHeight; lit.forEach(h => { const r = h.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh) return; const p = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.42))); const w = h.querySelectorAll('.sw'); w.forEach((e, i) => { const o = Math.min(1, Math.max(0, p * (w.length + 1) - i)); e.style.opacity = (0.2 + 0.8 * o).toFixed(3); }); }); };
-  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  const lit = splitInfo.filter(h => h.id !== 'h1');
+  const upd = () => { const vh = innerHeight; lit.forEach(h => { const r = h.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh) return; const p = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.42))); const w = h.querySelectorAll('.sw'); w.forEach((e, i) => { const o = Math.min(1, Math.max(0, p * (w.length + 1) - i)); e.style.opacity = (0.2 + 0.8 * o).toFixed(3); }); }); };
+  onScrollFrame(upd); upd();
 }
 
 /* footer name */
 (() => { const m = document.getElementById('footMark'); if (!m) return; const lines = [...m.children];
   const G = lines.map(sp => { const t = sp.textContent; sp.textContent = ''; return [...t].map(ch => { const i = document.createElement('i'); i.textContent = ch === ' ' ? ' ' : ch; sp.appendChild(i); return i; }); });
   const fit = () => lines.forEach(sp => { sp.style.fontSize = '100px'; const w = sp.getBoundingClientRect().width; sp.style.fontSize = (100 * m.clientWidth / w) + 'px'; });
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; let tk = false;
-  const upd = () => { tk = false; const vh = innerHeight; const p = rm ? 1 : Math.min(1, Math.max(0, 1 - (document.documentElement.scrollHeight - scrollY - vh) / (vh * 0.3)));
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const upd = () => { const vh = innerHeight; const p = rm ? 1 : Math.min(1, Math.max(0, 1 - (document.documentElement.scrollHeight - scrollY - vh) / (vh * 0.3)));
     G.forEach((L, li) => { const n = L.length; L.forEach((e, i) => { const u = (i - (n - 1) / 2) / ((n - 1) / 2), k = Math.min(1, Math.max(0, p * 1.3 - li * 0.2)), q = 1 - k * k * (3 - 2 * k);
       e.style.transform = q < 0.002 ? 'none' : `translateY(${(q * (30 + 110 * u * u)).toFixed(2)}%) rotate(${(q * u * 22).toFixed(2)}deg)`; }); });
   };
   fit(); addEventListener('resize', () => { fit(); upd(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); upd(); });
-  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd(); })();
+  onScrollFrame(upd); upd(); })();
 
 /* footer text motion */
 (() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const T = [...document.querySelectorAll('.foot__cols h3, .foot__cols li, .foot__soc, .foot__hi h3, .foot__hi h4, .foot__act, .foot__legal')]; let tk = false;
-  T.forEach(e => { e.style.willChange = 'transform, opacity'; });
-  const upd = () => { tk = false; const vh = innerHeight; T.forEach((e, i) => { const r = e.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh * 0.98 - r.top) / (vh * 0.3))), q = 1 - p * p * (3 - 2 * p);
+  const T = [...document.querySelectorAll('.foot__cols h3, .foot__cols li, .foot__soc, .foot__hi h3, .foot__hi h4, .foot__act, .foot__legal')]; const foot = document.querySelector('.foot'); let settled = false;
+  const upd = () => { const vh = innerHeight; const far = foot.getBoundingClientRect().top > vh; if (far && settled) return; settled = far; T.forEach((e, i) => { const r = e.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh * 0.98 - r.top) / (vh * 0.3))), q = 1 - p * p * (3 - 2 * p);
     e.style.transform = q < 0.002 ? '' : `translateY(${(q * 70).toFixed(1)}px) rotate(${(q * -2.5).toFixed(2)}deg)`; e.style.opacity = (1 - q).toFixed(3); }); };
-  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); addEventListener('resize', upd); upd(); })();
+  onScrollFrame(upd); addEventListener('resize', upd); upd(); })();
 
 /* cursor */
 (() => { if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) { const d = document.getElementById('curDot'); if (d) d.remove(); return; }
@@ -1483,10 +1486,8 @@ if (matchMedia('(hover: hover)').matches) {
 
 /* scroll: gallery, strip tilt, parallax, drawing lines, contact scale, glow */
 const fls = $$('.fl'), stripRot = $('#stripRot'), draws = $$('.draw'), cta = $('#contact'), ctaH = $('#cta-h'), liquidEl = $('.liquid');
-let tick = false;
 const sm01 = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
 const onScroll = () => {
-  tick = false;
   const vh = innerHeight, y = scrollY;
   const ctaTop = cta.getBoundingClientRect().top + y;
   const glow = 1 - 0.86 * sm01(vh * 0.25, vh * 1.0, y) + 0.86 * sm01(ctaTop - vh * 1.1, ctaTop - vh * 0.2, y);
@@ -1497,7 +1498,7 @@ const onScroll = () => {
   const cr = cta.getBoundingClientRect(); ctaH.style.setProperty('--cp', clamp((vh - cr.top) / vh).toFixed(3));
   fls.forEach(f => { const s = Number(f.dataset.s); const rr = f.parentElement.getBoundingClientRect(); const c = rr.top + rr.height / 2 - vh / 2; f.style.setProperty('--py', (c * s * 2).toFixed(1) + 'px'); });
 };
-addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScrollFrame(onScroll);
 addEventListener('resize', onScroll);
 onScroll();
 
@@ -1505,7 +1506,7 @@ onScroll();
 const links = $$('.nav__links a');
 const secs = links.map(a => $(a.getAttribute('href')));
 const act = () => { const y = scrollY + innerHeight * 0.4; let k = 0, best = -Infinity; secs.forEach((s, i) => { if (!s) return; const top = s.getBoundingClientRect().top + scrollY; if (top <= y && top > best) { best = top; k = i; } }); links.forEach((a, i) => a.setAttribute('aria-current', String(i === k))); };
-addEventListener('scroll', () => requestAnimationFrame(act), { passive: true }); act();
+onScrollFrame(act); act();
 
 /* copy */
 const copied = $('#copied');
@@ -1558,14 +1559,12 @@ if (sig && !reduceS) {
   ps.forEach(p => p.classList.add('sg-p'));
   const ln = ps.map(p => p.getTotalLength()); const tot = ln.reduce((a, b) => a + b, 0);
   let acc = 0; const rng = ln.map(l => { const r = [acc / tot, (acc + l) / tot]; acc += l; return r; });
-  let q = false;
   const upd = () => {
-    q = false;
     const r = sig.getBoundingClientRect();
     const P = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.45)));
     ps.forEach((el, i) => { const [a, b] = rng[i]; el.style.strokeDashoffset = (1 - Math.min(1, Math.max(0, (P - a) / (b - a)))).toFixed(4); });
   };
-  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
+  onScrollFrame(upd);
   addEventListener('resize', upd); upd();
 }
 }
