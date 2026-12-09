@@ -20,7 +20,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Work+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap">
 <style>
 :root {
   --bg: #000; --panel: #030303; --card: #0a0a0a; --card-2: #141414;
@@ -28,8 +28,8 @@
   --line: rgb(255 255 255 / 0.1); --line-2: rgb(255 255 255 / 0.16);
   --accent: #FB682A; --accent-hi: #FF8A52; --accent-lo: #FB0343; --pink: #FB0343;
   --focus: #79c0ff;
-  --font: "Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --display: "Montserrat", "Work Sans", system-ui, sans-serif;
-  --mono: "Montserrat", "Work Sans", system-ui, sans-serif;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --display: "Inter", system-ui, sans-serif;
+  --mono: "Inter", system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --r-xl: 32px; --r-lg: 24px; --r-md: 16px;
   --pad: 58px;
@@ -278,11 +278,11 @@ html:not(.js) .xcard { position: static; }
 .skip:focus-visible { top: 16px; }
 
 /* ---- v5: hero strip ---- */
-.strip { min-width: 0; overflow: clip; padding-bottom: 36px; animation: heroIn 1.2s var(--ease) 0.7s both; }
-.strip__rot { margin-inline: -3%; transform: rotate(var(--tilt, -2deg)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.strip { min-width: 0; overflow: clip; padding-block: 16px 100px; margin-block: -10px -10px; animation: heroIn 1.2s var(--ease) 0.7s both; }
+.strip__rot { margin-inline: -3%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .strip__track { display: flex; width: max-content; }
-html.js .strip__track { animation: slide 90s linear infinite; }
-.strip__track img { flex: none; width: clamp(170px, 16vw, 250px); aspect-ratio: 7 / 5; object-fit: cover; border-radius: 14px; margin-right: 14px; box-shadow: 0 14px 40px rgb(0 0 0 / 0.4); }
+
+.strip__track img { flex: none; height: clamp(140px, 13vw, 200px); width: auto; object-fit: cover; transform: translateY(var(--cy, 0px)) rotate(var(--cr, 0deg)); transform-origin: 50% 50%; border-radius: 14px; margin-right: 14px; box-shadow: 0 14px 40px rgb(0 0 0 / 0.4); }
 
 /* ---- sideways work gallery ---- */
 .work { position: relative; height: 420svh; margin-top: 0; }
@@ -299,6 +299,8 @@ html.js .strip__track { animation: slide 90s linear infinite; }
 .hg__b { display: grid; gap: 14px; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
 .hg__img { display: block; aspect-ratio: 7 / 5; overflow: hidden; border-radius: var(--r-md); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
 .hg__c:nth-child(3n+2) .hg__img { aspect-ratio: 4 / 5; }
+.hg .hg__c.hg__c--n { width: clamp(200px, min(28vw, 38svh), 420px); }
+.hg .hg__c.hg__c--w { width: clamp(250px, min(44vw, 68svh), 640px); }
 .hg__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 .hg__b:hover img, .hg__b:focus-visible img { transform: scale(1.06); }
 .hg__b:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: var(--r-md); }
@@ -476,7 +478,7 @@ html:not(.js) .sg-p { stroke-dashoffset: 0; }
 .foot__legal a::after, .foot__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: rgb(255 255 255 / 0.5); transform: scaleX(0); transform-origin: right; transition: transform 0.5s ease-out; }
 .foot__legal a:hover::after, .foot__links a:hover::after { transform: scaleX(1); transform-origin: left; }
 /* orange in black bands */
-.black { background: radial-gradient(1100px 760px at 100% 6%, rgb(251 104 42 / 0.4), transparent), radial-gradient(1000px 700px at 0% 26%, rgb(251 104 42 / 0.28), transparent), radial-gradient(1100px 760px at 100% 50%, rgb(251 104 42 / 0.36), transparent), radial-gradient(1000px 700px at 0% 74%, rgb(251 104 42 / 0.26), transparent), radial-gradient(1100px 760px at 100% 96%, rgb(251 104 42 / 0.38), transparent), #000; }
+.black { background: none; }
 .stat--o b { color: var(--accent); }
 
 #process { background: linear-gradient(180deg, transparent 0, #000 180px, #000 100%); }
@@ -484,7 +486,7 @@ html:not(.js) .sg-p { stroke-dashoffset: 0; }
 .black--2::before, .black--2::after { display: none; }
 /* ---- full-width black bands ---- */
 .black { position: relative; z-index: 1; }
-.black::before { content: ""; position: absolute; left: 0; right: 0; top: -160px; height: 160px; pointer-events: none; background: linear-gradient(180deg, transparent, #000); }
+.black::before { content: ""; position: absolute; left: 0; right: 0; top: -120px; bottom: 0; z-index: -1; pointer-events: none; background: radial-gradient(1100px 760px at 100% 6%, rgb(251 104 42 / 0.4), transparent), radial-gradient(1000px 700px at 0% 26%, rgb(251 104 42 / 0.28), transparent), radial-gradient(1100px 760px at 100% 50%, rgb(251 104 42 / 0.36), transparent), radial-gradient(1000px 700px at 0% 74%, rgb(251 104 42 / 0.26), transparent), radial-gradient(1100px 760px at 100% 96%, rgb(251 104 42 / 0.38), transparent), #000; background-size: 100% calc(100% - 120px); background-position: 0 120px; background-repeat: no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / 0.04) 15px, rgb(0 0 0 / 0.18) 35px, rgb(0 0 0 / 0.45) 58px, rgb(0 0 0 / 0.8) 89px, #000 120px); mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / 0.04) 15px, rgb(0 0 0 / 0.18) 35px, rgb(0 0 0 / 0.45) 58px, rgb(0 0 0 / 0.8) 89px, #000 120px); }
 .black::after { content: ""; position: absolute; left: 0; right: 0; bottom: -160px; height: 160px; pointer-events: none; background: linear-gradient(0deg, transparent, #000); }
 #archBox, #experience .panel { margin-inline: 0; border-radius: 0; background: none; padding: 48px var(--pad) 0; }
 #experience.sec { padding-top: 96px; }
@@ -504,7 +506,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   .hero__acts { flex-direction: column; align-items: stretch; width: min(100%, 320px); }
   .hero__acts .btn { width: 100%; }
   .hero__acts .btn--d { justify-content: space-between; padding-left: 24px; }
-  .strip__track img { width: clamp(150px, 40vw, 220px); }
+  .strip__track img { height: clamp(120px, 32vw, 170px); }
   .abt__ph { aspect-ratio: 4 / 3.4; max-height: 52svh; }
   .abt__tx { gap: 20px; }
   .abt__nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; width: 100%; }
@@ -597,11 +599,11 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 <main id="top">
   <section class="hero" aria-labelledby="h1">
     <div class="hero__c">
-      <h1 id="h1" class="grad">I design brands that stand out, and run them from sketch to final file.</h1>
-      <p>Branding, visual communication, social media, advertising, UI/UX and packaging for brands across Egypt, Saudi Arabia and the UAE. Eleven years, one art director.</p>
-      <div class="hero__acts"><a class="btn btn--w" href="#contact" data-brief>Start a project</a><a class="btn btn--d" href="#work">See the work</a><a class="btn btn--d" href="Peter-Elgawly-Portfolio.pdf" download="Peter-Elgawly-Portfolio.pdf" aria-label="Download portfolio (PDF)">Download portfolio</a></div>
+      <h1 id="h1" class="grad">Less Noise. More Impact.</h1>
+      <p>Brands made clear. From first sketch to final file.</p>
+      <div class="hero__acts"><a class="btn btn--w" href="#contact" data-brief>Start a project</a><a class="btn btn--d" href="#work">See the work</a><a class="btn btn--d" href="Peter-Elgawly-Portfolio.pdf" download="Peter-Elgawly-Portfolio.pdf" >Download PDF portfolio</a></div>
     </div>
-    <div class="strip" aria-hidden="true"><div class="strip__rot" id="stripRot"><div class="strip__track"><img src="img/ahmad-al-flafel.webp" alt="" loading="lazy" decoding="async"><img src="img/ikarus.webp" alt="" loading="lazy" decoding="async"><img src="img/egyptair.webp" alt="" loading="lazy" decoding="async"><img src="img/momentum.webp" alt="" loading="lazy" decoding="async"><img src="img/magnet.webp" alt="" loading="lazy" decoding="async"><img src="img/arcsphere.webp" alt="" loading="lazy" decoding="async"><img src="img/palo-alto.webp" alt="" loading="lazy" decoding="async"><img src="img/egmaster.webp" alt="" loading="lazy" decoding="async"><img src="img/tasees.webp" alt="" loading="lazy" decoding="async"><img src="img/epf.webp" alt="" loading="lazy" decoding="async"><img src="img/nissan.webp" alt="" loading="lazy" decoding="async"><img src="img/orascom.webp" alt="" loading="lazy" decoding="async"><img src="img/ahmad-al-flafel.webp" alt="" loading="lazy" decoding="async"><img src="img/ikarus.webp" alt="" loading="lazy" decoding="async"><img src="img/egyptair.webp" alt="" loading="lazy" decoding="async"><img src="img/momentum.webp" alt="" loading="lazy" decoding="async"><img src="img/magnet.webp" alt="" loading="lazy" decoding="async"><img src="img/arcsphere.webp" alt="" loading="lazy" decoding="async"><img src="img/palo-alto.webp" alt="" loading="lazy" decoding="async"><img src="img/egmaster.webp" alt="" loading="lazy" decoding="async"><img src="img/tasees.webp" alt="" loading="lazy" decoding="async"><img src="img/epf.webp" alt="" loading="lazy" decoding="async"><img src="img/nissan.webp" alt="" loading="lazy" decoding="async"><img src="img/orascom.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+    <div class="strip" aria-hidden="true"><div class="strip__rot" id="stripRot"><div class="strip__track"><img src="img/s-daikin-1.webp" alt="" width="800" height="1100" decoding="async"><img src="img/s-egyptair-1.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-1.webp" alt="" width="678" height="843" decoding="async"><img src="img/s-palo-alto-1.webp" alt="" width="684" height="342" decoding="async"><img src="img/s-nissan.webp" alt="" width="1100" height="1099" decoding="async"><img src="img/s-daikin-2.webp" alt="" width="786" height="786" decoding="async"><img src="img/s-egyptair-2.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-2.webp" alt="" width="678" height="843" decoding="async"><img src="img/s-people-of-data.webp" alt="" width="880" height="1100" decoding="async"><img src="img/s-palo-alto-2.webp" alt="" width="634" height="318" decoding="async"><img src="img/s-daikin-3.webp" alt="" width="785" height="786" decoding="async"><img src="img/s-egyptair-3.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-3.webp" alt="" width="675" height="845" decoding="async"><img src="img/s-palo-alto-3.webp" alt="" width="317" height="318" decoding="async"><img src="img/s-daikin-4.webp" alt="" width="786" height="786" decoding="async"><img src="img/s-egyptair-4.webp" alt="" width="588" height="588" decoding="async"><img src="img/s-beltone-4.webp" alt="" width="675" height="845" decoding="async"><img src="img/s-palo-alto-4.webp" alt="" width="684" height="342" decoding="async"><img src="img/s-daikin-1.webp" alt="" width="800" height="1100" decoding="async"><img src="img/s-egyptair-1.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-1.webp" alt="" width="678" height="843" decoding="async"><img src="img/s-palo-alto-1.webp" alt="" width="684" height="342" decoding="async"><img src="img/s-nissan.webp" alt="" width="1100" height="1099" decoding="async"><img src="img/s-daikin-2.webp" alt="" width="786" height="786" decoding="async"><img src="img/s-egyptair-2.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-2.webp" alt="" width="678" height="843" decoding="async"><img src="img/s-people-of-data.webp" alt="" width="880" height="1100" decoding="async"><img src="img/s-palo-alto-2.webp" alt="" width="634" height="318" decoding="async"><img src="img/s-daikin-3.webp" alt="" width="785" height="786" decoding="async"><img src="img/s-egyptair-3.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-3.webp" alt="" width="675" height="845" decoding="async"><img src="img/s-palo-alto-3.webp" alt="" width="317" height="318" decoding="async"><img src="img/s-daikin-4.webp" alt="" width="786" height="786" decoding="async"><img src="img/s-egyptair-4.webp" alt="" width="588" height="588" decoding="async"><img src="img/s-beltone-4.webp" alt="" width="675" height="845" decoding="async"><img src="img/s-palo-alto-4.webp" alt="" width="684" height="342" decoding="async"></div></div></div>
   </section>
 
   <div class="black" id="black">
@@ -636,16 +638,17 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
         <ul class="hg__track" id="hgTrack">
 <li class="hg__c"><button type="button" class="hg__b" data-open="0" data-feat><span class="hg__img mk"><img src="img/ahmad-al-flafel.webp" alt="Ahmad Al Flafel, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Ahmad Al Flafel</span><span class="hg__m">Branding, Jordan, 2018</span></button></li>
 <li class="hg__c"><button type="button" class="hg__b" data-open="1" data-feat><span class="hg__img mk"><img src="img/ikarus.webp" alt="Ikarus Electric, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Ikarus Electric</span><span class="hg__m">Branding, Egypt, 2025</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="10" data-feat><span class="hg__img mk"><img src="img/egyptair.webp" alt="EgyptAir, social media work" loading="lazy" decoding="async"></span><span class="hg__t">EgyptAir</span><span class="hg__m">Social media, Egypt, 2017</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="10" data-feat><span class="hg__img mk" style="aspect-ratio:340/339"><img src="img/p/egyptair-1.webp" alt="EgyptAir, social media work" width="340" height="339" loading="lazy" decoding="async"></span><span class="hg__t">EgyptAir</span><span class="hg__m">Social media, Egypt, 2017</span></button></li>
 <li class="hg__c"><button type="button" class="hg__b" data-open="2" data-feat><span class="hg__img mk"><img src="img/momentum.webp" alt="Momentum Development, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Momentum Development</span><span class="hg__m">Branding, Turkey, 2018</span></button></li>
 <li class="hg__c"><button type="button" class="hg__b" data-open="16" data-feat><span class="hg__img mk"><img src="img/magnet.webp" alt="Magnet, social media work" loading="lazy" decoding="async"></span><span class="hg__t">Magnet</span><span class="hg__m">Social media, Egypt, 2026</span></button></li>
 <li class="hg__c"><button type="button" class="hg__b" data-open="4" data-feat><span class="hg__img mk"><img src="img/arcsphere.webp" alt="Arcsphere, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Arcsphere</span><span class="hg__m">Branding, Egypt and Saudi Arabia, 2025</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="31" data-feat><span class="hg__img mk"><img src="img/palo-alto.webp" alt="Palo Alto Networks, visual communication work" loading="lazy" decoding="async"></span><span class="hg__t">Palo Alto Networks</span><span class="hg__m">Visual communication, Egypt, 2026</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="3" data-feat><span class="hg__img mk"><img src="img/egmaster.webp" alt="EG Master Group, branding work" loading="lazy" decoding="async"></span><span class="hg__t">EG Master Group</span><span class="hg__m">Branding, Egypt, 2018</span></button></li>
+<li class="hg__c hg__c--w"><button type="button" class="hg__b" data-open="31" data-feat><span class="hg__img mk" style="aspect-ratio:644/312"><img src="img/p/palo-alto-2.webp" alt="Palo Alto Networks, visual communication work" width="644" height="312" loading="lazy" decoding="async"></span><span class="hg__t">Palo Alto Networks</span><span class="hg__m">Visual communication, Egypt, 2026</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="3" data-feat><span class="hg__img mk" style="aspect-ratio:340/341"><img src="img/p/egmaster-2.webp" alt="EG Master Group, branding work" width="340" height="341" loading="lazy" decoding="async"></span><span class="hg__t">EG Master Group</span><span class="hg__m">Branding, Egypt, 2018</span></button></li>
 <li class="hg__c"><button type="button" class="hg__b" data-open="21" data-feat><span class="hg__img mk"><img src="img/tasees.webp" alt="Tasees, social media work" loading="lazy" decoding="async"></span><span class="hg__t">Tasees</span><span class="hg__m">Social media, Saudi Arabia, 2025</span></button></li>
 <li class="hg__c"><button type="button" class="hg__b" data-open="5" data-feat><span class="hg__img mk"><img src="img/epf.webp" alt="Egyptian Padel Federation, branding work" loading="lazy" decoding="async"></span><span class="hg__t">Egyptian Padel Federation</span><span class="hg__m">Branding, Egypt, 2019</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="25" data-feat><span class="hg__img mk"><img src="img/nissan.webp" alt="Nissan Qashqai, advertising work" loading="lazy" decoding="async"></span><span class="hg__t">Nissan Qashqai</span><span class="hg__m">Advertising, Lebanon, 2023</span></button></li>
-<li class="hg__c"><button type="button" class="hg__b" data-open="17" data-feat><span class="hg__img mk"><img src="img/orascom.webp" alt="Orascom Services, social media work" loading="lazy" decoding="async"></span><span class="hg__t">Orascom Services</span><span class="hg__m">Social media, Egypt, 2026</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="25" data-feat><span class="hg__img mk" style="aspect-ratio:1093/1089"><img src="img/p/nissan-1.webp" alt="Nissan Qashqai, advertising work" width="1093" height="1089" loading="lazy" decoding="async"></span><span class="hg__t">Nissan Qashqai</span><span class="hg__m">Advertising, Lebanon, 2023</span></button></li>
+<li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="17" data-feat><span class="hg__img mk" style="aspect-ratio:336/420"><img src="img/p/orascom-4.webp" alt="Orascom Services, social media work" width="336" height="420" loading="lazy" decoding="async"></span><span class="hg__t">Orascom Services</span><span class="hg__m">Social media, Egypt, 2026</span></button></li>
+        <li class="hg__c hg__c--n"><button type="button" class="hg__b" data-open="18" data-feat><span class="hg__img mk" style="aspect-ratio:228/285"><img src="img/p/beltone-2.webp" alt="Beltone, social media work" width="228" height="285" loading="lazy" decoding="async"></span><span class="hg__t">Beltone</span><span class="hg__m">Social media, Egypt</span></button></li>
         </ul>
       </div>
       <div class="work__bar" aria-hidden="true"><i id="hgBar"></i></div>
@@ -1121,7 +1124,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
     <div class="foot__act"><a href="mailto:peter@elgawly.com?subject=New%20project">Email me</a><a href="https://wa.link/2zgrlf">WhatsApp</a></div>
   </div>
   <div class="foot__legal"><span>© 2026 Peter Elgawly</span><span class="foot__links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#top">Back to top</a></span></div>
-  <svg class="foot__mark" viewBox="0 0 1000 112" role="img" aria-label="Peter Elgawly"><text x="0" y="104" font-family="Montserrat, sans-serif" font-weight="800" font-size="104" textLength="1000" lengthAdjust="spacing">PETER ELGAWLY</text></svg>
+  <svg class="foot__mark" viewBox="0 0 1000 112" role="img" aria-label="Peter Elgawly"><text x="0" y="104" font-family="Inter, sans-serif" font-weight="800" font-size="104" textLength="1000" lengthAdjust="spacing">PETER ELGAWLY</text></svg>
 </footer>
 
 <dialog class="brief" id="brief" aria-labelledby="b-t">
@@ -1220,7 +1223,7 @@ document.addEventListener('click', (ev) => {
   const i = Number(b.dataset.open);
   order = b.hasAttribute('data-feat') ? $$('[data-feat]').map(x => Number(x.dataset.open)) : cards.filter(c => !c.hidden).map(c => Number(c.dataset.i));
   if (!order.includes(i)) order = P.map((_, n) => n);
-  show(i); if (typeof dlg.showModal === 'function') dlg.showModal();
+  location.href = 'work/' + P[i].s + '.html';
 });
 $('#v-prev').addEventListener('click', () => step(-1));
 $('#v-next').addEventListener('click', () => step(1));
@@ -1423,7 +1426,6 @@ const onScroll = () => {
   liquidEl.style.setProperty('--glow', clamp(glow, 0.14, 1).toFixed(3));
   if (reduce) return;
   setWork();
-  if (stripRot) stripRot.style.setProperty('--tilt', (-2 + clamp(y / vh) * 3.2).toFixed(2) + 'deg');
   draws.forEach(d => { const r = d.getBoundingClientRect(); const p = clamp((vh * 0.62 - r.top) / r.height); d.style.setProperty('--p', p.toFixed(3)); $$('.step', d).forEach(s => s.classList.toggle('lit', s.getBoundingClientRect().top < vh * 0.62)); });
   const cr = cta.getBoundingClientRect(); ctaH.style.setProperty('--cp', clamp((vh - cr.top) / vh).toFixed(3));
   fls.forEach(f => { const s = Number(f.dataset.s); const rr = f.parentElement.getBoundingClientRect(); const c = rr.top + rr.height / 2 - vh / 2; f.style.setProperty('--py', (c * s * 2).toFixed(1) + 'px'); });
@@ -1446,6 +1448,40 @@ $('#copy').addEventListener('click', async () => {
 });
 }
 
+{
+/* curved carousel: tiles ride a centred arc, the row scrolls on a loop */
+const strip = document.querySelector('.strip'), track = document.querySelector('.strip__track');
+if (strip && track) {
+  const tiles = [...track.children];
+  let half = 0, W = 0, lefts = [], widths = [], x = 0, last = 0, vis = true;
+  const measure = () => {
+    track.style.transform = 'none';
+    W = strip.clientWidth; half = track.scrollWidth / 2;
+    lefts = tiles.map(t => t.offsetLeft); widths = tiles.map(t => t.offsetWidth);
+  };
+  const draw = (t) => {
+    if (!last) last = t;
+    const dt = Math.min(64, t - last); last = t;
+    if (half) x = (x + dt * 0.035) % half;
+    const tx = -x;
+    track.style.transform = 'translateX(' + tx.toFixed(2) + 'px)';
+    const A = Math.min(84, Math.max(30, W * 0.065)) * (1 - 0.4 * Math.min(1, scrollY / innerHeight));
+    const R = W / 2 || 1;
+    for (let i = 0; i < tiles.length; i++) {
+      const dx = (lefts[i] + widths[i] / 2 + tx - R) / R;
+      const y = A * dx * dx, ang = Math.atan(2 * A * dx / R) * 57.2958;
+      tiles[i].style.setProperty('--cy', y.toFixed(1) + 'px');
+      tiles[i].style.setProperty('--cr', ang.toFixed(2) + 'deg');
+    }
+  };
+  const loop = (t) => { if (vis) draw(t); else last = 0; requestAnimationFrame(loop); };
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(strip);
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  tiles.forEach(t => { if (t.decode) t.decode().catch(() => {}); });
+  measure(); requestAnimationFrame(loop);
+}
+}
 {
 const sig = document.getElementById('sig');
 const reduceS = false;
