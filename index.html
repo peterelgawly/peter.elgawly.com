@@ -99,6 +99,7 @@ html.js .rv:not(.in) { opacity: 0; visibility: hidden; transform: translateY(36p
 .nav__in { pointer-events: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; width: min(920px, calc(100% - 32px)); height: 44px; }
 @media (hover: hover) and (pointer: fine) { html.ccur, html.ccur * { cursor: none !important; } html.ccur input, html.ccur textarea, html.ccur select { cursor: text !important; }
   .cur-dot { position: fixed; top: 0; left: 0; z-index: 99999; width: 96px; height: 96px; margin: -48px 0 0 -48px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; background: #fff; pointer-events: none; opacity: 0; will-change: transform; transition: opacity 0.25s, background-color 0.25s; }
+  .cur-dot[popover] { inset: 0 auto auto 0; padding: 0; overflow: visible; color: inherit; }
   .cur-dot.hot { background: rgb(251 104 42 / 0.3); }
   .cur-dot.on { opacity: 1; } }
 @media (hover: none), (pointer: coarse) { .cur-dot { display: none; } }
@@ -523,6 +524,24 @@ html:not(.js) .sg-p { stroke-dashoffset: 0; }
 .brief__c span:hover { border-color: rgb(255 255 255 / 0.4); }
 .brief__c input:checked + span { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
 .brief__c input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+.scale { display: grid; gap: 4px; }
+.scale__h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.scale__h output { color: var(--accent-hi); font-weight: 700; font-size: 1.0625rem; }
+.brief .scale input[type=range] { --p: 0%; -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: transparent; touch-action: pan-y; }
+.scale input::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--accent) var(--p), rgb(255 255 255 / 0.14) var(--p)); }
+.scale input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border: 5px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 2px 10px rgb(0 0 0 / 0.5); }
+.scale input::-moz-range-track { height: 6px; border-radius: 999px; background: rgb(255 255 255 / 0.14); }
+.scale input::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--accent); }
+.scale input::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #fff; border-radius: 50%; background: var(--accent); }
+.brief .scale input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.scale__t { position: relative; height: 1.4em; font-size: 0.75rem; color: rgb(255 255 255 / 0.55); }
+.scale__t span { position: absolute; top: 0; white-space: nowrap; transform: translateX(-50%); }
+.scale__t span:nth-child(1) { left: 0; transform: none; }
+.scale__t span:nth-child(2) { left: calc(33.333% + 4px); }
+.scale__t span:nth-child(3) { left: calc(66.667% - 4px); }
+.scale__t span:nth-child(4) { right: 0; transform: none; }
+@media (max-width: 420px) { .scale__t { font-size: 0.6875rem; } }
+html.ccur .brief input[type=range] { cursor: none !important; }
 .brief__s { min-height: 1.4em; color: var(--accent-hi, var(--accent)); font-size: 0.9375rem; }
 .brief__a { display: flex; flex-wrap: wrap; gap: 12px; }
 .brief__a .btn { cursor: pointer; border: 0; font: inherit; }
@@ -1193,7 +1212,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   </section>
 
   <section class="sec trust2" id="clients" aria-labelledby="cl-h">
-    <div class="sechead"><p class="label rv" data-n="04">Clients</p><h2 id="cl-h" class="grad">100+ clients. Every one mattered.</h2></div>
+    <div class="sechead"><p class="label rv" data-n="04">Clients</p><h2 id="cl-h" class="grad">100+ clients. Every one satisfied.</h2></div>
     <div class="mq mq--3" role="img" aria-label="Client logos: Palo Alto Networks, MCS, Kaspersky, Google Cloud Security, Trellix, F5, Infoblox, OpenText, Thales, Ikarus Electric, Saudi Aramco, Cyshield, The Alpha Talks, Egyptian Padel Federation, seven, mobica, Taseese, Ethics, Orascom Construction, Riyad Bank, QNB, Al Rajhi Bank, NBK, National Bank of Egypt, GIB, EBank, Doha Bank, anb, Banque Misr, Lotus Pharmacies, Magnet, Beltone, RDNA, TAQA Distribution, Daikin, Tetco, GACA, Fluency, Saudi Tourism Authority, SANS, SABIC, ADNOC, eni, Gastec, ENGIE, Al Nas Hospital, Fine, Ahmad Al Flafel, FDC Summit, EG Master, Lasheen Holding, Rhodes, Savola, Spimaco, EgyptAir, Al-Futtaim, Falcon Group and jtny."><div class="mq__row"><div class="mq__track"><img src="img/logos-row1.svg" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.svg" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.svg" alt="" width="6389" height="110" loading="lazy" decoding="async"><img src="img/logos-row1.svg" alt="" width="6389" height="110" loading="lazy" decoding="async"></div></div><div class="mq__row is-rev"><div class="mq__track"><img src="img/logos-row2.svg" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.svg" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.svg" alt="" width="6302" height="110" loading="lazy" decoding="async"><img src="img/logos-row2.svg" alt="" width="6302" height="110" loading="lazy" decoding="async"></div></div><div class="mq__row"><div class="mq__track"><img src="img/logos-row3.svg" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.svg" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.svg" alt="" width="5704" height="110" loading="lazy" decoding="async"><img src="img/logos-row3.svg" alt="" width="5704" height="110" loading="lazy" decoding="async"></div></div></div>
     <!-- DEMO TESTIMONIALS: placeholder wording. Replace with the real quotes (with permission) before launch. -->
     <div class="tms">
@@ -1319,10 +1338,14 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
       <label><input type="checkbox" name="need" value="UI/UX"><span>UI/UX</span></label>
       <label><input type="checkbox" name="need" value="Other"><span>Other</span></label>
     </fieldset>
-    <label>Budget<select name="budget"><option value="">Not sure yet</option><option>Under $500</option><option>$500 to $1,500</option><option>$1,500 to $5,000</option><option>$5,000+</option></select></label>
+    <div class="scale">
+      <div class="scale__h"><label for="b-budget">Budget</label><output id="b-budget-v" for="b-budget">Not sure yet</output></div>
+      <input type="range" id="b-budget" name="budget" min="0" max="6" step="1" value="0" aria-valuetext="Not sure yet">
+      <div class="scale__t" aria-hidden="true"><span>Not sure</span><span>$500+</span><span>$5,000+</span><span>$25,000+</span></div>
+    </div>
     <label>About the project<textarea name="msg" rows="4" required placeholder="What is the brand, what do you need, and when?"></textarea></label>
     <p class="brief__s" id="b-s" role="status"></p>
-    <div class="brief__a"><button type="submit" class="btn btn--w" data-via="mail">Send by email</button><button type="button" class="btn btn--d" id="b-wa">Send on WhatsApp</button></div>
+    <div class="brief__a"><button type="submit" class="btn btn--w" data-via="mail">Submit over email</button><button type="button" class="btn btn--d" id="b-wa">Submit over WhatsApp</button></div>
   </form>
 </dialog>
 <dialog class="viewer" id="viewer" aria-labelledby="v-t">
@@ -1615,10 +1638,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 (() => { if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) { const d = document.getElementById('curDot'); if (d) d.remove(); return; }
   const d = document.getElementById('curDot'); if (!d) return; document.documentElement.classList.add('ccur');
   let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, sc = 0.1667, ts = 0.1667, run = false;
-  const HOT = 'a, button, [role="button"], summary, label, input[type="checkbox"]';
+  const HOT = 'a, button, [role="button"], summary, label, input[type="checkbox"], input[type="range"]';
   const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; sc += (ts - sc) * 0.16; d.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) scale(${sc.toFixed(3)})`;
     if (Math.abs(x - cx) > 0.1 || Math.abs(y - cy) > 0.1 || Math.abs(ts - sc) > 0.005) requestAnimationFrame(loop); else run = false; };
   const go = () => { if (!run) { run = true; requestAnimationFrame(loop); } };
+  /* dialogs are drawn above the whole page, so the dot has to be re-added on top of them */
+  if (d.showPopover) { d.setAttribute('popover', 'manual'); const lift = () => { if (d.matches(':popover-open')) d.hidePopover(); d.showPopover(); }; lift();
+    const mo = new MutationObserver(lift); document.querySelectorAll('dialog').forEach(g => mo.observe(g, { attributes: true, attributeFilter: ['open'] })); }
   addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; x = e.clientX; y = e.clientY; d.classList.add('on'); const t = e.target.closest && e.target.closest(HOT); ts = t ? 0.75 : 0.1667; d.classList.toggle('hot', !!t); go(); }, { passive: true });
   addEventListener("pointerdown", () => { ts = 0.12; go(); }); addEventListener("pointerup", () => { ts = 0.1667; go(); });
   document.addEventListener('mouseleave', () => d.classList.remove('on')); document.addEventListener('mouseenter', () => d.classList.add('on')); })();
@@ -1793,9 +1819,13 @@ document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click'
   document.getElementById('b-x').addEventListener('click', shut);
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg) shut(); });
   dlg.addEventListener('cancel', (ev) => { ev.preventDefault(); shut(); });
+  const BUDGETS = ['Not sure yet', 'Under $500', '$500 to $1,500', '$1,500 to $5,000', '$5,000 to $10,000', '$10,000 to $25,000', '$25,000+'];
+  const bud = f.elements.budget, budV = document.getElementById('b-budget-v');
+  const showBudget = () => { const t = BUDGETS[bud.value]; budV.textContent = t; bud.setAttribute('aria-valuetext', t); bud.style.setProperty('--p', (bud.value / bud.max * 100) + '%'); };
+  bud.addEventListener('input', showBudget); showBudget();
   const text = () => {
     const d = new FormData(f), need = d.getAll('need').join(', ') || 'Not specified';
-    return 'New project enquiry\n\nName: ' + d.get('name').trim() + (d.get('email').trim() ? '\nEmail: ' + d.get('email').trim() : '') + '\nNeeds: ' + need + '\nBudget: ' + (d.get('budget') || 'Not sure yet') + '\n\n' + d.get('msg').trim();
+    return 'New project enquiry\n\nName: ' + d.get('name').trim() + (d.get('email').trim() ? '\nEmail: ' + d.get('email').trim() : '') + '\nNeeds: ' + need + '\nBudget: ' + BUDGETS[d.get('budget')] + '\n\n' + d.get('msg').trim();
   };
   const valid = () => { let ok = true; ['name', 'msg'].forEach(n => { const el = f.elements[n]; const bad = !el.value.trim(); el.classList.toggle('bad', bad); if (bad) ok = false; }); if (!ok) st.textContent = 'Please add your name and a few words about the project.'; return ok; };
   f.addEventListener('input', (ev) => { ev.target.classList.remove('bad'); if (!f.querySelector('.bad')) st.textContent = ''; });
