@@ -162,9 +162,10 @@ html.js .mq__row.is-rev .mq__track { animation-direction: reverse; animation-dur
 
 /* work */
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 48px; }
-.chip { min-height: 40px; padding: 0 18px; border: 0; border-radius: 4px; background: var(--card-2); color: var(--muted); font-size: 0.875rem; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
-.chip:hover { color: #fff; background: #1f1f1f; }
-.chip[aria-pressed="true"] { background: #b3b3b3; color: #000; box-shadow: none; }
+.chip { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.03); color: var(--muted); font-family: var(--display); font-size: 0.875rem; font-weight: 700; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 0 14px rgb(255 255 255 / 0.1); transition: background-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.15s var(--ease); }
+@media (hover: hover) { .chip:hover { color: #fff; background: rgb(255 255 255 / 0.08); } }
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--accent); color: #000; box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), 0 8px 22px -8px rgb(251 104 42 / 0.6); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
 .card__btn { display: grid; gap: 14px; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .card__img { position: relative; display: block; aspect-ratio: 7 / 5; overflow: hidden; border-radius: var(--r-md); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
@@ -237,7 +238,7 @@ html:not(.js) .xcard { position: static; }
 .foot__cols { display: flex; flex-wrap: wrap; gap: 48px 72px; padding-top: 72px; }
 .foot__cols h3 { font-size: 1.125rem; font-weight: 400; letter-spacing: -0.01em; color: rgb(255 255 255 / 0.6); margin-bottom: 20px; line-height: 1.2; }
 .foot__cols li { padding: 6px 0; font-size: 1rem; }
-.foot__cols a, .foot__links a, .menu__nav a, .foot__act a { display: inline-block; padding-block: 4px; }
+.foot__cols a, .foot__links a { display: inline-block; padding-block: 4px; }
 .foot__cols a { transition: opacity 0.2s var(--ease); }
 .foot__cols a:hover { opacity: 0.65; }
 .foot__soc { display: flex; gap: 18px; }
@@ -247,10 +248,13 @@ html:not(.js) .xcard { position: static; }
 .foot__hi h3 { font-size: 1.125rem; font-weight: 400; color: rgb(255 255 255 / 0.6); }
 .foot__hi h4 { margin: 0; font-size: clamp(1.375rem, 1rem + 1vw, 1.75rem); letter-spacing: -0.02em; font-weight: 500; max-width: 24ch; line-height: 1.2; }
 .foot__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.foot__act a, .foot__act button { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border: 0; border-radius: 4px; background: #000; color: #fff; font-family: var(--display); font-size: 1rem; font-weight: 700; transition: background-color 0.2s var(--ease), transform 0.15s var(--ease); }
-.foot__act a:hover, .foot__act button:hover { background: #1a1a1a; }
-.foot__act a:active, .foot__act button:active { transform: scale(0.97); }
-.foot__act a:focus-visible, .foot__act button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* same pill buttons as the rest of the site, in black for the orange footer */
+.foot__act .btn--w, .foot__act .btn--w:hover { background: #0a0605; color: #fff; }
+.foot__act .btn--w .bt__o { background: var(--accent); color: #000; }
+.foot__act .btn--w:hover .bt__l, .foot__act .btn--w:focus-visible .bt__l { color: #000; }
+.foot__act .btn--d, .foot__act .btn--d:hover { background: rgb(10 6 5 / 0.86); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.14); }
+.foot__act .btn:active { transform: scale(0.97); }
+.foot__act .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .foot__legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 56px; font-size: 0.875rem; color: rgb(255 255 255 / 0.7); }
 .foot__legal a:hover { color: #fff; }
 .foot__links { display: flex; gap: 24px; }
@@ -429,6 +433,36 @@ html:not(.js) .pc__body { position: static; width: auto; padding: 0; opacity: 1;
 .types .quote { padding: 28px; gap: 12px; align-content: start; }
 .proc__cta { display: flex; justify-content: center; margin-top: 40px; }
 @media (max-width: 860px) { .types { grid-template-columns: minmax(0, 1fr); } }
+/* ---- process: glass material ---- */
+/* one quiet warm light behind the glass */
+.steps::before { inset: -110px 0; background: radial-gradient(ellipse min(560px, 50%) 200px at 50% calc(100% - 200px), rgb(251 104 42 / 0.2), transparent); }
+.types::before { content: none; }
+.pc, .types .quote { position: relative; isolation: isolate; border-color: transparent;
+  background:
+    radial-gradient(380px circle at var(--mx, 24%) var(--my, -10%), rgb(255 255 255 / 0.07), transparent 62%),
+    linear-gradient(155deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.012) 36%, rgb(255 255 255 / 0.008) 70%, rgb(255 255 255 / 0.035)),
+    rgb(10 10 11 / 0.55);
+  -webkit-backdrop-filter: blur(34px) saturate(130%); backdrop-filter: blur(34px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 40px rgb(255 255 255 / 0.025), 0 30px 60px -24px rgb(0 0 0 / 0.85); }
+/* light caught on the rim */
+.pc::before, .types .quote::before { content: ""; position: absolute; inset: -1px; z-index: 2; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.07) 26%, rgb(255 255 255 / 0.04) 66%, rgb(255 255 255 / 0.18));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pc.is-on { border-color: transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 40px rgb(255 255 255 / 0.025), 0 30px 70px -24px rgb(251 104 42 / 0.22); }
+.pc.is-on::before { background: linear-gradient(150deg, rgb(255 255 255 / 0.4), rgb(251 104 42 / 0.3) 24%, rgb(255 255 255 / 0.05) 60%, rgb(251 104 42 / 0.4)); }
+.pc::after { background: radial-gradient(120% 90% at 100% 0, rgb(251 104 42 / 0.13), transparent 62%); }
+.pc__go { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 6px 16px rgb(0 0 0 / 0.4); background: rgb(255 255 255 / 0.04); }
+.pc__t, .types .quote p, .pc .pc__g { color: var(--muted); }
+.types .quote .quote__t { color: var(--accent-hi); }
+/* orange stroke on hover, as on the testimonial cards */
+.types .quote { transition: border-color 0.4s ease; }
+@media (hover: hover) {
+  .pc:hover, .types .quote:hover { border-color: rgb(251 104 42 / 0.55); }
+  .pc:hover::before, .types .quote:hover::before { opacity: 0; }
+}
+@media (max-width: 760px) { .pc.is-on .pc__n { color: var(--accent-hi); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .pc, .types .quote { background-color: rgb(14 13 13 / 0.92); } }
+@media (prefers-reduced-transparency: reduce) { .pc, .types .quote { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: #0f0e0e; } }
 
 /* ---- experience slide-in ---- */
 html.js .exp .q { clip-path: inset(100% 0 0 0); transform: translateX(-28px); transition: clip-path 0.7s var(--ease), transform 0.7s var(--ease), color 0.25s var(--ease), background-color 0.25s var(--ease); }
@@ -521,7 +555,7 @@ html:not(.js) .sg-p { stroke-dashoffset: 0; }
 .bt__o svg { width: 15px; height: 15px; transition: rotate 0.4s var(--ease); }
 .btn:hover .bt__o svg, .btn:focus-visible .bt__o svg { rotate: 1turn; }
 .btn--w { padding: 0 24px 0 56px; }
-.btn--w .bt__o { position: absolute; left: 4px; top: 4px; bottom: 4px; width: 40px; height: auto; justify-content: flex-start; padding-left: 12px; background: #000; color: var(--accent); z-index: -1; }
+.btn--w .bt__o { position: absolute; left: 4px; top: 4px; bottom: 4px; width: 40px; height: auto; border-radius: 999px;justify-content: flex-start; padding-left: 12px; background: #000; color: var(--accent); z-index: -1; }
 .btn--w .bt__l { transition: color 0.4s ease; }
 .btn--w:hover .bt__o, .btn--w:focus-visible .bt__o { width: calc(100% - 8px); }
 .btn--w:hover .bt__l, .btn--w:focus-visible .bt__l { color: #fff; }
@@ -619,6 +653,68 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   .sp .sw { transition: none; }
   .say__t .w { --o: 1 !important; }
 }
+/* ---- one glass material for the whole page (matches How we work) ---- */
+:root {
+  --glass: linear-gradient(155deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.012) 36%, rgb(255 255 255 / 0.008) 70%, rgb(255 255 255 / 0.035)), rgb(10 10 11 / 0.55);
+  --glass-blur: blur(34px) saturate(130%);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 40px rgb(255 255 255 / 0.025), 0 30px 60px -24px rgb(0 0 0 / 0.85);
+  --stroke: rgb(251 104 42 / 0.55);
+}
+/* cards */
+.tm, .xcard { isolation: isolate; border: 1px solid transparent; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
+.tm { position: relative; }
+.tm::before, .xcard::before { content: ""; position: absolute; inset: -1px; z-index: 2; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.07) 26%, rgb(255 255 255 / 0.04) 66%, rgb(255 255 255 / 0.18));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.tm--cta { background: radial-gradient(120% 90% at 100% 0, rgb(251 104 42 / 0.2), transparent 62%), var(--glass); }
+.xcard { transition: border-color 0.4s ease; }
+/* floating panels */
+.menu, .brief { border-color: rgb(255 255 255 / 0.12); background: linear-gradient(155deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.012) 40%), rgb(10 10 11 / 0.82); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
+/* small glass controls */
+.btn--d, .chip:not([aria-pressed="true"]), .tm__pill, .xnav button, .nav__plus { background: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.015) 55%), rgb(10 10 11 / 0.45); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.1); }
+.tm__pill { border-color: transparent; }
+@media (hover: hover) {
+  .tm:hover, .xcard:hover { border-color: var(--stroke); background: var(--glass); }
+  .tm--cta:hover { background: radial-gradient(120% 90% at 100% 0, rgb(251 104 42 / 0.2), transparent 62%), var(--glass); }
+  .tm:hover::before, .xcard:hover::before { opacity: 0; }
+  .btn--d:hover, .chip:not([aria-pressed="true"]):hover, .xnav button:hover, .nav__plus:hover { background: linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 55%), rgb(10 10 11 / 0.45); box-shadow: inset 0 0 0 1px var(--stroke), inset 0 1px 0 rgb(255 255 255 / 0.1); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tm, .xcard, .menu, .brief { background-color: rgb(14 13 13 / 0.95); } }
+@media (prefers-reduced-transparency: reduce) { .tm, .xcard, .menu, .brief { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: #0f0e0e; } }
+/* ---- buttons fill solid orange on hover (cards keep their stroke) ---- */
+@media (hover: hover) {
+  .btn--d:hover, .chip:not([aria-pressed="true"]):hover, .xnav button:hover, .nav__plus:hover, .brief__x:hover { background: var(--accent); color: #000; box-shadow: none; }
+  .btn--d:hover .bt__o { background: #000; color: var(--accent); }
+  .foot__act .btn--w:hover, .foot__act .btn--d:hover { background: var(--accent); color: #000; box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.5); }
+  .foot__act .btn--w:hover .bt__o { left: 0; top: 0; bottom: 0; width: 100%; padding-left: 16px; }
+}
+/* ---- reveal menu: numbered rows in glass, under the menu button ---- */
+.nav__plus { width: 42px; height: 42px; border-radius: 50%; }
+.nav__plus::before, .nav__plus::after { width: 16px; height: 1.5px; transition: rotate 0.3s var(--ease), translate 0.3s var(--ease); }
+.nav__plus::before { translate: -50% calc(-50% - 3.5px); }
+.nav__plus::after { rotate: 0deg; translate: -50% calc(-50% + 3.5px); }
+.nav__plus[aria-expanded="true"]::before { rotate: 45deg; translate: -50% -50%; }
+.nav__plus[aria-expanded="true"]::after { rotate: -45deg; translate: -50% -50%; }
+.menu { top: 56px; width: min(420px, calc(100% - 32px)); max-height: calc(100svh - 92px); overflow-y: auto; overscroll-behavior: contain; gap: 0; padding: 8px; border-radius: 24px; background-color: rgb(10 10 11 / 0.74);
+  opacity: 0; transform: none; visibility: hidden; clip-path: inset(0 0 100% 0 round 24px); transition: clip-path 0.3s var(--ease), opacity 0.2s var(--ease) 0.05s, visibility 0s linear 0.3s; }
+.menu.open { opacity: 1; visibility: visible; clip-path: inset(0 0 0 0 round 24px); transition: clip-path 0.5s var(--ease), opacity 0.2s var(--ease), visibility 0s; }
+.menu__nav { display: grid; gap: 0; padding: 0; border: 0; }
+.menu__nav a { display: grid; grid-template-columns: 30px minmax(0, 1fr) 34px; align-items: center; gap: 8px; padding: 11px 12px; opacity: 0; transform: translateY(-10px); transition: opacity 0.2s var(--ease), transform 0.2s var(--ease); }
+.menu.open .menu__nav a { opacity: 1; transform: none; transition: opacity 0.35s var(--ease) calc(80ms + var(--i) * 40ms), transform 0.45s var(--ease) calc(80ms + var(--i) * 40ms); }
+.menu__nav a + a { border-top: 1px solid rgb(255 255 255 / 0.09); }
+.menu__n { font-size: 0.6875rem; font-variant-numeric: tabular-nums; color: var(--dim); transition: color 0.25s var(--ease); }
+.menu__t { font-family: var(--display); font-weight: 600; font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.03em; color: #fff; transition: translate 0.35s var(--ease); }
+.menu__go { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); color: var(--ink-2); transition: background-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease), rotate 0.35s var(--ease); }
+.menu__go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .menu__nav a:hover .menu__go { background: var(--accent); color: #000; box-shadow: none; rotate: 45deg; }
+  .menu__nav a:hover .menu__t { translate: 6px 0; }
+  .menu__nav a:hover .menu__n { color: var(--accent-hi); }
+}
+.menu__nav a:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: -2px; border-radius: 14px; }
+.menu dl { grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 4px; padding: 16px 12px 10px; border-top: 1px solid rgb(255 255 255 / 0.14); }
+.menu dd { font-size: 0.8125rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .menu, .menu.open, .menu__nav a, .menu.open .menu__nav a, .menu__t, .menu__go { transition: none; } .menu__nav a { transform: none; } }
 </style>
 </head>
 <body>
@@ -637,12 +733,19 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
     <button type="button" class="nav__plus" id="plus" aria-expanded="false" aria-controls="menu" aria-label="Open menu and contact details"></button>
   </div>
   <div class="menu" id="menu">
-    <nav class="menu__nav" aria-label="Sections"><a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="#experience">Experience</a></nav>
+    <nav class="menu__nav" aria-label="Sections">
+      <a href="#top" style="--i:0"><span class="menu__n" aria-hidden="true">01</span><span class="menu__t">Home</span><span class="menu__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+      <a href="#about" style="--i:1"><span class="menu__n" aria-hidden="true">02</span><span class="menu__t">About</span><span class="menu__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+      <a href="#work" style="--i:2"><span class="menu__n" aria-hidden="true">03</span><span class="menu__t">Work</span><span class="menu__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+      <a href="#services" style="--i:3"><span class="menu__n" aria-hidden="true">04</span><span class="menu__t">Services</span><span class="menu__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+      <a href="#contact" style="--i:4"><span class="menu__n" aria-hidden="true">05</span><span class="menu__t">Contact</span><span class="menu__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+      <a href="#experience" style="--i:5"><span class="menu__n" aria-hidden="true">06</span><span class="menu__t">Experience</span><span class="menu__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+    </nav>
     <dl>
       <div><dt>Email</dt><dd><!--email_off--><a href="mailto:peter@elgawly.com">peter@elgawly.com</a><!--/email_off--></dd></div>
       <div><dt>Phone</dt><dd><a href="tel:+201044438807">+20 10 444 38807</a></dd></div>
       <div><dt>WhatsApp</dt><dd><a href="https://wa.link/2zgrlf">Message Peter</a></dd></div>
-      <div><dt>Behance</dt><dd><a href="https://www.behance.net/peterelgawly">behance.net/peterelgawly</a></dd></div>
+      <div><dt>Behance</dt><dd><a href="https://www.behance.net/peterelgawly">peterelgawly</a></dd></div>
     </dl>
   </div>
 </header>
@@ -1178,7 +1281,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   <div class="foot__hi">
     <h3>Say hello</h3>
     <h4>You read this far, might as well start a project.</h4>
-    <div class="foot__act"><!--email_off--><a href="mailto:peter@elgawly.com?subject=New%20project">Email me</a><!--/email_off--><a href="https://wa.link/2zgrlf">WhatsApp</a></div>
+    <div class="foot__act"><!--email_off--><a class="btn btn--w" href="mailto:peter@elgawly.com?subject=New%20project">Email me</a><!--/email_off--><a class="btn btn--d" href="https://wa.link/2zgrlf">WhatsApp</a></div>
   </div>
   <div class="foot__legal"><span>© 2026 Peter Elgawly</span><span class="foot__links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#top">Back to top</a></span></div>
   <div class="foot__mark" id="footMark" role="img" aria-label="Peter Elgawly"><span aria-hidden="true">PETER ELGAWLY</span></div>
@@ -1242,6 +1345,7 @@ addEventListener('scroll', () => { if (!framePending) { framePending = true; req
 const plus = $('#plus'), menu = $('#menu');
 const setMenu = (o) => { menu.classList.toggle('open', o); plus.setAttribute('aria-expanded', String(o)); };
 plus.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); plus.focus(); } });
 document.addEventListener('click', (e) => { if (!e.target.closest('#menu, #plus')) setMenu(false); if (e.target.closest('#menu a')) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
@@ -1552,6 +1656,12 @@ pcs.forEach(li => {
   hit.addEventListener('focus', () => { if (hit.matches(':focus-visible')) openStep(li); });
   li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && wide.matches) openStep(li); });
 });
+$$('#steps .pc, #process .types .quote').forEach(el => el.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', e.clientX - r.left + 'px');
+  el.style.setProperty('--my', e.clientY - r.top + 'px');
+}));
 const fls = $$('.fl'), stripRot = $('#stripRot'), cta = $('#contact'), ctaH = $('#cta-h'), liquidEl = $('.liquid');
 const sm01 = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
 const onScroll = () => {
