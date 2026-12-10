@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Personal portfolio website of Peter Elgawly, a Cairo art director. Black site with a warm orange glow, a scrolling client logo marquee, a six cell services grid, a scroll driven about section, a filterable gallery of 48 branding, social media, advertising, UI/UX and packaging projects, a process table, count up numbers, a work history browser and a contact section for freelance work.">
 <meta name="description" content="Peter Elgawly, art director in Cairo. Branding, visual communication, social media, advertising, UI/UX and packaging for brands in Egypt, Saudi Arabia and the UAE.">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="canonical" href="https://peter.elgawly.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://peter.elgawly.com/">
@@ -77,6 +77,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 html.js .sp:not(.sp-in) .sw { clip-path: inset(100% 0 0 0); transform: translateY(70%); }
 .sp .sw { clip-path: inset(-20% -8% -30% -8%); transition: clip-path 0.8s var(--ease-s, ease) calc(var(--l, 0) * 140ms + var(--k, 0) * 28ms), transform 1.3s var(--ease) calc(var(--l, 0) * 140ms + var(--k, 0) * 28ms); }
 .sp.grad { background: none; color: inherit; }
+/* room for the tails of g, y, p: the gradient only paints inside the word's box */
+.sp .sw { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 
 /* motion gate */
 html.js .rv:not(.in) { opacity: 0; visibility: hidden; transform: translateY(36px); }
@@ -131,7 +133,7 @@ html.js .rv:not(.in) { opacity: 0; visibility: hidden; transform: translateY(36p
 /* hero */
 .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; padding-top: 88px; }
 .hero__c { display: grid; align-content: center; justify-items: center; gap: 28px; text-align: center; padding: 48px 20px 64px; }
-.hero h1 { font-size: clamp(2.5rem, 0.8rem + 5.6vw, 5.0625rem); max-width: 16ch; }
+.hero h1 { font-size: clamp(2.25rem, 0.8rem + 5.6vw, 5.0625rem); max-width: 18ch; }
 html:not(.js) .hero h1 { animation: heroIn 1.2s var(--ease) 0.1s both; }
 .hero__c p { max-width: 54ch; color: var(--ink-2); font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem); animation: heroIn 0.6s var(--ease) 0.1s both; }
 .hero__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; animation: heroIn 0.6s var(--ease) 0.2s both; }
@@ -764,8 +766,8 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 <main id="top">
   <section class="hero" aria-labelledby="h1">
     <div class="hero__c">
-      <h1 id="h1" class="grad">Less Noise. More Impact.</h1>
-      <p>Brands made clear. From first sketch to final file.</p>
+      <h1 id="h1" class="grad">Born to Design.<br>Built for Brands.</h1>
+      <p>I'm Peter Elgawly. I help brands stand out and connect through design.</p>
       <div class="hero__acts"><a class="btn btn--w" href="#contact" data-brief>Start a project</a><a class="btn btn--d" href="#work">See the work</a><a class="btn btn--d" href="Peter-Elgawly-Portfolio.pdf" download="Peter-Elgawly-Portfolio.pdf" >Download PDF portfolio</a></div>
     </div>
     <div class="strip" aria-hidden="true"><div class="strip__rot" id="stripRot"><div class="strip__track"><img src="img/s-daikin-1.webp" alt="" width="800" height="1100" decoding="async"><img src="img/s-egyptair-1.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-1.webp" alt="" width="678" height="843" decoding="async"><img src="img/s-palo-alto-1.webp" alt="" width="684" height="342" decoding="async"><img src="img/s-nissan.webp" alt="" width="1100" height="1099" decoding="async"><img src="img/s-daikin-2.webp" alt="" width="786" height="786" decoding="async"><img src="img/s-egyptair-2.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-2.webp" alt="" width="678" height="843" decoding="async"><img src="img/s-people-of-data.webp" alt="" width="880" height="1100" decoding="async"><img src="img/s-palo-alto-2.webp" alt="" width="634" height="318" decoding="async"><img src="img/s-daikin-3.webp" alt="" width="785" height="786" decoding="async"><img src="img/s-egyptair-3.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-3.webp" alt="" width="675" height="845" decoding="async"><img src="img/s-palo-alto-3.webp" alt="" width="317" height="318" decoding="async"><img src="img/s-daikin-4.webp" alt="" width="786" height="786" decoding="async"><img src="img/s-egyptair-4.webp" alt="" width="588" height="588" decoding="async"><img src="img/s-beltone-4.webp" alt="" width="675" height="845" decoding="async"><img src="img/s-palo-alto-4.webp" alt="" width="684" height="342" decoding="async"><img src="img/s-daikin-1.webp" alt="" width="800" height="1100" decoding="async"><img src="img/s-egyptair-1.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-1.webp" alt="" width="678" height="843" decoding="async"><img src="img/s-palo-alto-1.webp" alt="" width="684" height="342" decoding="async"><img src="img/s-nissan.webp" alt="" width="1100" height="1099" decoding="async"><img src="img/s-daikin-2.webp" alt="" width="786" height="786" decoding="async"><img src="img/s-egyptair-2.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-2.webp" alt="" width="678" height="843" decoding="async"><img src="img/s-people-of-data.webp" alt="" width="880" height="1100" decoding="async"><img src="img/s-palo-alto-2.webp" alt="" width="634" height="318" decoding="async"><img src="img/s-daikin-3.webp" alt="" width="785" height="786" decoding="async"><img src="img/s-egyptair-3.webp" alt="" width="589" height="589" decoding="async"><img src="img/s-beltone-3.webp" alt="" width="675" height="845" decoding="async"><img src="img/s-palo-alto-3.webp" alt="" width="317" height="318" decoding="async"><img src="img/s-daikin-4.webp" alt="" width="786" height="786" decoding="async"><img src="img/s-egyptair-4.webp" alt="" width="588" height="588" decoding="async"><img src="img/s-beltone-4.webp" alt="" width="675" height="845" decoding="async"><img src="img/s-palo-alto-4.webp" alt="" width="684" height="342" decoding="async"></div></div></div>
@@ -1562,10 +1564,15 @@ const measure = (h) => {
   h.style.setProperty('--W', h.clientWidth + 'px');
 };
 if (!reduce) splitEls.forEach(h => {
-  const txt = h.textContent.trim().replace(/\s+/g, ' ');
+  /* a <br> in the heading stays a line break */
+  const lines = [''];
+  h.childNodes.forEach(n => { if (n.nodeName === 'BR') lines.push(''); else lines[lines.length - 1] += n.textContent; });
   h.classList.remove('rv'); h.style.removeProperty('--d');
   h.textContent = '';
-  txt.split(' ').forEach((w, i, a) => { const s = document.createElement('span'); s.className = 'sw'; s.textContent = w; h.appendChild(s); if (i < a.length - 1) h.appendChild(document.createTextNode(' ')); });
+  lines.forEach((line, l) => {
+    if (l) h.appendChild(document.createElement('br'));
+    line.trim().split(/\s+/).forEach((w, i) => { if (i) h.appendChild(document.createTextNode(' ')); const s = document.createElement('span'); s.className = 'sw'; s.textContent = w; h.appendChild(s); });
+  });
   h.classList.add('sp'); splitInfo.push(h);
 });
 const measureAll = () => splitInfo.forEach(measure);
@@ -1792,5 +1799,6 @@ document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click'
   document.getElementById('b-wa').addEventListener('click', async () => { if (!valid()) return; let copied = false; try { await navigator.clipboard.writeText(text()); copied = true; } catch (e) {} st.textContent = copied ? 'Brief copied. Paste it into the WhatsApp chat.' : 'Opening WhatsApp. Tell me about the project there.'; window.open('https://wa.link/2zgrlf', '_blank', 'noopener'); });
 })();
 </script>
+<script src="/protect.js" defer></script>
 </body>
 </html>
