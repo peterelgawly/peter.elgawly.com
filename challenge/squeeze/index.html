@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Squeeze me · Calm down from the edits</title>
+<meta name="description" content="Too many edits and amendments? Squeeze Bezi and calm down.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peter.elgawly.com/challenge/">
+<meta property="og:title" content="Are you a real designer?">
+<meta property="og:description" content="Five quick, funny games about a designer's daily life.">
+<meta property="og:image" content="https://peter.elgawly.com/challenge/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://peter.elgawly.com/challenge/share-card.jpg">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="frames/00.webp" as="image">
+<link rel="stylesheet" href="../challenge.css">
+<script src="../share.js" defer></script>
+<script src="sound.js" defer></script>
+<script src="squeeze.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="/challenge/" aria-label="The Designer Challenge">PE</a>
+  <button class="chip" id="lang" type="button">ع</button>
+</header>
+<main class="screen sq">
+  <div class="sq__head">
+    <p class="sq__q" data-t="q"></p>
+    <h1 class="mega" data-t="h"></h1>
+    <p class="sub" data-t="sub"></p>
+  </div>
+  <div class="sq__stage">
+    <div class="sq__box">
+      <canvas id="toy" tabindex="0" role="button"></canvas>
+      <span class="sq__pop" id="pop" aria-hidden="true"></span>
+      <p class="sq__say" id="say" role="status"></p>
+    </div>
+    <div class="sq__side">
+      <label class="sq__lbl" for="amt" data-t="slider"></label>
+      <input type="range" id="amt" min="0" max="100" value="0">
+      <p class="sq__count" id="count"></p>
+      <p class="sq__how" data-t="how"></p>
+      <div data-share></div>
+      <div class="row">
+        <button class="go go--ghost" type="button" id="snd"></button>
+        <a class="go go--ghost" href="/challenge/" data-t="back"></a>
+      </div>
+    </div>
+  </div>
+</main>
+<noscript><p class="noscript">This toy needs JavaScript.</p></noscript>
+</body>
+</html>
