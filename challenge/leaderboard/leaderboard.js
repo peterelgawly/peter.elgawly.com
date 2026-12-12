@@ -40,8 +40,11 @@
   langBtn.addEventListener('click', () => { setLang(lang === 'ar' ? 'en' : 'ar'); draw(); });
 
   async function load(v) {
-    const r = await fetch('/challenge/api/leaderboard' + (v === 'hall' ? '?view=hall' : ''), { credentials: 'same-origin' });
-    if (r.status === 404 || !(r.headers.get('content-type') || '').includes('json')) throw Object.assign(new Error('soon'), { soon: true });
+    const base = (window.DC_API || '').replace(/\/$/, '');
+    if (!base) throw Object.assign(new Error('soon'), { soon: true });
+    let tok = ''; try { tok = localStorage.getItem('dc-token') || ''; } catch (e) {}
+    const r = await fetch(base + '/leaderboard' + (v === 'hall' ? '?view=hall' : ''), { headers: tok ? { 'x-player': tok } : {} });
+    if (r.status === 404 || r.status === 503 || !(r.headers.get('content-type') || '').includes('json')) throw Object.assign(new Error('soon'), { soon: true });
     if (!r.ok) throw new Error('err');
     return r.json();
   }

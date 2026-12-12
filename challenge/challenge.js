@@ -607,14 +607,18 @@
   }
 
   /* ---------- leaderboard: sign in and save the score ---------- */
-  const API = '/challenge/api';
+  const API = (window.DC_API || '').replace(/\/$/, '');
+  const token = { get: () => { try { return localStorage.getItem('dc-token') || ''; } catch (e) { return ''; } }, set: v => { try { v ? localStorage.setItem('dc-token', v) : localStorage.removeItem('dc-token'); } catch (e) {} } };
   async function api(p, o = {}) {
-    const init = { method: o.method || 'GET', credentials: 'same-origin', headers: {} };
+    if (!API) throw Object.assign(new Error('soon'), { code: 'soon' });
+    const init = { method: o.method || 'GET', headers: {} };
+    if (token.get()) init.headers['x-player'] = token.get();
     if (o.json !== undefined) { init.headers['content-type'] = 'application/json'; init.body = JSON.stringify(o.json); }
     else if (o.body) { init.headers['content-type'] = o.type; init.body = o.body; }
     const r = await fetch(API + p, init);
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { const e = new Error(d.error || 'error'); e.code = d.error || 'error'; throw e; }
+    if (d.token) token.set(d.token);
     return d;
   }
   let cfg = null, runId = null, saved = null;
@@ -633,7 +637,7 @@
   async function joinBox(box) {
     const c = await cfgReady;
     if (!box.isConnected) return;
-    if (!c) { box.innerHTML = `<span class="sticker">${t('boardSoon')}</span>`; return; }
+    if (!c || c.ready === false) { box.innerHTML = `<span class="sticker">${t('boardSoon')}</span>`; return; }
     if (saved) return showSaved(box);
     if (!runId) { box.innerHTML = `<p class="sub">${t('errs').run}</p>`; return; }
     let me = null;
@@ -691,7 +695,7 @@
       catch (er) { jerr.textContent = t('errs').photo_type; }
     });
     const so = $('#so', box);
-    if (so) so.addEventListener('click', () => api('/forget', { method: 'POST' }).finally(() => entryForm(box, null)));
+    if (so) so.addEventListener('click', () => { token.set(''); entryForm(box, null); });
     if (cfg.turnstileSiteKey && !me) loadScript('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit').then(() => {
       if (box.isConnected) turnstile.render($('#ts', box), { sitekey: cfg.turnstileSiteKey, theme: 'light', callback: v => { token = v; } });
     }).catch(() => {});
