@@ -185,7 +185,7 @@
             <div class="ofile__canvas">
               <p class="ofile__frame" aria-hidden="true" dir="ltr">Frame 1 · 1080 × 1350</p>
               <div class="by">
-                <figure class="by__sel"><img class="by__ph" src="/img/portrait.webp" alt="${t('who')}" width="900" height="900" loading="lazy"><i></i><i></i><i></i><i></i></figure>
+                <figure class="by__sel"><img class="by__ph" src="/img/peter-elgawly-art-director-cairo.webp" alt="${t('who')}" width="900" height="900" loading="lazy"><i></i><i></i><i></i><i></i></figure>
                 <div class="by__c">
                   <h2 class="by__t">${t('byTitle')}</h2>
                   <p class="by__n"><small>${t('madeBy')}</small><b>${t('who')}</b><span>${t('role')}</span></p>
