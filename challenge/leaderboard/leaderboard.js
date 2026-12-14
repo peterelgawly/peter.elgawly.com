@@ -22,10 +22,14 @@
       share: 'شارك الكارت بتاعك', shareText: s => `جبت ${s} في تحدي الديزاينر. إنت ديزاينر بجد؟`, downloaded: 'الكارت اتحفظ في التنزيلات.', shareErr: 'الكارت ما اتعملش. جرّب تاني.'
     }
   };
+  const LOGOS = new URLSearchParams(location.search).get('game') === 'logos';   // the Logos Challenge has its own board
+  if (LOGOS) Object.assign(T.en, { play: 'Play the Logos Challenge', shareText: s => `I scored ${s} on the Logos Challenge. Can you beat me?` });
+  if (LOGOS) Object.assign(T.ar, { play: 'العب تحدي اللوجوهات', shareText: s => `جبت ${s} في تحدي اللوجوهات. تقدر تغلبني؟` });
   let lang = get('lang') || (/^ar/i.test(navigator.language || '') ? 'ar' : 'en'), view = 'month', data = {};
   const t = k => T[lang][k];
   const arrow = () => (lang === 'ar' ? '←' : '→');
-  const rankName = s => t('ranks')[s < 1500 ? 0 : s < 3000 ? 1 : s < 4000 ? 2 : s < 4600 ? 3 : 4];
+  const STEPS = LOGOS ? [600, 1200, 1600, 1840] : [1500, 3000, 4000, 4600];
+  const rankName = s => t('ranks')[STEPS.filter(n => s >= n).length];
   const monthName = s => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(s + '-01T00:00:00Z'));
   const initials = n => [...String(n || '?').trim()].filter((c, i, a) => i === 0 || a[i - 1] === ' ').slice(0, 2).join('').toUpperCase();
   const avatar = (r, cls = 'av') => r.photo
@@ -43,7 +47,12 @@
     const base = (window.DC_API || '').replace(/\/$/, '');
     if (!base) throw Object.assign(new Error('soon'), { soon: true });
     let tok = ''; try { tok = localStorage.getItem('dc-token') || ''; } catch (e) {}
-    const r = await fetch(base + '/leaderboard' + (v === 'hall' ? '?view=hall' : ''), { headers: tok ? { 'x-player': tok } : {} });
+    if (LOGOS) {   // an older server only knows one board; don't show the wrong one
+      const c = await fetch(base + '/config').then(x => x.json()).catch(() => null);
+      if (!c || !(c.games || []).includes('logos')) throw Object.assign(new Error('soon'), { soon: true });
+    }
+    const q = new URLSearchParams({ ...(LOGOS ? { game: 'logos' } : {}), ...(v === 'hall' ? { view: 'hall' } : {}) }).toString();
+    const r = await fetch(base + '/leaderboard' + (q ? '?' + q : ''), { headers: tok ? { 'x-player': tok } : {} });
     if (r.status === 404 || r.status === 503 || !(r.headers.get('content-type') || '').includes('json')) throw Object.assign(new Error('soon'), { soon: true });
     if (!r.ok) throw new Error('err');
     return r.json();
@@ -78,8 +87,10 @@
       body = d.seasons.length ? d.seasons.map(s => `<section class="hof"><p class="ttl">${monthName(s.season)}</p>${podium(s.top)}</section>`).join('') : `<p class="sub">${t('hallEmpty')}</p>`;
     }
     app.innerHTML = `<section class="screen lbp">
-        <h1 class="mega">${t('title')}</h1>${tabs}${body}
-        <a class="go go--o" href="/challenge/">${t('play')} ${arrow()}</a><div data-share></div></section>`;
+        <h1 class="mega">${t('title')}</h1><nav class="boards" aria-label="${lang === 'ar' ? 'اختار الليدربورد' : 'Choose a leaderboard'}">
+          <a href="/challenge/leaderboard/"${LOGOS ? '' : ' aria-current="page"'}>${lang === 'ar' ? 'تحدي الديزاينر' : 'Designer Challenge'}</a>
+          <a href="/challenge/leaderboard/?game=logos"${LOGOS ? ' aria-current="page"' : ''}>${lang === 'ar' ? 'تحدي اللوجوهات' : 'Logos Challenge'}</a></nav>${tabs}${body}
+        <a class="go go--o" href="${LOGOS ? '/challenge/logos/' : '/challenge/'}">${t('play')} ${arrow()}</a><div data-share></div></section>`;
     DCShare.mount(app.querySelector('[data-share]'), { lang });
     app.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
     DCBadge.tilt(app);

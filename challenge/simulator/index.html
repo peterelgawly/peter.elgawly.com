@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكي الجرافيك ديزاينر</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peter.elgawly.com/challenge/simulator/">
+<meta property="og:title" content="Graphic Designer Simulator · محاكي الجرافيك ديزاينر">
+<meta property="og:description" content="Handle clients, revisions and chaos.">
+<meta property="og:image" content="https://peter.elgawly.com/challenge/share-card.jpg">
+<meta name="description" content="Graphic Designer Simulator: a funny browser game for graphic designers. Handle clients, revisions, and chaos. محاكي الجرافيك ديزاينر: لعبة كوميدية للديزاينرز.">
+<meta name="theme-color" content="#0b0705">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Marhey:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0705;--ink:#1c120c;--paper:#f1e2c6;--paper2:#e6d2ae;--cream:#fbf1df;--mut:#7a5c44;--or:#FB682A;--or2:#8A3917;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .07 0 0 0 0 .04 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--hand:255px 14px 225px 14px/14px 225px 14px 255px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Lalezar,"Marhey",sans-serif;font-weight:400;line-height:1.05;margin:0}
+.paper{background:var(--grain),var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:var(--hand);box-shadow:4px 5px 0 rgba(0,0,0,.55)}
+button{font:700 18px/1.2 Marhey,"IBM Plex Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation;min-height:48px}
+button:focus-visible{outline:3px dashed var(--or);outline-offset:4px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.home{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--or);color:#fff;font:800 17px/1 Tahoma,sans-serif;text-decoration:none}
+.back{justify-self:center;color:var(--ink);font:700 15px/2.4 Marhey,sans-serif;text-underline-offset:4px}
+.top h1{margin-inline-end:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px 12px;flex-wrap:wrap}
+.top h1{font-size:clamp(26px,5vw,42px);color:var(--cream);letter-spacing:0}
+.top h1 .dot{color:var(--or)}
+.langBtn,.muteBtn{font:700 15px/1 Marhey,sans-serif;min-height:44px;padding:0 16px;background:transparent;color:var(--paper);border:2px solid var(--paper2);border-radius:var(--hand)}
+.langBtn:hover,.muteBtn:hover{background:var(--paper);color:var(--ink)}
+.tags{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muteBtn{min-width:44px;padding:0 10px;font-size:20px}
+.scene.shake{animation:shake .45s}
+@keyframes shake{10%,50%,90%{transform:translate(-5px,2px)}30%,70%{transform:translate(5px,-2px)}}
+.scene.dark::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.93);z-index:3;pointer-events:none}
+.scene.freeze{filter:grayscale(1) contrast(.85)}
+.combo{position:absolute;left:2%;top:4%;z-index:4;padding:2px 12px 4px;font:700 clamp(14px,2vw,20px)/1.3 Marhey,sans-serif;rotate:-3deg;animation:pop .35s}
+.combo[hidden]{display:none}
+@keyframes pop{from{scale:.5}60%{scale:1.2}}
+.file{direction:ltr;text-align:start;display:inline-block;margin-top:5px;background:var(--ink);color:var(--cream);padding:1px 9px 2px;border-radius:6px;font:600 12px/1.5 ui-monospace,Menlo,Consolas,monospace;max-width:100%;overflow-wrap:anywhere}
+.file:empty{display:none}
+.file.big2{direction:inherit;font:600 13px/1.5 Marhey,ui-monospace,monospace;padding:4px 10px}
+.evt{position:absolute;bottom:12px;left:50%;translate:-50% 0;width:min(92%,400px);z-index:5;padding:10px 14px 12px;display:grid;gap:6px;animation:drop .35s}
+.evt[hidden]{display:none}
+@keyframes drop{from{translate:-50% 140%;opacity:0}}@media (max-width:700px){.evt{padding:6px 10px 8px;gap:4px;bottom:6px}.evt .eh{font-size:19px}.evt .eh span{font-size:22px}.evt p{font-size:12px}.ebt button{min-height:40px;font-size:15px}}
+.evt .eh{display:flex;gap:10px;align-items:center;font:400 24px/1.1 Lalezar,Marhey,sans-serif}.evt .eh span{font-size:30px}
+.evt p{margin:0;font:600 14px/1.4 Marhey,sans-serif}
+.ebt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+.ebt button{border:3px solid var(--ink);border-radius:var(--hand);background:var(--grain),var(--or);color:var(--ink);min-height:48px;font-size:17px;box-shadow:3px 4px 0 #000}
+.ebt button:nth-child(2){background:var(--grain),var(--paper2)}
+.ebt button:active{translate:2px 3px;box-shadow:1px 1px 0 #000}
+.tag{padding:4px 14px 6px;font-family:Marhey,sans-serif;font-size:14px;transform:rotate(-1.5deg)}
+.tag:nth-child(2){transform:rotate(1.5deg)}
+.tag b{font-family:Lalezar,sans-serif;font-weight:400;font-size:24px;margin-inline-start:6px}
+</style>
+<header class="top">
+  <a class="home" href="/challenge/" aria-label="All games · كل الألعاب">PE</a>
+  <h1><span data-u="title">محاكي الجرافيك ديزاينر</span><span class="dot">.</span></h1>
+  <div class="tags">
+    <div class="tag paper"><span data-u="clock">الساعة</span><b id="clk">٩:٠٠</b></div>
+    <div class="tag paper"><span data-u="queue">في الطابور</span><b id="qn">٠</b></div>
+    <button class="muteBtn" id="muteBtn">🔊</button>
+    <button class="langBtn">English</button>
+  </div>
+</header>
+
+<style>
+.stage{position:relative}
+.scene{position:relative;aspect-ratio:1024/579;background:#1a0d06 url(img/bg.jpg) center/100% 100% no-repeat;overflow:hidden;border:3px solid #000;border-radius:16px;box-shadow:0 0 0 1px var(--or2)}
+.scene img{position:absolute;display:block;pointer-events:none;user-select:none}
+.led{position:absolute;left:39.6%;top:5.2%;width:12.2%;height:12.5%;display:grid;place-items:center;font-family:Lalezar,sans-serif;font-size:clamp(22px,4.8vw,50px);color:#fff4e2;text-shadow:0 0 6px #ff9a5c,0 0 18px #FB682A;line-height:1}
+.led.ding{animation:ding .45s 2}
+@keyframes ding{50%{transform:scale(1.15)}}
+.scr2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scr2 #scrIcon{transition:opacity .15s}
+.scr2.flick #scrFill{animation:flick .3s}
+@keyframes flick{40%{fill:#ffe3c2}}
+.me{left:2%;top:36%;height:74%}
+.desk{inset:0;width:100%;height:100%}
+.vis{right:.4%;bottom:1%;height:78%;transition:transform .35s ease-out,opacity .35s}
+.vis.off{transform:translateX(45%);opacity:0}
+.toasts{position:absolute;top:34%;left:22%;right:34%;display:grid;justify-items:center;gap:8px;z-index:4;pointer-events:none}
+.toast{padding:6px 18px 8px;font:700 clamp(16px,2.1vw,22px)/1.3 Marhey,sans-serif;animation:up 2.2s forwards;background:var(--grain),var(--cream)!important;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 5px 0 #000,0 0 0 6px rgba(251,241,223,.25);rotate:-2deg}
+.toast.good{border-color:var(--ink);box-shadow:4px 5px 0 #000,0 0 0 5px var(--or)}
+.toast.bad{color:#a3260b;rotate:2deg;box-shadow:4px 5px 0 #000,0 0 0 5px #a3260b}
+@keyframes up{0%{opacity:0;scale:.6}12%{opacity:1;scale:1.12}22%{scale:1}80%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -18px}}
+/* comic bubble: sits above the scene, tail points down at the visitor */
+.bubble{position:relative;width:min(100%,620px);margin:0 0 30px auto;z-index:3;background:var(--grain),var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:var(--hand);padding:12px 20px 12px;box-shadow:4px 5px 0 rgba(0,0,0,.55);transition:opacity .25s,transform .25s}
+.bubble::before,.bubble::after{content:"";position:absolute;border-style:solid}
+.bubble::before{bottom:-30px;right:12%;border-width:30px 0 0 34px;border-color:var(--ink) transparent transparent transparent;transform:skewX(-18deg)}
+.bubble::after{bottom:-22px;right:calc(12% + 5px);border-width:24px 0 0 25px;border-color:var(--cream) transparent transparent transparent;transform:skewX(-18deg)}
+.bubble.hide{opacity:0;transform:translateY(6px)}
+.bubble .who{font:600 13px/1.2 Marhey,sans-serif;color:var(--mut);margin-bottom:2px}
+.bubble p{margin:0;font:700 clamp(17px,2vw,22px)/1.45 Marhey,sans-serif}
+.pat{display:flex;gap:3px;margin-top:8px;max-width:260px}
+.pat i{flex:1;height:8px;border:2px solid var(--ink);border-radius:3px;background:var(--ink)}
+.pat i.e{background:transparent}
+.pat.low i:not(.e){background:var(--or)}
+.idle{position:absolute;top:40%;right:4%;width:22%;z-index:3;text-align:center;padding:8px 10px 10px;font:600 14px/1.4 Marhey,sans-serif;transform:rotate(3deg)}
+@media (max-width:700px){.idle{width:34%;font-size:12px;padding:5px 6px 7px}.acts button{font-size:16px}.acts kbd{display:none}}
+</style>
+<section class="stage" aria-live="polite">
+  <div class="bubble hide" id="bub"><div class="who" id="who"></div><div class="file" id="file"></div><p id="say"></p><div class="pat" id="pat"></div></div>
+  <div class="scene" id="scene">
+    <div class="combo paper" id="combo" hidden></div>
+    <div class="led" id="tk">٤٦</div>
+    <svg class="scr2" id="scr2" viewBox="0 0 1024 579" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#ffb468"/><stop offset=".55" stop-color="#ff9238"/><stop offset="1" stop-color="#e8701c"/></linearGradient></defs><polygon id="scrFill" points="488,243 548,203 515,410 457,393" fill="url(#sg)" stroke="#2a1206" stroke-width="2" stroke-linejoin="round"/><g transform="translate(503 309) matrix(.5 -.1 -.15 .88 0 0) translate(-50 -50)"><g id="scrIcon"></g></g></svg>
+    <img class="me" id="me" src="img/me-n.webp" alt="الديزاينر">
+    <img class="desk" src="img/desk.webp" alt="">
+    <img class="vis off" id="vimg" alt="">
+    <div class="idle paper" id="idle">مفيش حد… ريّح شوية ☕</div>
+    <div class="toasts" id="toasts"></div>
+  </div>
+  <div class="evt paper" id="evt" hidden role="alert"><div class="eh"><span id="eIc"></span><b id="eTt"></b></div><p id="eBd"></p><div class="tbar"><i id="eBar"></i></div><div class="ebt" id="eBt"></div></div>
+</section>
+
+<style>
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 14px;padding:12px 16px 14px}
+.m{display:grid;gap:4px}
+.m small{display:flex;align-items:center;gap:6px;font:600 14px/1.2 Marhey,sans-serif}
+.m small svg{width:22px;height:22px;flex:none}
+.seg{display:flex;gap:3px;direction:ltr}
+.seg i{flex:1;height:14px;border:2px solid var(--ink);border-radius:3px 6px 3px 5px;background:var(--ink)}
+.seg i.e{background:transparent}
+.seg.low i:not(.e){background:var(--or)}
+.money b{font-family:Lalezar,sans-serif;font-weight:400;font-size:30px;line-height:1}
+.money em{font:600 14px Marhey,sans-serif;font-style:normal;margin-inline-start:4px}
+@media (max-width:520px){.hud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hud paper">
+  <div class="m"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4M10.5 10v4"/></svg><span data-u="energy"></span></small><div class="seg" id="en"></div></div>
+  <div class="m"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg><span data-u="sanity"></span></small><div class="seg" id="sa"></div></div>
+  <div class="m"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span data-u="rating"></span></small><div class="seg" id="ra"></div></div>
+  <div class="m money"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke-linecap="round"/></svg><span data-u="money"></span> <span id="wn"></span></small><div><b id="mo">٠</b><em data-u="cur">ج</em></div></div>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.acts button{min-height:62px;border:3px solid var(--ink);border-radius:var(--hand);background:var(--grain),var(--paper);color:var(--ink);box-shadow:4px 5px 0 #000;transition:transform .08s,box-shadow .08s}
+.acts button:nth-child(1){transform:rotate(-1deg)}
+.acts button:nth-child(3){transform:rotate(1deg)}
+#bDo{background:var(--grain),var(--or)}
+.acts button:not(:disabled):hover{transform:translateY(-2px) rotate(0)}
+.acts button:not(:disabled):active{transform:translate(3px,4px);box-shadow:1px 1px 0 #000}
+.acts kbd{font:600 12px "IBM Plex Sans Arabic",sans-serif;opacity:.6;margin-inline-start:6px}
+.rest{margin-top:14px}
+.rest button{width:100%;background:transparent;color:var(--paper);border:2px dashed var(--paper2);border-radius:var(--hand);font-size:16px}
+.note{margin:18px 0 0;font-size:13px;color:#a08a74;text-align:center}
+</style>
+<section class="acts">
+  <button id="bDo" disabled><span data-u="do">اعمله</span><kbd>1</kbd></button>
+  <button id="bNo" disabled><span data-u="no">ارفض</span><kbd>2</kbd></button>
+  <button id="bRef" disabled><span data-u="ref">هات ريفرنس</span><kbd>3</kbd></button>
+</section>
+<div class="rest"><button id="bRest" disabled data-u="rest">☕ ريّح شوية (لما مفيش حد)</button></div>
+<p class="note" data-u="note"></p>
+
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(5,3,2,.82);display:grid;place-items:center;padding:16px;z-index:10}
+.ov[hidden]{display:none}
+.monitor{width:min(100%,460px);background:#0d0704;border:3px solid #000;border-radius:22px;padding:14px;box-shadow:0 0 0 2px var(--or2),0 0 50px rgba(251,104,42,.25)}
+.screen{background:var(--grain),var(--cream);color:var(--ink);border-radius:12px;padding:16px;min-height:330px;display:grid;gap:12px;align-content:start;text-align:center}
+.screen h2{font-size:34px}
+.tbar{height:10px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--ink)}
+.ask{margin:0;font:600 16px/1.4 Marhey,sans-serif}
+.poster{margin:0 auto;width:180px;aspect-ratio:3/4;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;overflow:visible;position:relative}
+.lg{aspect-ratio:1;border-radius:50%;background:var(--or);border:3px solid var(--ink);color:var(--ink);display:grid;place-items:center;font:700 14px Marhey,sans-serif;width:22%}
+.lg.boom{background:var(--ink);color:var(--cream)}
+.big{background:var(--ink);color:var(--cream);border:0;border-radius:var(--hand);min-height:56px;padding:0 20px;user-select:none;-webkit-user-select:none}
+.track{direction:ltr;position:relative;height:120px;background:#fff;border:3px solid var(--ink);border-radius:6px;overflow:hidden}
+.track .guide{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--or)}
+.track .blk{position:absolute;top:34px;left:0;width:56px;height:52px;border-radius:8px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font:700 13px Marhey,sans-serif}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw div{height:100px;border-radius:10px;border:3px solid var(--ink);display:grid;align-content:end;padding:6px;font:700 13px Marhey,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+input[type=range]{width:100%;direction:ltr;height:44px;accent-color:var(--ink)}
+.hue{height:14px;border-radius:8px;border:2px solid var(--ink);background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,#f0f,red)}
+.kw{direction:ltr;font:400 54px/1 Lalezar,sans-serif;letter-spacing:6px;padding:16px 0;color:var(--ink);white-space:nowrap}
+.kw .kb{display:inline-block;color:var(--or2)}
+.er{direction:ltr;display:grid;grid-template-columns:repeat(10,1fr);aspect-ratio:10/8;border:3px solid var(--ink);touch-action:none;user-select:none;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px}
+.er i{background:#6b4a35;outline:1px solid rgba(0,0,0,.08)}
+.er i:nth-child(odd){background:#7a5640}
+.er i.s{background:var(--or)!important}
+.er i.x{background:transparent!important}
+.er i.s.x{background:#a3260b!important}
+.crops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:center}
+.crops button{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:8px;min-height:120px;display:grid;place-items:center}
+.crops span{display:block;width:70%;max-height:100px;background:var(--ink);border-radius:3px}
+.crops button[data-k="9:16"] span{width:44%}
+.crops .pick{outline:4px solid var(--or)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.diff small{font:600 13px Marhey,sans-serif}
+.pv{position:relative;aspect-ratio:3/4;background:#fff;border:3px solid var(--ink);border-radius:6px}
+.pv i{position:absolute;display:block;background:var(--ink);cursor:pointer}
+.pv .bar{left:0;right:0;top:0;height:14%;background:var(--or2)}
+.pv .logo{left:36%;top:22%;width:28%;aspect-ratio:1;border-radius:50%;background:var(--or)}
+.pv .l1{left:18%;right:18%;top:56%;height:6%}
+.pv .l2{left:26%;right:26%;top:67%;height:5%}
+.pv .btn{left:30%;right:30%;top:80%;height:10%;border-radius:20px}
+.pv .c1{background:#a14520}.pv .c2{left:39%}.pv .c3{right:24%}.pv .c4{top:69%}.pv .c5{border-radius:4px}
+.typo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.typo button{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);font:400 clamp(15px,4.2vw,22px)/1 Lalezar,sans-serif;letter-spacing:0;padding:0 4px;color:var(--ink);min-height:56px;direction:ltr}
+.typo .pick{background:var(--or)}.typo .bad{background:#e9b9a8}
+.opts{display:grid;gap:8px}
+.opts button{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);font:700 16px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);min-height:48px;padding:0 10px;text-align:start}
+.opts.keys{grid-template-columns:1fr 1fr}.opts.keys button{text-align:center;font-size:20px;min-height:64px}
+.opts .pick{background:var(--or)}.opts .bad{background:#e9b9a8}
+.ph{position:relative;height:160px;border:3px solid var(--ink);background:linear-gradient(#f6d7a8 50%,#c98a58 50%);overflow:hidden;border-radius:6px}
+.ph .world{position:absolute;inset:-35%;transform-origin:50% 50%;background:linear-gradient(#f6d7a8 50%,#c98a58 50%)}
+.ph .hz{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:var(--ink)}
+.ph .bd{position:absolute;bottom:50%;background:var(--ink)}
+.ph .b1{left:34%;width:6%;height:14%}.ph .b2{left:44%;width:8%;height:24%}.ph .b3{left:56%;width:5%;height:10%}
+.ph .rf{position:absolute;left:0;right:0;top:50%;border-top:3px dashed var(--or);margin-top:-1px;pointer-events:none}
+.res{font-family:Lalezar,sans-serif;font-size:26px;line-height:1.2}
+.res.no{color:var(--or2)}
+.card{width:min(100%,480px);padding:24px;display:grid;gap:12px;text-align:center}
+.card img{width:44%;margin:0 auto;display:block}
+.card h2{font-size:clamp(34px,8vw,48px)}
+.card p{margin:0;font:600 17px/1.5 Marhey,sans-serif}
+.card ul{text-align:start;margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:15px}
+.introLang{justify-self:center;color:var(--ink);border-color:var(--ink)}
+.card .go{border:3px solid var(--ink);border-radius:var(--hand);background:var(--grain),var(--or);color:var(--ink);font-size:20px;min-height:58px;box-shadow:4px 5px 0 #000}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{border:2px solid var(--ink);border-radius:var(--hand);padding:10px 4px}
+.stats b{display:block;font-family:Lalezar,sans-serif;font-weight:400;font-size:32px;line-height:1.1}
+.stats small{font:600 13px Marhey,sans-serif}
+</style>
+<div class="ov" id="mg" hidden><div class="monitor"><div class="screen" id="scr"></div></div></div>
+
+<div class="ov" id="intro">
+  <div class="card paper">
+    <img src="img/me-h.webp" alt="">
+    <h2 data-u="title">محاكي الجرافيك ديزاينر</h2>
+    <p data-u="introP"></p>
+    <ul>
+      <li data-u="i1"></li>
+      <li data-u="i2"></li>
+      <li data-u="i3"></li>
+      <li data-u="i4"></li>
+    </ul>
+    <button class="go" id="bStart" data-u="start">افتح الشباك 🔔</button>
+    <button class="langBtn introLang">English</button>
+    <a class="back" href="/challenge/" data-u="back">ارجع للألعاب</a>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="card paper">
+    <img id="eImg" src="img/me-n.webp" alt="">
+    <h2 id="eT"></h2>
+    <p id="eS"></p>
+    <p class="file big2" id="eF" hidden></p>
+    <div class="stats">
+      <div><b id="e1"></b><small data-u="served"></small></div>
+      <div><b id="e2"></b><small data-u="money"></small></div>
+      <div><b id="e3"></b><small data-u="rating"></small></div>
+    </div>
+    <button class="go" id="bAgain" data-u="again">يوم جديد</button>
+    <a class="back" href="/challenge/" data-u="back">ارجع للألعاب</a>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+let LANG='ar';
+try{LANG=JSON.parse(localStorage.getItem('dc-lang')||'null')||localStorage.getItem('dorak-lang')||(/^ar/i.test(navigator.language)?'ar':'en')}catch(e){}
+const t=(a,e)=>LANG==='en'?e:a;
+const num=n=>Number(n).toLocaleString(LANG==='en'?'en-US':'ar-EG');
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const DAY=300;
+const GAMES=['big','center','color','kern','erase','crop','diff','typo','layer','tilt','export','key'];
+
+const V={
+  boss:{n:['أستاذ مدحت','Mr. Medhat'],r:['المدير','The boss']},
+  menna:{n:['منة','Menna'],r:['الأكاونت مانجر','Account manager']},
+  intern:{n:['يوسف','Youssef'],r:['الإنترن','The intern']},
+  shereen:{n:['مدام شيرين','Madam Shereen'],r:['مرات المدير','The boss\'s wife']},
+  sayed:{n:['الحاج سيد','Hajj Sayed'],r:['صاحب محل كشري','Koshary shop owner']},
+  karim:{n:['كريم','Karim'],r:['ابن أخو العميل','The client\'s nephew']},
+  hamada:{n:['حمادة','Hamada'],r:['عميل الفويسات','The voice-note client']},
+  tamer:{n:['تامر','Tamer'],r:['"أنا بفهم في الكانفا"','"I know Canva"']},
+  hesham:{n:['الأستاذ هشام','Mr. Hesham'],r:['المدير العام','General manager']}
+};
+const R=[
+  {v:'sayed',k:'ok',g:'big',s:['اللوجو حلو… بس كبّره شوية.','Nice logo… just make it a bit bigger.']},
+  {v:'shereen',k:'ok',g:'big',s:['اللوجو صغير أوي، أنا مش شايفاه من غير نضارة.','The logo is tiny. I can\'t see it without my glasses.']},
+  {v:'boss',k:'ok',g:'big',s:['عايز اللوجو يبان من آخر شارع فيصل.','I want the logo visible from the end of Faisal Street.']},
+  {v:'karim',k:'ok',g:'big',s:['كبّر اللوجو. أنا عارف فوتوشوب بس مش فاضي.','Make the logo bigger. I know Photoshop, I\'m just busy.']},
+  {v:'boss',k:'ok',g:'center',s:['اللوجو مايل… حطه في النص بالظبط، أنا بقيس بالمسطرة.','The logo is off. Center it exactly. I measure with a ruler.']},
+  {v:'menna',k:'ok',g:'center',s:['العميل بيقول الاسم مش في النص. نسنتره؟','The client says the name isn\'t centered. Can we fix it?']},
+  {v:'intern',k:'ok',g:'center',s:['هو السنتر بيتعمل إزاي؟ اعمله وأنا أتفرج.','How do you center things? Do it, I\'ll watch.']},
+  {v:'shereen',k:'ok',g:'color',s:['عايزة اللون ده بالظبط، نفس لون شنطتي.','I want this exact color. Same as my handbag.']},
+  {v:'sayed',k:'ok',g:'color',s:['الأحمر ده مش أحمر الكشري. ظبّطه.','That\'s not koshary red. Fix it.']},
+  {v:'menna',k:'ok',g:'color',s:['العميل باعت الـ HEX على الواتس. طابقه لو سمحت.','The client sent the HEX on WhatsApp. Match it, please.']},
+  {v:'boss',k:'ok',g:'kern',s:['الكلمة شكلها مفكّك… فيه حرف زعلان من أخواته.','The word looks broken. One letter isn\'t talking to the others.']},
+  {v:'menna',k:'ok',g:'kern',s:['العميل بيقول اللوجو فيه حرف بعيد. ظبّطه بسرعة.','Client says one letter in the logo is too far. Quick fix?']},
+  {v:'karim',k:'ok',g:'erase',s:['شيل الخلفية من صورة الطبق، عايزها PNG.','Remove the background from the dish photo. I need a PNG.']},
+  {v:'sayed',k:'ok',g:'erase',s:['شيل الزحمة اللي ورا طبق الكشري، عايزه لوحده.','Remove the crowd behind the koshary plate. I want it alone.']},
+  {v:'menna',k:'ok',g:'crop',s:['عايزين بوست انستا، المقاس المظبوط لو سمحت.','We need an Instagram post. Right size, please.']},
+  {v:'intern',k:'ok',g:'crop',s:['هو بوست الانستا مقاسه كام؟ اعمله وأنا أتعلم.','What size is an Instagram post? Do it, I\'ll learn.']},
+  {v:'shereen',k:'ok',g:'diff',s:['عدّلت حاجة؟ أنا مش شايفة أي فرق.','Did you change anything? I see no difference.']},
+  {v:'boss',k:'ok',g:'diff',s:['دي النسخة الجديدة؟ إيه اللي اتغيّر بالظبط؟','Is this the new version? What exactly changed?']},
+  {v:'sayed',k:'ok',g:'typo',s:['ابعت المنيو للمطبعة… بس راجعه الأول.','Send the menu to the printer… but check it first.']},
+  {v:'shereen',k:'ok',g:'typo',s:['البانر رايح المطبعة بكرة، اتأكد مفيش غلطة.','The banner prints tomorrow. Make sure there are no mistakes.']},
+  {v:'karim',k:'bad',s:['اعملي لوجو زي نايكي بالظبط، وغيّر الاسم بس.','Make me a logo exactly like Nike. Just change the name.']},
+  {v:'sayed',k:'bad',s:['خد أي صورة من جوجل، محدش هياخد باله.','Just grab any photo from Google. Nobody will notice.']},
+  {v:'menna',k:'bad',s:['العميل عايزنا نشيل العلامة المائية من صورة شاترستوك.','The client wants us to remove the Shutterstock watermark.']},
+  {v:'intern',k:'bad',s:['المدير قال نكتب ١٠٠ ريفيو حلوين بأسامي مختلفة.','The boss says write 100 nice reviews under different names.']},
+  {v:'karim',k:'bad',s:['ممكن تزوّرلي شهادة كورس فوتوشوب؟ 😅','Can you fake me a Photoshop course certificate? 😅']},
+  {v:'shereen',k:'vague',g:'color',s:['عايزة حاجة كده… تفتح النفس.','I want something… appetizing. You know?']},
+  {v:'boss',k:'vague',g:'center',s:['اعمله مودرن… بس كلاسيك.','Make it modern… but classic.']},
+  {v:'sayed',k:'vague',g:'big',s:['عايزه يفرقع! فاهمني؟ يفرقع!','Make it POP! You get me? POP!']},
+  {v:'menna',k:'vague',g:'color',s:['العميل مش عارف هو عايز إيه، بس هيعرف لما يشوفه.','The client doesn\'t know what he wants, but he\'ll know it when he sees it.']},
+  {v:'karim',k:'vague',g:'big',s:['زي بوست شفته مرة على انستا… مش فاكره.','Like a post I saw on Instagram once… can\'t remember it.']},
+  {"v": "boss", "k": "ok", "g": "big", "s": ["اللوجو صغير… بس ماتكبروش أوي. بس كبّره.", "The logo is small. Don't make it big, just… bigger."]},
+  {"v": "menna", "k": "ok", "g": "big", "s": ["العميل عايز اللوجو بحجم الشاشة، بس يفضل شيك.", "The client wants the logo screen-sized, but still classy."]},
+  {"v": "intern", "k": "ok", "g": "big", "s": ["هو اللوجو كان كده من الأول؟ كبّره وأنا أتأكد.", "Was the logo always this size? Make it bigger so I can check."]},
+  {"v": "sayed", "k": "ok", "g": "center", "s": ["اللوجو مش في النص، وأنا بنام على الكشري مظبوط!", "The logo isn't centered, and my koshary is always perfectly layered!"]},
+  {"v": "karim", "k": "ok", "g": "center", "s": ["سنتر الاسم… وسنتر حياتي لو تعرف.", "Center the name… and my life, if you can."]},
+  {"v": "shereen", "k": "ok", "g": "center", "s": ["حاسة إن الصورة مايلة… ولا أنا اللي مايلة؟", "The picture looks tilted… or is it me who's tilted?"]},
+  {"v": "karim", "k": "ok", "g": "color", "s": ["اللون ده مش زي اللي في دماغي. دماغي بالـ Pantone.", "That color isn't what's in my head. My head runs on Pantone."]},
+  {"v": "boss", "k": "ok", "g": "color", "s": ["أحمر… لا مش ده الأحمر. أحمر تاني.", "Red… no, not that red. A different red."]},
+  {"v": "shereen", "k": "ok", "g": "kern", "s": ["الحروف قريبة من بعض أوي، هيتخانقوا.", "The letters are too close together. They'll fight."]},
+  {"v": "sayed", "k": "ok", "g": "kern", "s": ["كلمة \"كشري\" حروفها زي الناس في المترو. فكّها.", "The word \"koshary\" has letters packed like people on the metro. Loosen it."]},
+  {"v": "intern", "k": "ok", "g": "kern", "s": ["هو الـ kerning ده اسمه إيه بالعربي؟ ظبّطه وعلّمني.", "What's kerning called in Arabic? Fix it and teach me."]},
+  {"v": "menna", "k": "ok", "g": "erase", "s": ["العميل بعت سيلفي… وعايز المنتج بس.", "The client sent a selfie… and wants only the product."]},
+  {"v": "boss", "k": "ok", "g": "erase", "s": ["شيل ابن عمي من الصورة. ماكانش المفروض يبقى فيها.", "Remove my cousin from the photo. He was never supposed to be in it."]},
+  {"v": "shereen", "k": "ok", "g": "erase", "s": ["شيل الراجل اللي ورايا… ده جوزي، بس شيله.", "Remove the man behind me… that's my husband, but remove him."]},
+  {"v": "karim", "k": "ok", "g": "crop", "s": ["قصّها تبقى ستوري… وشكلها حلو يعني.", "Crop it into a story… and make it look good, you know."]},
+  {"v": "boss", "k": "ok", "g": "crop", "s": ["المقاس ده مش مظبوط. وأنا مش شايف بعيني غلط.", "This size is wrong. I can see it with my own eyes."]},
+  {"v": "menna", "k": "ok", "g": "diff", "s": ["العميل شايف إن النسخة التانية أوحش. غيّرت إيه؟", "The client thinks version two is worse. What did you change?"]},
+  {"v": "sayed", "k": "ok", "g": "diff", "s": ["دي نفس المنيو؟ ولا السعر زاد؟", "Is this the same menu? Or did the price go up?"]},
+  {"v": "boss", "k": "ok", "g": "typo", "s": ["راجع الكلام. آخر مرة اتكتبت \"ضمان\" \"ظمان\" وعدّت.", "Proofread. Last time \"guarantee\" was misspelled and it got through."]},
+  {"v": "karim", "k": "ok", "g": "typo", "s": ["راجعلي الإعلان؟ أنا مش بتاع إملاء بس واثق.", "Proofread my ad? Spelling isn't my thing, but I'm confident."]},
+  {"v": "intern", "k": "ok", "g": "typo", "s": ["هي الهمزة بتتحط فين؟ راجع وأنا أتعلم.", "Where does the hamza go? Proofread and I'll learn."]},
+  {"v": "boss", "k": "bad", "s": ["حط لوجو المنافس… بس أصغر شوية.", "Put the competitor's logo… just a bit smaller."]},
+  {"v": "karim", "k": "bad", "s": ["انسخ موقعهم بالظبط، بس غيّر الألوان 🙂", "Copy their website exactly, just change the colors 🙂"]},
+  {"v": "menna", "k": "bad", "s": ["العميل عايز يكتب \"الأول في مصر\" من غير ما يكون الأول في حاجة.", "The client wants to say \"No. 1 in Egypt\" without being No. 1 at anything."]},
+  {"v": "intern", "k": "bad", "s": ["نحط صورة مشهور في الإعلان من غير ما نستأذنه؟", "Can we put a celebrity in the ad without asking him?"]},
+  {"v": "shereen", "k": "bad", "s": ["حط صورة بنتي في الإعلان… من غير ما أسألها 😅", "Put my daughter's photo in the ad… without asking her 😅"]},
+  {"v": "boss", "k": "vague", "g": "big", "s": ["عايزه جامد… بس مش أوي. مفهوم؟", "I want it bold… but not too bold. Got it?"]},
+  {"v": "shereen", "k": "vague", "g": "center", "s": ["حاجة فيها روح… روح عربية بس عالمية.", "Something with soul… Arabic but international."]},
+  {"v": "intern", "k": "vague", "g": "color", "s": ["المدير قالي اعمله \"واو\". هو إيه الواو؟", "The boss told me make it \"wow\". What is \"wow\"?"]},
+  {"v": "menna", "k": "vague", "g": "kern", "s": ["العميل عايز يبان غالي… بس رخيص التكلفة.", "The client wants it to look expensive… but cost almost nothing."]},
+  {"v": "sayed", "k": "vague", "g": "erase", "s": ["عايزه شكل أصيل… بس حديث. وبتاع ناس كبيرة وصغيرة.", "I want it authentic… but modern. For old and young people."]},
+  {"v": "karim", "k": "vague", "g": "crop", "s": ["حط فيه حاجة غريبة… بس أنا عارفها.", "Add something weird… but something I already know."]},
+  {"v": "hamada", "k": "ok", "g": "big", "s": ["سمعت الفويس؟ ٧ دقايق… الخلاصة: كبّر اللوجو.", "Did you hear my voice note? 7 minutes… the summary: make the logo bigger."]},
+  {"v": "hamada", "k": "ok", "g": "center", "s": ["في الدقيقة ٤ من الفويس قلت سنتر الاسم. ماسمعتش؟", "In minute 4 of my voice note I said center the name. You didn't listen?"]},
+  {"v": "hamada", "k": "ok", "g": "typo", "s": ["بعتلك الكلام فويس. اكتبه وراجعه.", "I sent the copy as a voice note. Type it up and proofread it."]},
+  {"v": "hamada", "k": "vague", "g": "color", "s": ["قلتلك في الفويس عايز إيه… ماسمعتش؟ طيب هبعتهالك تاني.", "I told you what I want in the voice note… you didn't listen? I'll send it again."]},
+  {"v": "hamada", "k": "bad", "s": ["عايز إعلان يقول إن منتجنا بيعالج كل حاجة.", "I want an ad saying our product cures everything."]},
+  {"v": "tamer", "k": "ok", "g": "kern", "s": ["عملته في كانفا بس الحروف مش مظبوطة. ظبّطها.", "I made it in Canva but the letters are off. Fix them."]},
+  {"v": "tamer", "k": "ok", "g": "crop", "s": ["عملت التصميم، بس المقاس غلط. أصلحه وماتقولش حاجة.", "I made the design, the size is wrong. Fix it and say nothing."]},
+  {"v": "tamer", "k": "ok", "g": "erase", "s": ["شيل الخلفية. أنا عارف أعملها بس مش لاقي الزرار.", "Remove the background. I know how, I just can't find the button."]},
+  {"v": "tamer", "k": "ok", "g": "diff", "s": ["ده نفس تصميمي؟ حاسس إنك لمست حاجة.", "Is this still my design? I feel like you touched something."]},
+  {"v": "tamer", "k": "ok", "g": "color", "s": ["اللون بيتغير لما أفتحه على الموبايل. خلّيه ثابت.", "The color changes when I open it on my phone. Make it stay."]},
+  {"v": "tamer", "k": "bad", "s": ["انسخلي تصميم من Behance وأنا أقول إني اللي عملته.", "Copy me a design from Behance and I'll say I made it."]},
+  {"v": "tamer", "k": "vague", "g": "center", "s": ["عايزه زي اللي في دماغي… بس زي الكانفا.", "I want it like what's in my head… but Canva-style."]},
+  {"v": "hesham", "k": "ok", "g": "big", "s": ["الأرقام صغيرة. الإدارة العليا مش بتقرا حاجة صغيرة.", "The numbers are small. Senior management doesn't read small things."]},
+  {"v": "hesham", "k": "ok", "g": "center", "s": ["أي حاجة مش في النص بتبان قلة احترام.", "Anything off-center looks disrespectful."]},
+  {"v": "hesham", "k": "ok", "g": "diff", "s": ["قارنلي النسختين. إيه اللي اتغيّر بالظبط… ومين اللي غيّره؟", "Compare the two versions. What exactly changed… and who changed it?"]},
+  {"v": "hesham", "k": "ok", "g": "typo", "s": ["غلطة إملائية في الإعلان القديم كلفتنا عميل. راجع.", "A typo in the old ad cost us a client. Proofread."]},
+  {"v": "hesham", "k": "ok", "g": "color", "s": ["ده لون الشركة؟ ولا لون شركة تانية؟", "Is this our brand color or another company's?"]},
+  {"v": "hesham", "k": "bad", "s": ["ضيف ريفيوهات من حسابات وهمية. الإدارة بتطلب.", "Add reviews from fake accounts. Management requests it."]},
+  {"v": "hesham", "k": "bad", "s": ["اعمل عرض الأسعار بنفس تصميم منافسنا بالظبط.", "Make our quote look exactly like our competitor's."]},
+  {"v": "hesham", "k": "vague", "g": "kern", "s": ["خليه يحس إنه مهم… من غير ما يبان إنه مهم.", "Make him feel important… without looking like it's trying."]},
+  {"v": "hesham", "k": "vague", "g": "big", "s": ["مش عايز كلام. عايز نتيجة. وهقولك لما أشوفها.", "I don't want talk. I want results. I'll tell you when I see them."]},
+  {"v": "menna", "k": "ok", "g": "layer", "s": ["افتح الـ PSD ودوّر على الليير الصح. أنا مش فاكر سميته إيه.", "Open the PSD and find the right layer. I don't remember what I named it."]},
+  {"v": "boss", "k": "ok", "g": "layer", "s": ["الملف فيه ٣٠٠ ليير وعايز واحد بس. بسرعة.", "The file has 300 layers and I want just one. Quickly."]},
+  {"v": "intern", "k": "ok", "g": "layer", "s": ["هو إنت بتلاقي الليير ازاي وسط كل ده؟ وريني.", "How do you find a layer in all that mess? Show me."]},
+  {"v": "sayed", "k": "ok", "g": "tilt", "s": ["صورة الطبق مايلة… الكشري كده هيقع!", "The dish photo is tilted… the koshary will slide off!"]},
+  {"v": "shereen", "k": "ok", "g": "tilt", "s": ["الصورة مايلة… ولا البيت اللي مايل؟", "The photo is tilted… or is the house tilted?"]},
+  {"v": "karim", "k": "ok", "g": "tilt", "s": ["الأفق مايل. عدّله وأنا هقول إني اللي صورتها.", "The horizon is crooked. Fix it and I'll say I took it."]},
+  {"v": "hesham", "k": "ok", "g": "export", "s": ["ابعتلي الملف جاهز للطباعة. بالصيغة الصح.", "Send me the file print-ready. In the right format."]},
+  {"v": "menna", "k": "ok", "g": "export", "s": ["العميل عايز يرفعه على الموقع. صدّره صح.", "The client wants to upload it to the website. Export it properly."]},
+  {"v": "hamada", "k": "ok", "g": "export", "s": ["صدّر اللوجو… وهبعتلك فويس لو فيه غلطة.", "Export the logo… I'll send a voice note if anything's wrong."]},
+  {"v": "intern", "k": "ok", "g": "key", "s": ["إزاي أعمل Undo؟ اعملها وأنا أتفرج.", "How do I undo? Do it and I'll watch."]},
+  {"v": "boss", "k": "ok", "g": "key", "s": ["أنا بحب الشغل السريع… اضغط الاختصار الصح.", "I like fast work… hit the right shortcut."]},
+  {"v": "tamer", "k": "ok", "g": "key", "s": ["أنا بعرف كل الشورتكات… بس إنت اعملها.", "I know all the shortcuts… but you do it."]},
+  {"v": "tamer", "k": "ok", "g": "layer", "s": ["ليه الليرز بتاعتي كلها اسمها Layer copy؟ لاقيلي الصح.", "Why are all my layers named Layer copy? Find the right one."]}
+];
+const L={
+  win:[['تحفة! ده اللي في دماغي بالظبط 😍','Perfect! Exactly what I had in mind 😍'],['تمام… هبعته لمرات المدير تشوفه.','OK… I\'ll send it to the boss\'s wife to check.'],['الله ينوّر! ابعته فاينال.','Bravo! Send it as FINAL.'],["حلو… بس هنعدل في المعاد القادم.", "Nice… we'll tweak it next time though."],["ده اللي كنت قصده، صدقني. من الأول.", "That's what I meant from the start. Trust me."],["مش بطال. هقول للمدير إنه شغلي أنا.", "Not bad. I'll tell the boss it was my idea."]],
+  fail:[['ده مش اللي طلبته خالص 😤','That\'s not what I asked for at all 😤'],['إيه ده؟ ابن أختي يعمل أحسن من كده.','What is this? My nephew could do better.'],['هنعمل تعديل بسيط… ١٠ تعديلات بس.','Just one small revision… ten, actually.'],["هو ده؟ كده كده هنعدله.", "This? We're definitely redoing it."],["أنا شايف فرق… بس للأسوأ.", "I see a difference… for the worse."],["ماقلتش كده! قلت حاجة تانية! كل مرة!", "I didn't say that! I said something else! Every time!"]],
+  vagueDone:[['حلو… بس مش ده اللي في دماغي 🤔','Nice… but not what\'s in my head 🤔'],['قريب… بس عايز حاجة تانية خالص.','Close… but I want something totally different.']],
+  noGood:[['ترفض إزاي؟ ده شغلك أصلاً!','You\'re refusing? That\'s literally your job!'],['ماشي… هشتكيك للمدير.','Fine… I\'m telling the boss.'],["إنت كده بتخسّرنا العميل!", "You're losing us the client!"],["ده شغلك وبتتأخر عليه!", "This is your job and you're stalling!"]],
+  noBad:[['ماشي ماشي… كنت بختبرك 😅','OK OK… I was just testing you 😅'],['طيب خلاص، هعملها في كانفا.','Fine, I\'ll do it in Canva.'],["ماتزعلش… كنت بهزر.", "Don't be upset… I was joking."],["برافو. فاضل بس تقنعني.", "Bravo. Now just convince me."]],
+  noVague:[['يعني إيه مش فاهم؟ ما هو واضح!','What do you mean? It\'s obvious!'],["فاهم إنت كده بتعاند؟", "You're being stubborn on purpose, aren't you?"],["يعني أنا اللي مش بعرف أتكلم؟", "So I'm the one who can't explain?"]],
+  refVague:[['ماشي، هروح أجيبلك ريفرنس 📎','OK, I\'ll go get you a reference 📎'],["حاضر، هروح أدور على ريفرنس… وأرجعلك.", "OK, I'll go find a reference… and come back."]],
+  refGood:[['ريفرنس إيه؟ ما أنا قلتلك… طيب.','What reference? I just told you… fine.'],["طيب… طيب… ريفرنس في الطلب الواضح؟!", "A reference for a clear request?! OK…"]],
+  refBad:[['هجيبلك ريفرنس… ثواني.','I\'ll bring a reference… one sec.']],
+  back:[['جبتلك الريفرنس 📎 عايزه زي ده… بس مختلف.','Got the reference 📎 Make it like this… but different.'],['ده الريفرنس. ماتنقلوش، بس اعمله زيه بالظبط.','Here\'s the reference. Don\'t copy it, just make it exactly the same.'],['الريفرنس أهو: ده شغلك القديم 😅 بس أحلى.','Here\'s the reference: it\'s your old work 😅 but better.']],
+  late:[['إيه البطء ده! أنا ماشي 😤','So slow! I\'m leaving 😤'],['أنا مستني من الصبح! هكلم المدير.','I\'ve been waiting all day! Calling the boss.'],["هستنى في العربية… لا ماشي.", "I'll wait in the car… no, I'm leaving."],["ده الطابور بتاع البنك؟ ولا استوديو؟", "Is this a bank queue or a design studio?"]],
+  sure:[['شكراً يا معلم 😎','Thanks, boss 😎'],["ربنا يكرمك… بس مش هيحصل تاني.", "Bless you… but never again."],["اعتبرها هدية من غير إيصال 😉", "Consider it a gift with no receipt 😉"]],
+  refBadBack:[['جبتلك الريفرنس: اللوجو الأصلي نفسه 🙂 اعمله زيه.','Here\'s the reference: the original logo 🙂 Make it like that.']],
+  refGoodBack:[['رحت جبت ريفرنس على الفاضي… الطلب زي ما هو!','Went for a reference for nothing… same request!']]
+};
+/* UI strings: [arabic, english] */
+const U={
+  title:['محاكي الجرافيك ديزاينر','Graphic Designer Simulator'],clock:['الساعة','Time'],queue:['في الطابور','In line'],
+  energy:['طاقة','Energy'],sanity:['عقلك','Sanity'],rating:['رضا المدير','Boss rating'],money:['فلوس','Money'],cur:['ج','EGP'],
+  do:['اعمله','Do it'],no:['ارفض','Refuse'],ref:['هات ريفرنس','Bring a reference'],rest:['☕ ريّح شوية (لما مفيش حد)','☕ Take a break (when nobody\'s here)'],
+  note:['پروتوتايب: يوم واحد و١٢ ميني جيم','Prototype: one day, 12 mini-games'],
+  idle:['مفيش حد… ريّح شوية ☕','Nobody here… take a break ☕'],resting:['☕ بتريّح…','☕ Resting…'],
+  introP:['إنت الديزاينر. قاعد على مكتبك بالليل، والناس جاية بالأرقام ومعاها طلبات.','You\'re the designer. It\'s late at the agency, and people keep taking numbers and bringing requests.'],
+  i1:['<b>اعمله:</b> وتلعب ميني جيم صغير','<b>Do it:</b> and play a quick mini-game'],
+  i2:['<b>ارفض:</b> أي طلب غلط أو مسروق','<b>Refuse:</b> anything shady or stolen'],
+  i3:['<b>هات ريفرنس:</b> للطلبات اللي مش مفهومة، يمشي ويرجع','<b>Bring a reference:</b> for vague requests. They leave and come back'],
+  i4:['☕ ريّح لما مفيش حد، بس خلي بالك من المدير','☕ Rest when nobody\'s waiting, but watch out for the boss'],
+  start:['افتح الشباك 🔔','Open the desk 🔔'],again:['يوم جديد','New day'],back:['ارجع للألعاب','Back to the games'],
+  served:['طلبات خلصت','Jobs done'],lang:['English','عربي'],
+  queueLong:['الطابور طوّل… المدير مضايق 😒','The line is too long… the boss is annoyed 😒'],
+  warn:['🚨 إنذار من المدير','🚨 Warning from the boss'],
+  principle:['عندك مبدأ 👏 +٦','You have principles 👏 +6'],smart:['ذكي 📎 +٢','Smart 📎 +2'],
+  perfect:['بيرفكت ✨','Perfect ✨'],tired:['إنت تعبان… وقتك أقل ☕','You\'re tired… less time ☕'],
+  rested:['طاقة +٤٠ · عقلك +٨','Energy +40 · Sanity +8'],caught:['المدير عدّى وشافك بتشرب قهوة 👀 −٦','The boss caught you sipping coffee 👀 −6'],
+  rate:['رضا المدير','Boss'],sanityS:['عقلك','Sanity'],
+  eFired:['اترفدت','Fired'],eFiredS:['٣ إنذارات… المدير قال إن الوكالة مش ناقصة قضايا.','3 warnings… the boss says the agency doesn\'t need lawsuits.'],
+  eBurn:['انهرت','Burnout'],eBurnS:['عقلك خلص. روّح نام، وبكرة تعديل بسيط.','Your sanity is gone. Go home and sleep. Tomorrow: one small revision.'],
+  eStar:['نجم اليوم','Star of the day'],eStarS:['المدير بيقول عليك Art Director المستقبل.','The boss calls you the future Art Director.'],
+  eOk:['يوم عدّى','Survived'],eOkS:['محدش اشتكى… كتير.','Nobody complained… much.'],
+  eBad:['يوم صعب','Rough day'],eBadS:['المدير عايزك في مكتبه بكرة الصبح.','The boss wants you in his office first thing tomorrow.']
+};
+
+const LV={"boss": {"win": [["كويس… بس عايز أشوفه على الموبايل بتاع مرتي.", "Good… but I want to see it on my wife's phone."]], "fail": [["ده؟ ده بتاع ابن أخويا في ثانوي.", "This? My nephew made better in high school."]]}, "menna": {"win": [["العميل هيبسط! يعني هيطلب تعديل 😅", "The client will love it! Meaning: he'll ask for edits 😅"]], "fail": [["أنا هقوله إيه دلوقتي؟!", "What am I supposed to tell him now?!"]]}, "intern": {"win": [["ينفع أصوّر الشاشة وأبعتها لأهلي؟", "Can I screenshot this and send it to my parents?"]], "fail": [["أنا ماقلتش حاجة! بس بسأل!", "I didn't say anything! I'm just asking!"]]}, "shereen": {"win": [["حلو… بس هعرضه على صاحبتي الأول.", "Nice… but I'll show it to my friend first."]], "fail": [["إحنا مش مصدّقين… ده شغل؟", "We can't believe it… is this actual work?"]]}, "sayed": {"win": [["الله يبارك! هبعتلك طبق كشري… (مش هبعت).", "Bless you! I'll send you a koshary plate… (I won't)."]], "fail": [["كشري إيه ده! ده اتحرق!", "What kind of koshary is this! It's burnt!"]]}, "karim": {"win": [["شغل مقبول. هقول إني اللي عملته 😎", "Acceptable work. I'll tell everyone I made it 😎"]], "fail": [["أنا ببيع ثقة… مش شغلك ده!", "I sell confidence… this isn't it!"]]}, "hamada": {"win": [["ماشي… هبعتلك فويس بالتعديلات.", "Fine… I'll send you a voice note with the edits."]], "fail": [["ده مش اللي قلته في الفويس! ارجع للدقيقة ٣!", "That's not what I said in the voice note! Go back to minute 3!"]]}, "tamer": {"win": [["ممتاز. هقول للعميل إني ساعدتك.", "Excellent. I'll tell the client I helped you."]], "fail": [["كانفا كانت هتعملها أحسن.", "Canva would've done it better."]]}, "hesham": {"win": [["مقبول. ده مش مديح.", "Acceptable. That's not a compliment."]], "fail": [["هتيجي مكتبي بكرة. ومعاك الـ CV.", "Come to my office tomorrow. Bring your CV."]]}};
+const IDLE=[["مفيش حد… ريّح شوية ☕", "Nobody here… take a break ☕"], ["الطابور فاضي. المدير ماسمعش؟", "The queue is empty. Did the boss notice?"], ["هدوء قبل العاصفة… 🌩", "Calm before the storm… 🌩"], ["حد يبعت واتساب \"تعديل بسيط\"؟", "Anyone going to WhatsApp \"a tiny edit\"?"], ["اتفرج على الشغل القديم؟ لأ.", "Reviewing old work? Nope."]];
+
+
+const u=k=>t(U[k][0],U[k][1]);
+const line=(k,v)=>{const lv=((LV[v]||{})[k])||[];const p=pick([...L[k],...lv,...lv]);return ()=>t(p[0],p[1])};
+for(const id of [...Object.keys(V),'me'])for(const m of 'nha'){const i=new Image();i.src=`img/${id}-${m}.webp`}
+
+const ICON={
+  idle:'<text x="50" y="62" text-anchor="middle" font-family="Lalezar" font-size="34" fill="#3a1606">zZ</text>',
+  rest:'<path d="M30 40h34v26a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z" fill="none" stroke="#3a1606" stroke-width="6"/><path d="M64 46h6a8 8 0 0 1 0 16h-6" fill="none" stroke="#3a1606" stroke-width="5"/><path d="M40 30q-4-8 2-14M52 30q-4-8 2-14" fill="none" stroke="#3a1606" stroke-width="4" stroke-linecap="round"/>',
+  big:'<circle cx="50" cy="50" r="38" fill="#3a1606"/><path d="M20 82L8 94M80 82l12 12M20 18L8 6M80 18L92 6" stroke="#3a1606" stroke-width="6" stroke-linecap="round"/>',
+  center:'<path d="M50 4v92M4 50h92" stroke="#3a1606" stroke-width="4" stroke-dasharray="8 6"/><rect x="34" y="34" width="32" height="32" fill="none" stroke="#3a1606" stroke-width="7"/>',
+  color:'<rect x="8" y="14" width="24" height="72" fill="#3a1606"/><rect x="38" y="14" width="24" height="72" fill="#a5461a" stroke="#3a1606" stroke-width="4"/><rect x="68" y="14" width="24" height="72" fill="none" stroke="#3a1606" stroke-width="5"/>',
+  kern:'<text x="50" y="66" text-anchor="middle" font-family="Lalezar" font-size="40" fill="#3a1606">A V</text><path d="M30 80h40" stroke="#3a1606" stroke-width="5"/><path d="M38 74l-8 6 8 6M62 74l8 6-8 6" fill="none" stroke="#3a1606" stroke-width="4"/>',
+  erase:'<rect x="10" y="10" width="80" height="80" fill="none" stroke="#3a1606" stroke-width="5" stroke-dasharray="10 7"/><circle cx="50" cy="52" r="22" fill="#3a1606"/>',
+  crop:'<path d="M26 8v66h66M8 26h66v66" fill="none" stroke="#3a1606" stroke-width="7"/>',
+  diff:'<rect x="6" y="14" width="38" height="72" fill="none" stroke="#3a1606" stroke-width="5"/><rect x="56" y="14" width="38" height="72" fill="none" stroke="#3a1606" stroke-width="5"/><text x="50" y="58" text-anchor="middle" font-family="Lalezar" font-size="26" fill="#3a1606">=</text>',
+  typo:'<text x="50" y="62" text-anchor="middle" font-family="Lalezar" font-size="30" fill="#3a1606">ABC</text><path d="M18 70q8 8 16 0t16 0 16 0 16 0" fill="none" stroke="#3a1606" stroke-width="4"/>',
+  layer:'<rect x="14" y="14" width="72" height="18" fill="#3a1606"/><rect x="14" y="41" width="72" height="18" fill="none" stroke="#3a1606" stroke-width="5"/><rect x="14" y="68" width="72" height="18" fill="none" stroke="#3a1606" stroke-width="5"/>',
+  tilt:'<g transform="rotate(-14 50 50)"><path d="M6 54h88" stroke="#3a1606" stroke-width="7"/><path d="M20 54V30h14v24M60 54V22h18v32" fill="#3a1606"/></g>',
+  export:'<rect x="22" y="36" width="56" height="52" fill="none" stroke="#3a1606" stroke-width="6"/><path d="M50 6v46M34 24l16-18 16 18" fill="none" stroke="#3a1606" stroke-width="7" stroke-linecap="round"/>',
+  key:'<rect x="8" y="24" width="84" height="52" rx="8" fill="none" stroke="#3a1606" stroke-width="6"/><text x="50" y="62" text-anchor="middle" font-family="Lalezar" font-size="30" fill="#3a1606">Ctrl</text>',
+  bad:'<circle cx="50" cy="50" r="40" fill="none" stroke="#3a1606" stroke-width="8"/><path d="M22 22l56 56" stroke="#3a1606" stroke-width="8"/><text x="50" y="62" text-anchor="middle" font-family="Lalezar" font-size="34" fill="#3a1606">©</text>',
+  vague:'<text x="50" y="80" text-anchor="middle" font-family="Lalezar" font-size="92" fill="#3a1606">?</text>'
+};
+
+let S,last=0,meT,say=null,idleK='idle';
+const bDo=$('#bDo'),bNo=$('#bNo'),bRef=$('#bRef'),bRest=$('#bRest'),vimg=$('#vimg'),me=$('#me');
+
+function applyLang(){
+  const h=document.documentElement;h.lang=LANG;h.dir=LANG==='en'?'ltr':'rtl';document.title=u('title');
+  document.querySelectorAll('[data-u]').forEach(e=>{e.innerHTML=u(e.dataset.u)});
+  document.querySelectorAll('.langBtn').forEach(b=>{b.textContent=u('lang');b.setAttribute('aria-label',LANG==='en'?'التحويل للعربي':'Switch to English')});
+  muteUI();if(S&&S.evt)renderEvt();
+  if(S){hud();clock();$('#tk').textContent=num(S.cur?S.cur.n:S.ticket);
+    if(S.cur){$('#who').textContent=t(V[S.cur.v].n[0]+' · '+V[S.cur.v].r[0],V[S.cur.v].n[1]+' · '+V[S.cur.v].r[1])}
+    if(say)$('#say').textContent=say();
+    $('#idle').textContent=idleTxt()}
+}
+function setLang(l){LANG=l;try{localStorage.setItem('dorak-lang',l);localStorage.setItem('dc-lang',JSON.stringify(l))}catch(e){}applyLang()}
+document.querySelectorAll('.langBtn').forEach(b=>b.addEventListener('click',()=>setLang(LANG==='en'?'ar':'en')));
+
+function setMe(m,ms){clearTimeout(meT);me.src=`img/me-${m}.webp`;if(ms)meT=setTimeout(()=>{me.src=`img/me-${S&&S.resting?'h':'n'}.webp`},ms)}
+function setVis(id,m){vimg.src=`img/${id}-${m}.webp`;vimg.alt=t(V[id].n[0],V[id].n[1])}
+function setScreen(k){$('#scrIcon').innerHTML=ICON[k]||ICON.idle;const e=$('#scr2');e.classList.remove('flick');void e.getBoundingClientRect();e.classList.add('flick')}
+function segs(el,v){const n=Math.round(v/10);el.innerHTML=Array.from({length:10},(_,i)=>`<i${i<n?'':' class="e"'}></i>`).join('');el.classList.toggle('low',v<25)}
+function patSegs(p){const e=$('#pat');const n=Math.ceil(p*10);if(e.dataset.n==n)return;e.dataset.n=n;e.innerHTML=Array.from({length:10},(_,i)=>`<i${i<n?'':' class="e"'}></i>`).join('');e.classList.toggle('low',p<.3)}
+let idleI=0;const idleTxt=()=>idleK==='idle'?t(IDLE[idleI][0],IDLE[idleI][1]):u(idleK);
+function idleBubble(k){idleK=k||'idle';if(idleK==='idle')idleI=Math.floor(Math.random()*IDLE.length);say=null;$('#bub').classList.add('hide');const i=$('#idle');i.hidden=false;i.textContent=idleTxt();setScreen(S&&S.resting?'rest':'idle')}
+function reset(){
+  S={t:0,money:0,energy:100,sanity:100,rating:50,warn:0,queue:[],later:[],cur:null,ticket:46,served:0,busy:false,resting:false,over:false,spawn:0,lastReq:null,lastG:null};
+  vimg.classList.add('off');idleBubble();$('#tk').textContent=num(46);setMe('n');
+  hud();btns();clock();resetFx();
+}
+function clamp(){for(const k of ['energy','sanity','rating'])S[k]=Math.max(0,Math.min(100,S[k]))}
+function hud(){
+  clamp();
+  for(const [id,k] of [['en','energy'],['sa','sanity'],['ra','rating']])segs($('#'+id),S[k]);
+  $('#mo').textContent=num(S.money);
+  $('#wn').textContent=S.warn?'🚨'.repeat(S.warn):'';
+}
+function btns(){
+  const on=S.cur&&!S.cur.leaving&&!S.busy&&!S.over;
+  bDo.disabled=bNo.disabled=bRef.disabled=!on;
+  bRest.disabled=!!(S.cur||S.busy||S.resting||S.over);
+}
+function toast(m,c=''){
+  const e=document.createElement('div');e.className='toast paper '+c;e.textContent=m;$('#toasts').append(e);setTimeout(()=>e.remove(),2200);
+}
+const delta=(k,v)=>u(k)+' '+(v>0?'+':'−')+num(Math.abs(v));
+function clock(){
+  const mins=Math.min(480,Math.floor(S.t/DAY*480)),h=9+Math.floor(mins/60),m=mins%60;
+  $('#clk').textContent=num(h)+':'+num(m).padStart(2,LANG==='en'?'0':'٠');
+  $('#qn').textContent=num(S.queue.length);
+}
+function makeVis(){
+  let r,n=0;do{r=pick(R);n++}while((r===S.lastReq||(r.g&&r.g===S.lastG))&&n<30);S.lastReq=r;if(r.g)S.lastG=r.g;
+  return {v:r.v,req:r,pat:1,max:24};
+}
+function enqueue(x){S.ticket++;x.n=S.ticket;S.queue.push(x)}
+function spawn(){
+  if(S.queue.length>=6){S.rating-=3;toast(u('queueLong'),'bad');hud();return}
+  enqueue(makeVis());
+}
+function next(){
+  const x=S.queue.shift();S.cur=x;
+  setVis(x.v,x.req.k==='bad'?'h':'n');
+  vimg.classList.add('off');void vimg.offsetWidth;requestAnimationFrame(()=>vimg.classList.remove('off'));
+  $('#idle').hidden=true;$('#bub').classList.remove('hide');
+  say=()=>t(x.req.s[0],x.req.s[1]);$('#say').textContent=say();
+  $('#who').textContent=t(V[x.v].n[0]+' · '+V[x.v].r[0],V[x.v].n[1]+' · '+V[x.v].r[1]);
+  $('#pat').dataset.n='';patSegs(1);
+  setScreen(x.req.k==='ok'?x.req.g:x.req.k);
+  $('#tk').textContent=num(x.n);const tk=$('#tk');tk.classList.remove('ding');void tk.offsetWidth;tk.classList.add('ding');
+  setMe('n');btns();
+  SFX.ding();babble(x.v);$('#file').textContent='📄 '+fileFor(x.req);trackFile(x.req);
+}
+function leave(mood,lk){
+  const x=S.cur;if(!x)return;x.leaving=true;btns();
+  say=line(lk,x.v);setVis(x.v,mood);$('#say').textContent=say();$('#pat').innerHTML='';$('#pat').dataset.n='';
+  if(mood==='a'){setMe('a',1800);shake();SFX.buzz();brk()}else if(mood==='h')setMe('n');
+  setTimeout(()=>{
+    vimg.classList.add('off');
+    setTimeout(()=>{S.cur=null;if(!S.queue.length)idleBubble();btns()},400);
+  },1500);
+}
+function later(x,req,max){S.later.push({at:S.t+rnd(9,14),x:{v:x.v,req,pat:1,max}})}
+
+function decide(a){
+  const x=S.cur;if(!x||x.leaving||S.busy||S.over)return;
+  const k=x.req.k;
+  if(a==='do'){
+    if(k==='bad'){
+      S.warn++;S.rating-=15;S.sanity-=10;S.money+=30;brk();SFX.buzz();shake();hud();
+      toast(u('warn'),'bad');leave('h','sure');
+      if(S.warn>=3)setTimeout(()=>end('fired'),1500);
+      return;
+    }
+    play(x.req.g,(ok,perfect)=>{
+      S.energy-=12;
+      if(k==='vague'){
+        if(ok){S.money+=40;S.sanity-=8;S.rating+=1;S.served++;toast('+'+num(40)+' '+u('cur')+' · '+delta('sanityS',-8));SFX.stamp();leave('n','vagueDone')}
+        else{S.rating-=6;S.sanity-=10;toast(delta('rate',-6),'bad');leave('a','fail')}
+      }else if(ok){
+        S.combo++;const mu=mult(),m=((perfect?120:80)+(x.req.rev||0)*20)*mu;S.money+=m;S.rating+=perfect?8:5;S.served++;
+        toast('+'+num(m)+' '+u('cur')+(perfect?' · '+u('perfect'):'')+(mu>1?' · ×'+num(mu):''),'good');if(perfect)SFX.win();else SFX.stamp();comboUI();maybeRevise(x);leave('h','win');
+      }else{S.rating-=5;S.sanity-=6;toast(delta('rate',-5),'bad');leave('a','fail')}
+      hud();
+      if(S.sanity<=0)setTimeout(()=>end('burn'),1500);
+    });
+  }else if(a==='no'){
+    if(k==='bad'){S.rating+=6;S.sanity+=3;toast(u('principle'),'good');SFX.ding();leave('n','noBad')}
+    else if(k==='vague'){S.rating-=4;toast(delta('rate',-4),'bad');leave('a','noVague')}
+    else{S.rating-=6;S.sanity-=4;toast(delta('rate',-6),'bad');leave('a','noGood')}
+    hud();
+  }else{
+    const b=pick(L.back);
+    if(k==='vague'){S.rating+=2;toast(u('smart'),'good');later(x,{v:x.v,k:'ok',g:pick(GAMES),s:b},24);leave('n','refVague')}
+    else if(k==='bad'){later(x,{v:x.v,k:'bad',s:L.refBadBack[0]},22);leave('n','refBad')}
+    else{S.rating-=2;S.sanity-=3;later(x,{...x.req,s:L.refGoodBack[0]},18);leave('a','refGood')}
+    hud();
+  }
+}
+
+function loop(ts){
+  const dt=Math.min(.1,(ts-last)/1000||0);last=ts;
+  if(S&&!S.over&&!S.busy){
+    S.t+=dt;tickEvt(dt);
+    if(S.t<DAY){S.spawn-=dt;if(S.spawn<=0){spawn();S.spawn=rnd(8,13)}}
+    for(let i=S.later.length-1;i>=0;i--)if(S.later[i].at<=S.t){enqueue(S.later[i].x);S.later.splice(i,1)}
+    const x=S.cur;
+    if(x&&!x.leaving){
+      x.pat-=dt/x.max;const p=Math.max(0,x.pat);
+      patSegs(p);
+      if(p<.3&&x.mood!=='a'&&x.req.k!=='bad'){x.mood='a';setVis(x.v,'a')}
+      if(x.pat<=0){S.rating-=8;S.sanity-=5;hud();toast(delta('rate',-8),'bad');leave('a','late')}
+    }
+    if(!S.cur&&!S.resting&&S.queue.length)next();
+    if(S.t>=DAY&&!S.cur&&!S.resting)end('day');
+    clock();
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- mini-games ---------- */
+const scr=$('#scr');
+const OK=()=>t('تمام كده ✅','Looks good ✅');
+function timer(sec,onEnd){
+  let left=sec,stop=false,lt=performance.now();
+  const bar=scr.querySelector('.tbar i');
+  const f=n=>{if(stop)return;left-=(n-lt)/1000;lt=n;bar.style.width=Math.max(0,left/sec*100)+'%';if(left<=0){stop=true;onEnd();return}requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+  return ()=>{stop=true};
+}
+function play(g,cb){
+  S.busy=true;btns();
+  let time={big:9,center:10,color:13,kern:11,erase:11,crop:7,diff:10,typo:8,layer:9,tilt:10,export:8,key:7}[g];
+  if(S.energy<=0){time*=.6;toast(u('tired'),'bad')}
+  $('#mg').hidden=false;
+  const done=(ok,perfect,msg)=>{
+    scr.insertAdjacentHTML('beforeend',`<div class="res ${ok?'ok':'no'}">${msg}</div>`);
+    setTimeout(()=>{$('#mg').hidden=true;scr.innerHTML='';S.busy=false;cb(ok,perfect);btns()},1300);
+  };
+  ({big:gBig,center:gCenter,color:gColor,kern:gKern,erase:gErase,crop:gCrop,diff:gDiff,typo:gTypo,layer:gLayer,tilt:gTilt,export:gExport,key:gKey})[g](time,done);
+}
+function head(a,b){return `<h2>${a}</h2><div class="tbar"><i></i></div><p class="ask">${b}</p>`}
+function gBig(time,done){
+  scr.innerHTML=head(t('كبّر اللوجو','Make the logo bigger'),t('دوس كمّل… وسيب قبل ما يطلع برا البوستر','Hold… and let go before it leaves the poster'))+`<div class="poster"><div class="lg" id="lg">${t('لوجو','LOGO')}</div></div><button class="big" id="hold">${t('دوس كمّل ✋','Hold ✋')}</button>`;
+  let size=22,hold=false,fin=false,lt=0;
+  const lg=$('#lg'),h=$('#hold');
+  const grow=n=>{if(fin)return;if(hold){size+=(n-lt)/1000*40;lg.style.width=Math.min(size,140)+'%';if(size>100){lg.classList.add('boom');finish()}}lt=n;requestAnimationFrame(grow)};
+  requestAnimationFrame(n=>{lt=n;grow(n)});
+  const finish=()=>{
+    if(fin)return;fin=true;stop();h.disabled=true;
+    if(size>100)done(false,false,t('البوستر باظ! 💥 اللوجو طلع برا','Poster ruined! 💥 The logo broke out'));
+    else if(size>=75)done(true,size>=88,t('اللوجو بقى '+num(Math.round(size))+'% من البوستر','The logo is now '+num(Math.round(size))+'% of the poster'));
+    else done(false,false,t('لسه صغير… العميل مش شايفه 🔍','Still tiny… the client can\'t see it 🔍'));
+  };
+  h.addEventListener('pointerdown',e=>{e.preventDefault();hold=true});
+  for(const ev of ['pointerup','pointerleave','pointercancel'])h.addEventListener(ev,()=>{if(hold){hold=false;finish()}});
+  h.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hold=true}});
+  h.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){hold=false;finish()}});
+  const stop=timer(time,finish);
+}
+function gCenter(time,done){
+  scr.innerHTML=head(t('حطه في النص','Center it'),t('وقّف اللوجو على الخط البرتقالي بالظبط','Stop the logo exactly on the orange line'))+`<div class="track" id="tr"><div class="guide"></div><div class="blk" id="blk">${t('لوجو','LOGO')}</div></div><button class="big" id="stp">${t('وقّف! ✋','Stop! ✋')}</button>`;
+  const tr=$('#tr'),blk=$('#blk');let fin=false,t0=performance.now(),x=0;const sp=rnd(1.8,2.4),ph=rnd(0,6);
+  const mv=n=>{if(fin)return;const W=tr.clientWidth-56;x=(Math.sin((n-t0)/1000*sp+ph)+1)/2*W;blk.style.transform='translateX('+x+'px)';requestAnimationFrame(mv)};
+  requestAnimationFrame(mv);
+  const stopIt=()=>{
+    if(fin)return;fin=true;stop();$('#stp').disabled=true;
+    const W=tr.clientWidth-56,px=Math.round(Math.abs(x-W/2)*1080/tr.clientWidth);
+    if(px<=3)done(true,true,t('سنتر بالظبط! المدير طلّع المسطرة وانبسط 📏','Dead center! The boss got his ruler out and smiled 📏'));
+    else if(px<=18)done(true,false,t('بعيد '+num(px)+' بكسل بس… عدّت',num(px)+' px off… it\'ll pass'));
+    else done(false,false,t('بعيد '+num(px)+' بكسل! إنت ديزاينر بجد؟',num(px)+' px off! Are you really a designer?'));
+  };
+  $('#stp').addEventListener('click',stopIt);
+  const stop=timer(time,()=>{if(!fin){fin=true;$('#stp').disabled=true;done(false,false,t('الوقت خلص… العميل قفل الشاشة','Time\'s up… the client closed the screen'))}});
+}
+function hex(h){const f=n=>{const k=(n+h/30)%12,a=.35,c=.5-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(255*c).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
+function gColor(time,done){
+  const tgt=Math.floor(rnd(0,360));let cur=(tgt+180+Math.floor(rnd(-60,60))+360)%360;
+  scr.innerHTML=head(t('طابق اللون','Match the color'),t(`العميل باعت <b dir="ltr">${hex(tgt).toUpperCase()}</b>… حرّك لحد ما يطابق`,`The client sent <b>${hex(tgt).toUpperCase()}</b>. Slide until it matches`))+`<div class="sw"><div id="c1">${t('المطلوب','Target')}</div><div id="c2">${t('لونك','Yours')}</div></div><div class="hue"></div><input type="range" id="hr" min="0" max="359" value="${cur}" aria-label="${t('درجة اللون','Hue')}"><button class="big" id="ok">${OK()}</button>`;
+  $('#c1').style.background=hex(tgt);
+  const paint=()=>{$('#c2').style.background=hex(cur)};paint();
+  $('#hr').addEventListener('input',e=>{cur=+e.target.value;paint()});
+  let fin=false;
+  const judge=()=>{
+    if(fin)return;fin=true;stop();$('#ok').disabled=true;$('#hr').disabled=true;
+    const d=Math.min(Math.abs(cur-tgt),360-Math.abs(cur-tgt));
+    if(d<=5)done(true,true,t('مطابق! نفس لون الشنطة 👜','A perfect match! Just like the handbag 👜'));
+    else if(d<=14)done(true,false,t('فرق '+num(d)+' درجة… العميل مش هياخد باله',num(d)+'° off… the client won\'t notice'));
+    else done(false,false,t('فرق '+num(d)+' درجة! ده لون تاني خالص',num(d)+'° off! That\'s a different color'));
+  };
+  $('#ok').addEventListener('click',judge);
+  const stop=timer(time,judge);
+}
+function gKern(time,done){
+  const w=pick(['KOSHARY','SAYED','CAIRO','DESIGN','PHAZED']);const bad=1+Math.floor(Math.random()*(w.length-2));
+  let off=(Math.random()<.5?-1:1)*Math.round(rnd(14,26));
+  scr.innerHTML=head(t('ظبط الكيرنينج','Fix the kerning'),t('حرف من الحروف بعيد عن أخواته… حرّكه لحد ما المسافات تبقى متساوية','One letter is drifting away. Slide it until the spacing is even'))+`<div class="kw" id="kw">${[...w].map((c,i)=>`<span${i===bad?' class="kb" id="kl"':''}>${c}</span>`).join('')}</div><input type="range" id="kr" min="-40" max="40" value="${off}" aria-label="${t('مكان الحرف','Letter position')}"><button class="big" id="ok">${OK()}</button>`;
+  const kl=$('#kl');const paint=()=>{kl.style.transform=`translateX(${off}px)`};paint();
+  $('#kr').addEventListener('input',e=>{off=+e.target.value;paint()});
+  let fin=false;
+  const judge=()=>{if(fin)return;fin=true;stop();$('#ok').disabled=true;$('#kr').disabled=true;const d=Math.abs(off);
+    if(d<=1)done(true,true,t('مسافات بالمللي 👌 تايپوجرافر بجد','Pixel perfect 👌 A real typographer'));
+    else if(d<=4)done(true,false,t('فرق '+num(d)+' بكسل… محدش هياخد باله',num(d)+' px off… nobody will notice'));
+    else done(false,false,t('الحرف لسه بعيد '+num(d)+' بكسل!','That letter is still '+num(d)+' px off!'))};
+  $('#ok').addEventListener('click',judge);const stop=timer(time,judge);
+}
+function gErase(time,done){
+  const C=10,Rw=8,cells=[];
+  const subj=(x,y)=>{const dx=(x-4.5)/2.6,dy=(y-4.2)/2.9;return dx*dx+dy*dy<1};
+  let h='';for(let y=0;y<Rw;y++)for(let x=0;x<C;x++){const s=subj(x,y);cells.push(s);h+=`<i data-i="${y*C+x}" class="${s?'s':''}"></i>`}
+  scr.innerHTML=head(t('شيل الخلفية','Remove the background'),t('امسح الخلفية بصباعك… من غير ما تقرّب من الطبق','Rub out the background, but don\'t touch the dish'))+`<div class="er" id="er">${h}</div><button class="big" id="ok">${t('خلصت ✅','Done ✅')}</button>`;
+  const er=$('#er');let down=false,fin=false,hitS=0;
+  const wipe=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||el.parentNode!==er||el.classList.contains('x'))return;el.classList.add('x');if(el.classList.contains('s'))hitS++};
+  er.addEventListener('pointerdown',e=>{down=true;er.setPointerCapture(e.pointerId);wipe(e)});
+  er.addEventListener('pointermove',e=>{if(down)wipe(e)});
+  er.addEventListener('pointerup',()=>down=false);er.addEventListener('pointercancel',()=>down=false);
+  const judge=()=>{if(fin)return;fin=true;stop();$('#ok').disabled=true;
+    const bg=cells.filter(s=>!s).length,cl=er.querySelectorAll('i.x:not(.s)').length,p=Math.round(cl/bg*100);
+    if(hitS>2)done(false,false,t('قطعت من الطبق نفسه! 🍝 ('+num(hitS)+' حتت)','You cut into the dish! 🍝 ('+num(hitS)+' pieces)'));
+    else if(p>=85)done(true,p>=97&&hitS===0,t('الخلفية اتشالت '+num(p)+'%','Background removed: '+num(p)+'%'));
+    else done(false,false,t('لسه فيه خلفية… '+num(p)+'% بس','Background still there… only '+num(p)+'%'))};
+  $('#ok').addEventListener('click',judge);const stop=timer(time,judge);
+}
+function gCrop(time,done){
+  const opts=[['1:1',1],['4:5',1.25],['9:16',1.78],['16:9',.5625]].sort(()=>Math.random()-.5);const t0=performance.now();
+  scr.innerHTML=head(t('كروب لبوست انستا','Crop for Instagram'),t('العميل عايز <b dir="ltr">1080×1350</b>… اختار الفريم الصح','The client wants <b>1080×1350</b>. Pick the right frame'))+`<div class="crops">${opts.map(([k,r])=>`<button data-k="${k}" aria-label="${k}"><span style="aspect-ratio:1/${r}"></span></button>`).join('')}</div>`;
+  let fin=false;
+  scr.querySelectorAll('.crops button').forEach(b=>b.addEventListener('click',()=>{if(fin)return;fin=true;stop();const s=(performance.now()-t0)/1000;
+    b.classList.add('pick');
+    if(b.dataset.k==='4:5')done(true,s<2.5,t('٤:٥ بالظبط 📐','4:5 exactly 📐'));else done(false,false,t('ده '+b.dataset.k+'… مش مقاس البوست','That\'s '+b.dataset.k+'… not a post size'))}));
+  const stop=timer(time,()=>{if(!fin){fin=true;done(false,false,t('الوقت خلص… العميل نزّلها سكرين شوت','Time\'s up… the client posted a screenshot'))}});
+}
+function gDiff(time,done){
+  const els=['bar','logo','l1','l2','btn'];const chg=Math.random()<.5?pick(els):null;const t0=performance.now();
+  const poster=(v)=>`<div class="pv" data-v="${v}">${els.map((e,i)=>`<i class="${e}${v&&chg===e?' c'+(i+1):''}" data-e="${e}"></i>`).join('')}</div>`;
+  scr.innerHTML=head(t('غيّرت حاجة؟','Did anything change?'),t('دي النسخة القديمة والجديدة. لو فيه فرق دوس عليه في الجديدة… لو مفيش دوس «مفيش فرق»','Old version vs new. Tap the change in the new one, or tap "No change"'))+`<div class="diff"><div><small>${t('القديمة','Old')}</small>${poster(0)}</div><div><small>${t('الجديدة','New')}</small>${poster(1)}</div></div><button class="big" id="none">${t('مفيش فرق 🤷','No change 🤷')}</button>`;
+  let fin=false;const end=(ok,msg)=>{if(fin)return;fin=true;stop();$('#none').disabled=true;done(ok,ok&&(performance.now()-t0)/1000<4,msg)};
+  $('#none').addEventListener('click',()=>chg?end(false,t('لأ… كان فيه فرق 👀','Nope… something did change 👀')):end(true,t('صح! ماتغيّرش حاجة 😅 والعميل مبسوط','Right! Nothing changed 😅 and the client is happy')));
+  scr.querySelectorAll('.pv[data-v="1"] i').forEach(i=>i.addEventListener('click',()=>{if(!chg)end(false,t('ماتغيّرش حاجة أصلاً 😅','Nothing changed at all 😅'));else if(i.dataset.e===chg)end(true,t('عينك صقر 🦅','Eagle eyes 🦅'));else end(false,t('مش ده اللي اتغيّر','That\'s not what changed'))}));
+  const stop=timer(time,()=>end(false,t('الوقت خلص… العميل لسه مستني','Time\'s up… the client is still waiting')));
+}
+function gTypo(time,done){
+  const ok=['GRAND','OPENING','SALE','FREE','DELIVERY','MENU','COFFEE','ORDER','SPECIAL','OFFER','FRESH','NEW'];
+  const badMap={OPENING:'OPENNING',DELIVERY:'DELIVREY',SPECIAL:'SPECAIL',COFFEE:'COFEE',ORDER:'ORDRE',OFFER:'OFFRE',MENU:'MENUE',FRESH:'FERSH',GRAND:'GARND'};
+  const wrong=pick(Object.keys(badMap));
+  const list=[...ok.filter(w=>w!==wrong).sort(()=>Math.random()-.5).slice(0,5),badMap[wrong]].sort(()=>Math.random()-.5);const t0=performance.now();
+  scr.innerHTML=head(t('راجع قبل المطبعة','Proofread before print'),t('فيه كلمة غلط في البانر… دوس عليها قبل ما يتطبع ١٠٠٠ نسخة','One word on the banner is misspelled. Tap it before 1,000 copies print'))+`<div class="typo">${list.map(w=>`<button>${w}</button>`).join('')}</div>`;
+  let fin=false;
+  scr.querySelectorAll('.typo button').forEach(b=>b.addEventListener('click',()=>{if(fin)return;fin=true;stop();const s=(performance.now()-t0)/1000;
+    if(b.textContent===badMap[wrong]){b.classList.add('pick');done(true,s<3,t('لقطتها! '+badMap[wrong]+' ← '+wrong,'Caught it! '+badMap[wrong]+' → '+wrong))}else{b.classList.add('bad');done(false,false,t(b.textContent+' مكتوبة صح… الغلطة في '+badMap[wrong],b.textContent+' is fine… the typo was '+badMap[wrong]))}}));
+  const stop=timer(time,()=>{if(!fin){fin=true;done(false,false,t('اتطبع ١٠٠٠ نسخة فيها '+badMap[wrong]+' 😱','1,000 copies printed with '+badMap[wrong]+' 😱'))}});
+}
+/* ---------- more mini-games ---------- */
+function gLayer(time,done){
+  const sets=[['logo_final','logo_final_copy','logo_final_copy_2','Logo_FINAL','logo_FINAL_v2','logo_final_REAL'],['Layer 1','Layer 1 copy','Layer 1 copy 2','Layer 12','Layer 11 copy','Layer 21'],['button','Button','button_hover','button_hover copy','btn_final','Button 2'],['bg','bg copy','bg_old','Background','background','bg_final_v3']];
+  const names=pick(sets).slice().sort(()=>Math.random()-.5),tgt=pick(names),t0=performance.now();
+  scr.innerHTML=head(t('لاقي الليير','Find the layer'),t(`الملف فيه ٦ ليير شبه بعض… دوس على <b dir="ltr">${tgt}</b> بالظبط`,`Six near-identical layers. Tap <b>${tgt}</b> exactly`))+`<div class="opts lay">${names.map(n=>`<button dir="ltr">👁 ${n}</button>`).join('')}</div>`;
+  let fin=false;
+  scr.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{if(fin)return;fin=true;stop();const s=(performance.now()-t0)/1000;const ok=b.textContent.slice(3)===tgt;b.classList.add(ok?'pick':'bad');
+    if(ok)done(true,s<3.5,t('الليير الصح! 🎯','The right layer! 🎯'));else done(false,false,t('ده مش اللي اسمه '+tgt+'… عدّلت ليير غلط 😬','Not '+tgt+'… you edited the wrong layer 😬'))}));
+  const stop=timer(time,()=>{if(!fin){fin=true;done(false,false,t('الوقت خلص… ولسه بتدوّر في الليرز','Time\'s up… still scrolling through layers'))}});
+}
+function gTilt(time,done){
+  let a=(Math.random()<.5?-1:1)*rnd(4,9);a=Math.round(a*10)/10;
+  scr.innerHTML=head(t('عدّل الأفق','Straighten the horizon'),t('الصورة مايلة… لف السلايدر لحد ما الأفق يبقى على الخط البرتقالي','The photo is tilted. Slide until the horizon sits on the orange line'))+`<div class="ph"><div class="world" id="wd"><i class="hz"></i><i class="bd b1"></i><i class="bd b2"></i><i class="bd b3"></i></div><i class="rf"></i></div><input type="range" id="tr2" min="-14" max="14" step="0.1" value="0" aria-label="${t('الميل','Rotate')}"><button class="big" id="ok">${OK()}</button>`;
+  const sl=$('#tr2'),wd=$('#wd');const ap=()=>{wd.style.transform=`rotate(${a+Number(sl.value)}deg)`};ap();sl.addEventListener('input',ap);
+  let fin=false;const t0=performance.now();
+  const go=()=>{if(fin)return;fin=true;stop();$('#ok').disabled=true;sl.disabled=true;const d=Math.abs(a+Number(sl.value));
+    if(d<=.5)done(true,d<=.25&&(performance.now()-t0)/1000<8,t('الأفق مستقيم! 🌅','Dead straight! 🌅'));else if(d<=1.5)done(true,false,t('ميل '+num(d.toFixed(1))+'° بس… عدّت','Only '+d.toFixed(1)+'° off… it\'ll pass'));else done(false,false,t('لسه مايلة '+num(d.toFixed(1))+'°… الكشري هيقع 🍲','Still '+d.toFixed(1)+'° tilted… the koshary will slide off 🍲'))};
+  $('#ok').addEventListener('click',go);const stop=timer(time,go);
+}
+function gExport(time,done){
+  const Q=[
+    [['للمطبعة','For print'],['CMYK · PDF · 300 dpi','CMYK · PDF · 300 dpi']],
+    [['للموقع','For the website'],['RGB · WebP · 72 dpi','RGB · WebP · 72 dpi']],
+    [['لوجو بخلفية شفافة','Logo with a transparent background'],['PNG-24 · Transparent','PNG-24 · Transparent']],
+    [['ستوري انستا','Instagram story'],['RGB · JPG · 1080×1920','RGB · JPG · 1080×1920']],
+    [['لقص الليزر','For a laser cutter'],['SVG · Outlined paths','SVG · Outlined paths']],
+    [['لافتة كبيرة على الطريق','A big roadside billboard'],['Vector PDF · CMYK','Vector PDF · CMYK']]];
+  const WR=['RGB · GIF · 72 dpi','CMYK · PNG · 72 dpi','RGB · BMP · 300 dpi','PSD · 16-bit · RGB','CMYK · JPG · 10 dpi','JPG · 20% quality','RGB · PDF · 36 dpi','TIFF · LZW · 1 MB'];
+  const q=pick(Q),opts=[q[1][1],...WR.slice().sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);const t0=performance.now();
+  scr.innerHTML=head(t('صدّر صح','Export it right'),t(`الملف ده <b>${q[0][0]}</b>. اختار إعدادات التصدير الصح`,`This file is <b>${q[0][1]}</b>. Pick the right export settings`))+`<div class="opts">${opts.map(o=>`<button dir="ltr">${o}</button>`).join('')}</div>`;
+  let fin=false;
+  scr.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{if(fin)return;fin=true;stop();const s=(performance.now()-t0)/1000;const ok=b.textContent===q[1][1];b.classList.add(ok?'pick':'bad');
+    if(ok)done(true,s<3,t('تصدير نضيف 📦','Clean export 📦'));else done(false,false,t('الإعدادات دي هتبوّظ الشغل… المطبعة اتصلت 📞','Those settings will wreck it… the printer called 📞'))}));
+  const stop=timer(time,()=>{if(!fin){fin=true;done(false,false,t('الوقت خلص… صدّرتها JPG ٢٠٪ 😅','Time\'s up… you exported it as JPG 20% 😅'))}});
+}
+function gKey(time,done){
+  const K=[['Undo','تراجع','Ctrl+Z'],['Save','حفظ','Ctrl+S'],['Free Transform','تحويل حر','Ctrl+T'],['Deselect','إلغاء التحديد','Ctrl+D'],['Duplicate layer','تكرار الليير','Ctrl+J'],['Group layers','جروب','Ctrl+G'],['Zoom to fit','زووم على الشاشة','Ctrl+0'],['Hide panels','إخفاء الأدوات','Tab'],['Select all','تحديد الكل','Ctrl+A'],['Copy','نسخ','Ctrl+C']];
+  const q=pick(K),opts=[q[2],...K.filter(k=>k[2]!==q[2]).sort(()=>Math.random()-.5).slice(0,3).map(k=>k[2])].sort(()=>Math.random()-.5);const t0=performance.now();
+  scr.innerHTML=head(t('اختصار سريع','Quick shortcut'),t(`إيه اختصار <b>${q[1]}</b>؟`,`What\'s the shortcut for <b>${q[0]}</b>?`))+`<div class="opts keys">${opts.map(o=>`<button dir="ltr">${o}</button>`).join('')}</div>`;
+  let fin=false;
+  scr.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{if(fin)return;fin=true;stop();const s=(performance.now()-t0)/1000;const ok=b.textContent===q[2];b.classList.add(ok?'pick':'bad');
+    if(ok)done(true,s<2.2,t('صوابعك أسرع من عقلك ⚡','Fingers faster than your brain ⚡'));else done(false,false,t('الصح كان '+q[2]+'… دوس ماوس على القوايم؟ 🐭','It was '+q[2]+'… using menus with the mouse? 🐭'))}));
+  const stop=timer(time,()=>{if(!fin){fin=true;done(false,false,t('الوقت خلص… الاختصار كان '+q[2],'Time\'s up… the shortcut was '+q[2]))}});
+}
+
+
+/* ---------- fx: sound, combo, revisions, chaos ---------- */
+let AC=null,MUTE=false;try{MUTE=localStorage.getItem('dorak-mute')==='1'}catch(e){}
+function ac(){if(MUTE)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,v,at,slide){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+(at||0);o.type=type||'square';o.frequency.setValueAtTime(f,s);if(slide)o.frequency.exponentialRampToValueAtTime(slide,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v||.06,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+.02)}
+function noise(d,v,fq){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource();s.buffer=b;const fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=fq||900;const g=c.createGain();g.gain.value=v||.2;s.connect(fl);fl.connect(g);g.connect(c.destination);s.start()}
+const SFX={
+  ding(){tone(1318,.28,'sine',.12);tone(1760,.4,'sine',.1,.09)},
+  stamp(){noise(.14,.5,700);tone(90,.18,'sine',.25,0,45)},
+  win(){[523,659,784,1046].forEach((f,i)=>tone(f,.16,'triangle',.09,i*.07));noise(.1,.3,700)},
+  buzz(){tone(140,.32,'sawtooth',.1,0,90)},
+  alert(){tone(880,.12,'square',.06);tone(660,.12,'square',.06,.14)},
+  ring(){for(let i=0;i<4;i++){tone(1000,.07,'sine',.07,i*.12);tone(1250,.07,'sine',.07,i*.12+.06)}},
+  off(){tone(300,.5,'sawtooth',.08,0,40)},
+  tick(){tone(1500,.04,'square',.04)}
+};
+const PITCH={boss:105,menna:250,intern:190,shereen:290,sayed:125,karim:165,hamada:210,tamer:175,hesham:95};
+function babble(id){const b=PITCH[id]||180,n=8+Math.floor(Math.random()*7);for(let i=0;i<n;i++)tone(b*rnd(.8,1.7),.055,'triangle',.05,i*.075)}
+function muteUI(){const b=$('#muteBtn');if(!b)return;b.textContent=MUTE?'🔇':'🔊';b.setAttribute('aria-label',MUTE?(LANG==='en'?'Sound off':'الصوت مقفول'):(LANG==='en'?'Sound on':'الصوت شغال'))}
+$('#muteBtn').addEventListener('click',()=>{MUTE=!MUTE;try{localStorage.setItem('dorak-mute',MUTE?'1':'0')}catch(e){}muteUI();if(!MUTE)SFX.ding()});
+function shake(){const e=$('#scene');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+
+/* combo */
+const mult=()=>S.combo>=6?3:S.combo>=3?2:1;
+function comboUI(){const e=$('#combo');if(S.combo<2){e.hidden=true;return}e.hidden=false;e.textContent='🔥 '+num(S.combo)+(mult()>1?' · ×'+num(mult()):'')}
+function brk(){if(S.combo>=3)toast(t('الكومبو اتكسر 💔','Combo broken 💔'),'bad');S.combo=0;comboUI()}
+
+/* revisions + the ever-growing file name */
+const STEM={big:'logo',center:'logo',color:'brand_colors',kern:'headline',erase:'product_photo',crop:'social_post',diff:'design_v2',typo:'flyer',layer:'layers_file',tilt:'photo',export:'final_export',key:'practice_file'};
+const STEMRX=[[/\blayers?\b/i,'layers_file'],[/print-ready/i,'print_file'],[/instagram|story|post\b|social/i,'social_post'],[/menu/i,'menu'],[/banner/i,'banner'],[/poster/i,'poster'],[/\bads?\b|advert/i,'ad'],[/website|site\b|behance/i,'website'],[/quote|price/i,'quote'],[/numbers/i,'report'],[/logo/i,'logo'],[/dish|photo|selfie|background|crowd|plate|picture|image/i,'product_photo'],[/color|hex|\bred\b|pantone|handbag/i,'brand_colors'],[/print|flyer|proofread|copy/i,'flyer']];
+const stemOf=r=>{if(r.stem)return r.stem;const s=(r.s&&r.s[1])||'';for(const [rx,n] of STEMRX)if(rx.test(s))return n;return STEM[r.g]||'file'};
+const FN=['','_final','_FINAL_final','_FINAL_final_v2','_FINAL_final_v4_REAL','_FINAL_final_v7_REAL_NEW','_FINAL_final_v12_REAL_NEW_LASTONE'];
+const fname=(stem,rev)=>stem+FN[Math.min(rev,6)]+'.psd';
+function fileFor(r){return r.rev?fname(r.stem,r.rev):r.k==='bad'?'copy_of_competitor.psd':r.k==='vague'?'untitled-1.psd':stemOf(r)+'.psd'}
+function trackFile(r){if(r.rev&&r.rev>S.maxRev){S.maxRev=r.rev;S.maxFile=fileFor(r)}}
+const RV=[
+  ['تعديل بسيط جداً… حاجة صغيرة.','A tiny tweak… something very small.'],
+  ['نمت عليها وعايز حاجة تانية خالص.','I slept on it and I want something totally different.'],
+  ['مرات المدير شافته وعندها رأي.','The boss\'s wife saw it and she has opinions.'],
+  ['خليه زي الأول… بس جديد.','Make it like the first one… but new.'],
+  ['حلو أوي، بس نغيّر الفونت واللون والحجم؟','Great! Can we just change the font, color and size?'],
+  ['ابن عمي شافه وقال مش كويس.','My cousin saw it and said it\'s not good.'],
+  ['بص، الأول كان أحلى… رجّعه.','Honestly the first one was better… bring it back.'],
+  ['ممكن نشوف ١٠ نسخ ونختار؟','Can we see 10 versions and pick one?'],
+  ['العميل نام وصحي ومغيّر رأيه.','The client slept on it and woke up with a new opinion.'],
+  ['كل حاجة تمام… بس غيّر كل حاجة.','Everything\'s perfect… just change everything.']
+];
+function maybeRevise(x){
+  const rev=(x.req.rev||0)+1,stem=stemOf(x.req);
+  if(rev>6||S.t>DAY-30||Math.random()>(rev===1?.3:.5))return;
+  let g;do{g=pick(GAMES)}while(g===x.req.g);
+  const p=pick(RV);
+  S.later.push({at:S.t+rnd(10,16),x:{v:x.v,req:{v:x.v,k:'ok',g,stem,rev,s:[p[0]+' ✏️ #'+Number(rev).toLocaleString('ar-EG'),p[1]+' ✏️ #'+rev]},pat:1,max:20}});
+}
+
+/* chaos events */
+const EV={
+  dark:{ic:'🔌',time:9,need:1,t:['الكهربا فصلت!','Power cut!'],b:['الدنيا ضلمت… شغّل كشاف الموبايل.','It\'s pitch black… switch on your phone flashlight.'],btn:[['🔦 كشاف','🔦 Flashlight']],
+    on(){$('#scene').classList.add('dark');SFX.off()},off(){$('#scene').classList.remove('dark')},
+    win(){S.rating+=2;toast(t('كشاف شغّال 🔦 +٢','Flashlight on 🔦 +2'),'good')},
+    fail(){S.sanity-=8;S.rating-=3;toast(t('اتخبطت في الضلمة 😵 عقلك −٨','You stumbled in the dark 😵 Sanity −8'),'bad');shake()}},
+  voice:{ic:'🎤',time:9,need:6,t:['فويس نوت من العميل','Voice note from the client'],b:['٤:١٢ دقيقة! دوس ×٢ بسرعة لحد ما تخلص.','4:12 long! Tap ×2 fast until it ends.'],btn:[['⏩ ×٢','⏩ ×2']],
+    on(){SFX.alert()},off(){},
+    win(){S.sanity+=3;toast(t('خلّصت الفويس نوت 🎧 عقلك +٣','Voice note survived 🎧 Sanity +3'),'good')},
+    fail(){S.sanity-=10;toast(t('فضلت تسمع… عقلك −١٠','You kept listening… Sanity −10'),'bad')}},
+  crash:{ic:'🧊',time:3.2,need:1,t:['Photoshop (Not Responding)','Photoshop (Not Responding)'],b:['الحق احفظ! Ctrl+S','Quick, save! Ctrl+S'],btn:[['💾 Ctrl+S','💾 Ctrl+S']],
+    on(){$('#scene').classList.add('freeze');SFX.alert()},off(){$('#scene').classList.remove('freeze')},
+    win(){S.money+=20;toast(t('Ctrl+S أنقذك ✅ +٢٠','Ctrl+S saved you ✅ +20'),'good');SFX.stamp()},
+    fail(){const l=Math.min(S.money,60);S.money-=l;S.rating-=4;toast(t('ضاع شغل ساعة 💀 −'+num(l),'An hour of work gone 💀 −'+l),'bad');shake();SFX.buzz()}},
+  call:{ic:'📞',time:8,need:1,pick:true,t:['العميل بيتصل','The client is calling'],b:['اسمه على الموبايل: "العميل الرخم" 😬','Caller ID: "Difficult Client" 😬'],btn:[['✅ رد','✅ Answer'],['❌ ماترودش','❌ Decline']],
+    on(){SFX.ring();const E=S.evt;setTimeout(()=>{if(S.evt===E)SFX.ring()},1600)},off(){},
+    win(){S.sanity-=4;S.rating+=3;if(S.cur&&!S.cur.leaving)S.cur.pat=Math.max(.05,S.cur.pat-.35);toast(t('رديت… وفضل يتكلم 😮‍💨 +٣ رضا','You answered… he kept talking 😮‍💨 Boss +3'),'good')},
+    alt(){S.rating-=3;S.sanity+=1;toast(t('رفضت المكالمة 📵 رضا −٣','Declined the call 📵 Boss −3'),'bad')},
+    fail(){S.rating-=2;S.sanity-=2;toast(t('مكالمة فايتة 📵 رضا −٢','Missed call 📵 Boss −2'),'bad')}}
+};
+const EVK=Object.keys(EV);
+function renderEvt(){
+  const E=S&&S.evt;if(!E)return;const d=E.d;
+  $('#eIc').textContent=d.ic;$('#eTt').textContent=t(d.t[0],d.t[1]);$('#eBd').textContent=t(d.b[0],d.b[1]);
+  $('#eBt').innerHTML=d.btn.map((b,i)=>`<button data-i="${i}">${t(b[0],b[1])}${d.need>1&&i===0?' ('+num(d.need-E.got)+')':''}</button>`).join('');
+}
+function startEvt(k){
+  const d=EV[k];S.evt={k,d,left:d.time,got:0,alt:false};S.lastEvt=k;
+  $('#eBar').style.width='100%';$('#evt').hidden=false;renderEvt();d.on();
+}
+function hideEvt(){$('#evt').hidden=true;for(const k of EVK)EV[k].off();$('#scene').classList.remove('dark','freeze')}
+function finish(ok,alt){
+  const E=S.evt;if(!E)return;S.evt=null;hideEvt();
+  if(ok)E.d.win();else if(alt)E.d.alt();else E.d.fail();
+  hud();if(S.sanity<=0)setTimeout(()=>end('burn'),1200);
+}
+function evtClick(i){
+  const E=S.evt;if(!E||S.busy||S.over)return;
+  if(E.d.pick){finish(i===0,i===1);return}
+  E.got++;SFX.tick();
+  if(E.got>=E.d.need)finish(true);else renderEvt();
+}
+function tickEvt(dt){
+  const E=S.evt;
+  if(E){E.left-=dt;$('#eBar').style.width=Math.max(0,E.left/E.d.time*100)+'%';if(E.left<=0)finish(false);return}
+  S.evtIn-=dt;
+  if(S.evtIn>0)return;
+  if(S.t>DAY-25||S.resting){S.evtIn=4;return}
+  S.evtIn=rnd(45,70);
+  let k;do{k=pick(EVK)}while(k===S.lastEvt);
+  startEvt(k);
+}
+function resetFx(){S.combo=0;S.evt=null;S.evtIn=rnd(28,42);S.lastEvt=null;S.maxRev=0;S.maxFile='';hideEvt();comboUI();$('#file').textContent=''}
+$('#eBt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)evtClick(+b.dataset.i)});
+document.addEventListener('keydown',e=>{
+  if(!S||!S.evt||!$('#mg').hidden)return;
+  if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){e.preventDefault();if(S.evt.k==='crash')evtClick(0);return}
+  if(e.key==='4')evtClick(0);else if(e.key==='5')evtClick(1);
+});
+
+
+let endK=null;
+function end(why){
+  if(S.over)return;S.over=true;btns();hideEvt();S.evt=null;
+  let k,img='n';
+  if(why==='fired'){k='eFired';img='a'}
+  else if(why==='burn'){k='eBurn';img='a'}
+  else if(S.rating>=75){k='eStar';img='h'}
+  else if(S.rating>=40){k='eOk';img='h'}
+  else{k='eBad';img='a'}
+  $('#eImg').src=`img/me-${img}.webp`;
+  $('#eT').dataset.u=k;$('#eS').dataset.u=k+'S';applyLang();
+  $('#eF').hidden=S.maxRev<2;if(S.maxRev>=2)$('#eF').textContent=t('📄 أطول اسم ملف عدّى عليك: ','📄 Longest file name you survived: ')+S.maxFile;
+  $('#e1').textContent=num(S.served);$('#e2').textContent=num(S.money);$('#e3').textContent=num(Math.round(S.rating))+'%';
+  setTimeout(()=>{$('#end').hidden=false},why==='day'?200:0);
+}
+
+bDo.addEventListener('click',()=>decide('do'));
+bNo.addEventListener('click',()=>decide('no'));
+bRef.addEventListener('click',()=>decide('ref'));
+bRest.addEventListener('click',()=>{
+  if(S.cur||S.busy||S.resting||S.over)return;
+  S.resting=true;btns();setMe('h');idleBubble('resting');setScreen('rest');
+  setTimeout(()=>{
+    S.energy+=40;S.sanity+=8;toast(u('rested'),'good');
+    if(Math.random()<.35){S.rating-=6;setMe('a',1800);setTimeout(()=>toast(u('caught'),'bad'),300)}
+    else setMe('n');
+    hud();S.resting=false;if(!S.cur)idleBubble();btns();
+  },2500);
+});
+document.addEventListener('keydown',e=>{
+  if(!$('#mg').hidden||!S||S.over)return;
+  if(e.key==='1'||e.key==='١')decide('do');else if(e.key==='2'||e.key==='٢')decide('no');else if(e.key==='3'||e.key==='٣')decide('ref');
+});
+$('#bStart').addEventListener('click',()=>{ac();$('#intro').hidden=true;reset();last=performance.now()});
+$('#bAgain').addEventListener('click',()=>{$('#end').hidden=true;reset();last=performance.now()});
+
+reset();S.over=true;btns();applyLang();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
     en: {
       langBtn: 'ع', langName: 'عربي',
       home: ['Are you', 'a real', '<em>designer?</em>'],
-      homeSub: '5 quick games about clients, files and pixels. About 5 minutes.', scroll: 'Scroll', start2: 'Take the challenge', tools: 'Games & tools', deckEyebrow: 'Playground', deckTitle: 'Pick your <em>card</em>', deckNote: 'New games and tools will land here.', howT: 'How it works', howBg: ['5 games.', '5 minutes.'], howEnd: 'Finish all 5 to join the leaderboard. The top 3 each month get a badge.',
+      homeSub: 'Games and tools for designers. Play, compete, calm down.', scroll: 'Scroll', site: 'My website', byTitle: 'Thanks for <em>playing</em>', madeBy: 'Made by', who: 'Peter Elgawly', role: 'Art Director · Cairo', about: 'Born to design, built for brands. Come see the real work.', visit: 'Visit my website', layers: 'Layers', folder: 'Thank you', layerNames: ['Photo', 'Headline', 'Name', 'Note', 'Button'], tools: 'Games & tools', deckEyebrow: 'Playground', deckTitle: 'Pick your <em>card</em>', deckNote: 'New games and tools will land here.',
       start: 'Start', proto: 'Leaderboard', best: 'Your best',
       titles: ['Make the logo <em>bigger</em>', '<em>final</em>_FINAL_v2.pdf', 'Pixel perfect', 'Pro or not', 'Client translator'],
       soon: 'soon', go: "Let's go", game: 'Game', round: 'Round', pts: 'pts', quit: 'Quit', client: 'The client says',
@@ -51,7 +51,7 @@
     ar: {
       langBtn: 'EN', langName: 'English',
       home: ['إنت', 'ديزاينر', '<em>بجد؟</em>'],
-      homeSub: '٥ ألعاب سريعة عن العملاء والفايلات والبكسلات. حوالي ٥ دقايق.', scroll: 'انزل', start2: 'ادخل التحدي', tools: 'ألعاب وأدوات', deckEyebrow: 'الملعب', deckTitle: 'اختار <em>كارتك</em>', deckNote: 'ألعاب وأدوات جديدة هتنزل هنا.', howT: 'إزاي بتتلعب', howBg: ['٥ ألعاب.', '٥ دقايق.'], howEnd: 'خلّص الـ٥ عشان تدخل الليدربورد. أول ٣ كل شهر ياخدوا بادج.',
+      homeSub: 'ألعاب وأدوات للديزاينرز. العب، نافس، وهدّي أعصابك.', scroll: 'انزل', site: 'موقعي', byTitle: 'شكرًا إنك <em>لعبت</em>', madeBy: 'من تصميم', who: 'بيتر الجولي', role: 'آرت دايركتور · القاهرة', about: 'بصمّم للبراندات. تعالى شوف الشغل الحقيقي.', visit: 'زور موقعي', layers: 'الليرز', folder: 'شكرًا ليك', layerNames: ['الصورة', 'العنوان', 'الاسم', 'الوصف', 'الزرار'], tools: 'ألعاب وأدوات', deckEyebrow: 'الملعب', deckTitle: 'اختار <em>كارتك</em>', deckNote: 'ألعاب وأدوات جديدة هتنزل هنا.',
       start: 'ابدأ', proto: 'الليدربورد', best: 'أعلى سكور ليك',
       titles: ['كبّر <em>اللوجو</em>', '<em>final</em>_FINAL_v2.pdf', 'بكسل بيرفكت', 'برو ولا لأ', 'مترجم العملاء'],
       soon: 'قريبًا', go: 'يلا بينا', game: 'لعبة', round: 'جولة', pts: 'نقطة', quit: 'خروج', client: 'العميل بيقول',
@@ -102,11 +102,13 @@
   langBtn.addEventListener('click', () => { setLang(lang === 'ar' ? 'en' : 'ar'); if (current) current(); });
 
   let stage = null; // the 3D objects on the home screen
-  let stopDeck = null, watchDeck = null;
+  let stopDeck = null, watchDeck = null, watchEnd = null, watchFold = null;
   const drop3d = () => {
     if (stage) { stage.destroy(); stage = null; }
     if (stopDeck) { stopDeck(); stopDeck = null; }
     if (watchDeck) { watchDeck.disconnect(); watchDeck = null; document.body.classList.remove('on-deck'); }
+    if (watchFold) { watchFold.disconnect(); watchFold = null; }
+    if (watchEnd) { watchEnd.disconnect(); watchEnd = null; document.body.classList.remove('on-end'); }
   };
   function show(html, cls = '') { drop3d(); app.innerHTML = `<section class="screen ${cls}">${html}</section>`; window.scrollTo(0, 0); return app.firstElementChild; }
   function playing(on) { document.body.classList.toggle('playing', on); }
@@ -158,7 +160,7 @@
         </div>
         <h1 class="mega">${t('home').map(l => `<span style="display:block">${l}</span>`).join('')}</h1>
         <p class="sub">${t('homeSub')}</p>
-        <div class="row"><button class="go go--o" id="start">${t('start2')} ${arrow()}</button><button class="go go--ghost" id="toDeck">${t('tools')} ↓</button></div>
+        <div class="row"><button class="go go--o" id="toDeck">${t('tools')} ↓</button><a class="go go--ghost" href="/">${t('site')} ${arrow()}</a></div>
         ${best ? `<span class="sticker">${t('best')}: ${best}</span>` : ''}
         <span class="cue" aria-hidden="true">${t('scroll')} ↓</span>
       </section>
@@ -172,12 +174,32 @@
         </div>
       </section>
       <section class="how">
-        <p class="mega how__bg" aria-hidden="true">${t('howBg').map(l => `<span>${l}</span>`).join('')}</p>
-        <div class="receipt how__r">
-          <h3>${t('howT')}</h3><hr>
-          ${t('titles').map((x, i) => `<p class="hw"><span>0${i + 1}</span><span>${x}</span></p>`).join('')}
-          <hr><p>${t('howEnd')}</p>
-          <button class="go go--o" id="start2">${t('start')} ${arrow()}</button>
+        <button class="fold" type="button">
+          <span class="fold__icon" aria-hidden="true"><i class="fold__back"></i><i class="fold__paper"></i><i class="fold__front"></i></span>
+          <span class="fold__name">${t('folder')}</span>
+          <svg class="fold__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l15 11h-7.2l4 7.6-3.4 1.7-3.9-7.7L5 19.5z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="ofile">
+          <div class="ofile__bar"><span class="ofile__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ofile__name" dir="ltr">thank-you_FINAL_v2.fig</span><span class="ofile__zoom" aria-hidden="true">100%</span></div>
+          <div class="ofile__body">
+            <div class="ofile__canvas">
+              <p class="ofile__frame" aria-hidden="true" dir="ltr">Frame 1 · 1080 × 1350</p>
+              <div class="by">
+                <figure class="by__sel"><img class="by__ph" src="/img/portrait.webp" alt="${t('who')}" width="900" height="900" loading="lazy"><i></i><i></i><i></i><i></i></figure>
+                <div class="by__c">
+                  <h2 class="by__t">${t('byTitle')}</h2>
+                  <p class="by__n"><small>${t('madeBy')}</small><b>${t('who')}</b><span>${t('role')}</span></p>
+                  <p class="by__x">${t('about')}</p>
+                  <a class="go go--o" href="/">${t('visit')} ${arrow()}</a>
+                  <p class="by__links"><a href="https://www.behance.net/peterelgawly" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/peterelgawly/" target="_blank" rel="noopener">LinkedIn</a></p>
+                </div>
+              </div>
+            </div>
+            <div class="ofile__layers" aria-hidden="true">
+              <p>${t('layers')}</p>
+              <ul>${t('layerNames').map((n, i) => `<li${i === 0 ? ' class="on"' : ''}>${n}</li>`).join('')}</ul>
+            </div>
+          </div>
         </div>
       </section>
       <a class="sticker sticker--o corner" href="/challenge/leaderboard/">${t('proto')} ${arrow()}</a>
@@ -187,11 +209,22 @@
     const deck = el.querySelector('#deck');
     stopDeck = DCCards.motion(deck);
     DCShare.mount(el.querySelector('[data-share]'), { lang });
-    ['#start', '#start2', '[data-card="challenge"]'].forEach(id => el.querySelector(id).addEventListener('click', () => chapter(0)));
+    ['[data-card="challenge"]'].forEach(id => el.querySelector(id).addEventListener('click', () => chapter(0)));
     el.querySelector('#toDeck').addEventListener('click', () => scrollTo({ top: deck.offsetTop + (innerWidth > 720 ? deck.offsetHeight - innerHeight : 0), behavior: reduce ? 'auto' : 'smooth' }));
     // the 3D objects step back while the cards are on screen
     watchDeck = new IntersectionObserver(([e]) => document.body.classList.toggle('on-deck', e.isIntersecting), { rootMargin: '-35% 0px -35% 0px' });
     watchDeck.observe(deck);
+    // the last section: a folder gets double-clicked and the file opens out of it. No 3D objects or floating button over it.
+    const how = el.querySelector('.how'), fold = how.querySelector('.fold');
+    watchEnd = new IntersectionObserver(([e]) => document.body.classList.toggle('on-end', e.isIntersecting), { rootMargin: '0px 0px -35% 0px' });
+    watchEnd.observe(how);
+    if (!reduce) {
+      how.classList.add('is-wait');
+      // start only once the folder is well inside the screen, so the whole file fits when it opens
+      watchFold = new IntersectionObserver(([e]) => { if (e.isIntersecting) { how.classList.add('is-play'); watchFold.disconnect(); } }, { rootMargin: '0px 0px -28% 0px', threshold: 1 });
+      watchFold.observe(fold);
+      fold.addEventListener('click', () => how.classList.add('is-play', 'is-now'));   // no need to wait for the pointer
+    }
     // flat objects move with the pointer until (or unless) the 3D ones load
     const fl = el.querySelectorAll('.fl');
     el.addEventListener('pointermove', e => {
